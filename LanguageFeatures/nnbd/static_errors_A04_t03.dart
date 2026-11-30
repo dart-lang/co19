@@ -11,7 +11,7 @@
 /// with a `late` or `external `modifier. Test a function type.
 /// @author sgrekhov@unipro.ru
 
-typedef void Foo();
+typedef Foo = void Function();
 
 Foo f;
 //  ^

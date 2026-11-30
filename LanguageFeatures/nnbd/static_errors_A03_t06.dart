@@ -17,7 +17,7 @@ test1<X extends Function?>(X x) {
 // [cfe] unspecified
 }
 
-typedef void Foo();
+typedef Foo = void Function();
 
 test2<X extends Foo?>(X x) {
   x();

@@ -11,7 +11,7 @@
 /// @issue 39598
 
 void foo() {}
-typedef void Foo();
+typedef Foo = void Function();
 
 main() {
   Function f1 = foo;

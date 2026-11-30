@@ -11,7 +11,7 @@
 /// `late` modifier. Test a function type.
 /// @author sgrekhov@unipro.ru
 
-typedef void Foo();
+typedef Foo = void Function();
 
 late Foo x1;
 

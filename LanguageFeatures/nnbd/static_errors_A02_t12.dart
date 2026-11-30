@@ -14,7 +14,7 @@
 
 import "../../Utils/expect.dart";
 
-typedef void Foo();
+typedef Foo = void Function();
 
 void foo() {}
 void bar() {}

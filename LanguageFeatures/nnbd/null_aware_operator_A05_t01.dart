@@ -11,7 +11,7 @@
 
 import "../../Utils/expect.dart";
 
-typedef String Func();
+typedef Func = String Function();
 String foo() => "Lily was here";
 class C {
 }

@@ -14,7 +14,7 @@
 /// Test `Function` types
 /// @author sgrekhov@unipro.ru
 
-typedef void Foo();
+typedef Foo = void Function();
 
 class A {
   Function f1;

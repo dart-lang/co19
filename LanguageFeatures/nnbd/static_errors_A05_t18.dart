@@ -16,7 +16,7 @@
 
 import "dart:async";
 
-typedef void Foo();
+typedef Foo = void Function();
 
 class A {}
 

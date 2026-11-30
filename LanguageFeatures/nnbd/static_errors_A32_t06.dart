@@ -13,7 +13,7 @@
 
 void foo() {}
 void bar() {}
-typedef void Foo();
+typedef Foo = void Function();
 
 main() {
   Foo a = foo;

@@ -13,7 +13,7 @@
 /// @issue 40396
 /// @issue 40948
 
-typedef void Foo();
+typedef Foo = void Function();
 
 class C {
   static Foo sTest() {}

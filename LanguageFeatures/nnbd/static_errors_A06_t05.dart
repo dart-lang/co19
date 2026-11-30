@@ -15,7 +15,7 @@
 /// @issue 40677
 /// @issue 40940
 
-typedef void Foo();
+typedef Foo = void Function();
 
 void foo() {}
 

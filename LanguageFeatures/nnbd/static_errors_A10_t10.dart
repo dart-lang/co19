@@ -14,7 +14,7 @@
 
 import "dart:async";
 
-typedef void Foo();
+typedef Foo = void Function();
 
 class C {
   static void test1(int v, [FutureOr<Foo> fo]) {}

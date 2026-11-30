@@ -16,7 +16,7 @@ class C {
 
 void test3({required int x}) {}
 
-typedef void Foo({required int x});
+typedef Foo = void Function({required int x});
 
 main() {
   C.test1();

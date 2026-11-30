@@ -13,7 +13,7 @@ extension on int {
   int call(int v) => this + v;
 }
 void foo() {}
-typedef void Foo();
+typedef Foo = void Function();
 
 typedef IntAlias = int?;
 typedef FunctionAlias = Function?;

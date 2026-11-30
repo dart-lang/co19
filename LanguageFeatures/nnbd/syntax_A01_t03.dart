@@ -9,7 +9,7 @@
 /// nullable version of that type. Test function types
 /// @author sgrekhov@unipro.ru
 
-typedef void foo();
+typedef foo = void Function();
 
 foo? bar(foo? v) => v;
 

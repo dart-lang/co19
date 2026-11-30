@@ -9,7 +9,7 @@
 /// objects of nullable type, regardless of the context type.
 /// @author sgrekhov@unipro.ru
 
-typedef int Foo();
+typedef Foo = int Function();
 
 class C {
   int call() => 42;

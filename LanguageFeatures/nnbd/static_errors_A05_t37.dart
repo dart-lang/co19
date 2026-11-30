@@ -15,7 +15,7 @@
 /// the variable is marked with an `external` modifier. Test a function type.
 /// @author sgrekhov22@gmail.com
 
-typedef void Foo();
+typedef Foo = void Function();
 
 class C {
   external Foo x1;
