@@ -12,7 +12,7 @@
 
 void foo() {}
 
-typedef void Foo();
+typedef Foo = void Function();
 
 main() {
   var f1 = foo as Function?;

@@ -25,7 +25,7 @@ class C {
 
 String test1(int i, {required String x, String y = ""}) => x;
 
-typedef String Foo(int i, {required String x, String y});
+typedef Foo = String Function(int i, {required String x, String y});
 
 Foo test2 = (int i, {required String x, String y = ""}) => x;
 

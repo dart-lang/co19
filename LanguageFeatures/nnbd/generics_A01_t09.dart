@@ -10,6 +10,8 @@
 /// @author iarkh@unipro.ru
 /// @Issue 40367, 40368
 
+// @dart=3.15
+
 import "../../Utils/expect.dart";
 
 typedef T    Function1<T>( );

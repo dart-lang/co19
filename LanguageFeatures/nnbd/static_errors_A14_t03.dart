@@ -16,7 +16,7 @@
 /// Language @issue https://github.com/dart-lang/language/issues/711
 /// @author sgrekhov@unipro.ru
 
-typedef void Foo();
+typedef Foo = void Function();
 
 void foo() {}
 

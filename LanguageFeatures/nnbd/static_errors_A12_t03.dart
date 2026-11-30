@@ -16,7 +16,7 @@ class C {
 
 void test3({required int x, String y = "", required String z}) {}
 
-typedef void Foo({required int x, String y, required String z});
+typedef Foo = void Function({required int x, String y, required String z});
 
 main() {
   Foo foo = ({required int x, String y = "", required String z}) {};

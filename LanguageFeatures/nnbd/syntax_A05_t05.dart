@@ -13,18 +13,18 @@
 
 class A {}
 
-typedef String Foo1(required int x, {String z, required String y});
-//                  ^^^^^^^^
+typedef Foo1 = String Function(required int x, {String z, required String y});
+//                             ^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef String Foo2(int x, [String z, required String y]);
-//                                    ^^^^^^^^
+typedef Foo2 = String Function(int x, [String z, required String y]);
+//                                               ^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef String Foo3(int x, {String z, final required A y});
-//                                    ^^^^^
+typedef Foo3 = String Function(int x, {String z, final required A y});
+//                                               ^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

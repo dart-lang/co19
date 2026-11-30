@@ -18,7 +18,7 @@ class A {}
 void foo() {}
 void bar() {}
 
-typedef void Foo();
+typedef Foo = void Function();
 
 test<T>(T t1, T t2) {
   List<T> list = [t1, t2];

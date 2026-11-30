@@ -18,7 +18,7 @@
 
 import "dart:async";
 
-typedef void Foo();
+typedef Foo = void Function();
 
 abstract class A {
   abstract FutureOr<Function> x1;

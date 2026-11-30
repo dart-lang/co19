@@ -12,7 +12,7 @@
 import "../../Utils/expect.dart";
 
 int foo() => 42;
-typedef int Foo();
+typedef Foo = int Function();
 
 main() {
   dynamic f1 = foo;

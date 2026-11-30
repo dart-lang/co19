@@ -11,7 +11,7 @@
 /// @author sgrekhov@unipro.ru
 
 void foo<T>() {}
-typedef void Foo<T>();
+typedef Foo<T> = void Function();
 
 main() {
   Function f1 = foo;

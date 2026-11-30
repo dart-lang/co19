@@ -17,7 +17,7 @@
 /// @author sgrekhov@unipro.ru
 /// @issue 40951
 
-typedef void Foo();
+typedef Foo = void Function();
 
 class C1 {
   Foo f;

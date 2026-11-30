@@ -16,7 +16,7 @@
 /// type.
 /// @author sgrekhov@unipro.ru
 
-typedef void Foo();
+typedef Foo = void Function();
 
 abstract class A {
   abstract Foo x1;

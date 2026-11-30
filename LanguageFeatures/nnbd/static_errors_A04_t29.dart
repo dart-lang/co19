@@ -13,7 +13,7 @@
 
 import "dart:async";
 
-typedef void Foo();
+typedef Foo = void Function();
 
 late FutureOr<Function> f1;
 late FutureOr<Foo> f2;

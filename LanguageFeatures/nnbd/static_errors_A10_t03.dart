@@ -12,7 +12,7 @@
 /// @author sgrekhov@unipro.ru
 /// @issue 40954
 
-typedef void Foo();
+typedef Foo = void Function();
 
 class C {
   static void test1(int v, [Foo f]) {}

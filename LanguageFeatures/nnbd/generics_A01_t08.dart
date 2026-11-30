@@ -16,12 +16,12 @@
 
 import "../../Utils/expect.dart";
 
-typedef T    Function1<T>();
-typedef void Function2<T>(T);
-typedef T    Function3<T>(T);
-typedef void Function4<T>();
+typedef Function1<T> = T Function();
+typedef Function2<T> = void Function(T);
+typedef Function3<T> = T Function(T);
+typedef Function4<T> = void Function();
 
-typedef T1   Function5<T1, T2, T3>(T2, T3);
+typedef Function5<T1, T2, T3> = T1 Function(T2, T3);
 
 void main() {
   Expect.equals(typeOf<Function1<dynamic>>(), typeOf<Function1>());

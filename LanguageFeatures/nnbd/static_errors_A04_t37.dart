@@ -11,7 +11,7 @@
 /// `external` modifier. Test a function type.
 /// @author sgrekhov22@gmail.com
 
-typedef void Foo();
+typedef Foo = void Function();
 
 external Foo x1;
 

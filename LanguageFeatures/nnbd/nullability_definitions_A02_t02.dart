@@ -17,7 +17,7 @@
 /// @author sgrekhov@unipro.ru
 
 void foo() {}
-typedef void bar(int i);
+typedef bar = void Function(int i);
 
 main() {
   var f1 = foo;

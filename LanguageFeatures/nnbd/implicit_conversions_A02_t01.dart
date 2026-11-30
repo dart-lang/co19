@@ -15,7 +15,7 @@
 
 import "../../Utils/expect.dart";
 
-typedef int Foo();
+typedef Foo = int Function();
 
 class C {
   int call() => 42;

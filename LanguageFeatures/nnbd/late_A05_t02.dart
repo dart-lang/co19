@@ -23,7 +23,7 @@ import "../../Utils/expect.dart";
 String _log = "";
 int _counter = 0;
 
-String init(String val, void readme()) {
+String init(String val, void Function() readme) {
   _counter++;
   _log = "init('$val'), counter: $_counter";
   if (_counter == 1) {
