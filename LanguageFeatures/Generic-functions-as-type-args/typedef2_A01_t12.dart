@@ -27,10 +27,15 @@
 /// type inference. After all, it's already possible to have a generic function
 /// type occurring covariantly in a type argument, like List<T Function<T>(T)
 /// Function()>.
+///
 /// @description Checks that generic function can be an old-style function type
 /// alias argument and bound.
 /// @Issue 45313, 45322, 45718
 /// @author iarkh@unipro.ru
+
+// @dart=3.15
+
+// ignore_for_file: unnecessary_type_check
 
 import "../../Utils/expect.dart";
 

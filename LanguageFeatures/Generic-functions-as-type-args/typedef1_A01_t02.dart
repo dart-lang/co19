@@ -40,7 +40,7 @@ typedef T4<TT extends T Function<T>(T)> = void Function<TTT extends TT>();
 typedef T5<TT extends T Function<T>(T)> = TTT Function<TTT extends TT>(TTT);
 typedef T6<TT extends T Function<T>(T)> = void Function();
 
-void testme(T Function<T>(T t)) {}
+void testme(T Function<T>(T t) f) {}
 
 main() {
   T2 t = testme;

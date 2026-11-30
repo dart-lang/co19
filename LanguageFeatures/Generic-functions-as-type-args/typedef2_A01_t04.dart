@@ -34,7 +34,7 @@
 
 import "../../Utils/expect.dart";
 
-typedef void TEST<T extends TT Function<TT>(TT t)>();
+typedef TEST<T extends TT Function<TT>(TT t)> = void Function();
 
 void testme<T extends TT Function<TT>(TT t)>() {}
 void testme1() {}

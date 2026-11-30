@@ -11,14 +11,13 @@
 /// @author iarkh@unipro.ru
 
 
-
 import "../../Utils/expect.dart";
 
 int count(String string, int length) => length + string.length;
 dynamic foo = count;
 
 extension SuperList<T> on List<T> {
-  R foldRight<R>(R base, R combine(T element, R accumulator)) {
+  R foldRight<R>(R base, R Function(T element, R accumulator) combine) {
     for (int i = this.length - 1; i >= 0; i--) {
       base = combine(this[i], base);
     }

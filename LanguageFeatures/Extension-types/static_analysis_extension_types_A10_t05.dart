@@ -13,7 +13,7 @@
 /// function type
 /// @author sgrekhov22@gmail.com
 
-typedef void Foo1();
+typedef Foo1 = void Function();
 typedef Foo2 = int Function(int);
 
 extension type ET1(Foo1 id) implements Foo1 {}

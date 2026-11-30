@@ -27,21 +27,20 @@
 /// type inference. After all, it's already possible to have a generic function
 /// type occurring covariantly in a type argument, like List<T Function<T>(T)
 /// Function()>.
-/// @description Checks incorrect cyclic case of the old-style function typedef.
+/// @description Checks incorrect cyclic case of the function typedef.
 /// @author iarkh@unipro.ru
 /// @Issue 45317
 
+typedef TEST1<T extends void Function<TT extends T>(TT)> = T Function(T t);
 
-typedef T TEST1<T extends void Function<TT extends T>(TT)>(T t);
+typedef TEST2<T extends void Function<TT extends T>(TT)> = void Function(T t);
 
-typedef void TEST2<T extends void Function<TT extends T>(TT)>(T t);
+typedef TEST3<T extends void Function<TT extends T>(TT t)> = T Function();
 
-typedef T TEST3<T extends void Function<TT extends T>(TT t)>();
+typedef TEST4<T extends void Function<TT extends T>(TT t)> = void Function();
 
-typedef void TEST4<T extends void Function<TT extends T>(TT t)>();
+typedef TEST5<T extends void Function<TT extends T>(TT)> = T Function(T t);
 
-typedef T TEST5<T extends void Function<TT extends T>(TT)>(T t);
-
-typedef void TEST6<T extends void Function<TT extends T>(TT)>();
+typedef TEST6<T extends void Function<TT extends T>(TT)> = void Function();
 
 main() {}

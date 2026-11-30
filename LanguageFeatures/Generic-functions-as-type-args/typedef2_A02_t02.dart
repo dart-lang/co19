@@ -31,13 +31,12 @@
 /// argument and bound.
 /// @author iarkh@unipro.ru
 
-
 import "../../Utils/expect.dart";
 
-typedef T TEST1<T extends void Function<TT>()>();
-typedef T TEST2<T extends TT Function<TT>()>();
-typedef T TEST3<T extends void Function<TT>(TT)>();
-typedef T TEST4<T extends TT Function<TT>(TT)>();
+typedef TEST1<T extends void Function<TT>()> = T Function();
+typedef TEST2<T extends TT Function<TT>()> = T Function();
+typedef TEST3<T extends void Function<TT>(TT)> = T Function();
+typedef TEST4<T extends TT Function<TT>(TT)> = T Function();
 
 typedef exp1 = void Function<T>() Function();
 typedef exp2 = T Function<T>() Function();

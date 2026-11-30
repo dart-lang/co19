@@ -18,7 +18,7 @@ import "dart:async" show FutureOr;
 import "../../Utils/expect.dart";
 import "../../Utils/static_type_helper.dart";
 
-typedef void Foo();
+typedef Foo = void Function();
 
 extension type ET1(dynamic id) {}
 

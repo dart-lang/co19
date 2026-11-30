@@ -32,13 +32,12 @@
 /// @Issue 45322
 /// @author iarkh@unipro.ru
 
-
 import "../../Utils/expect.dart";
 
-typedef void TEST1<T extends void Function<TT>()>(T t);
-typedef void TEST2<T extends TT Function<TT>()>(T t);
-typedef void TEST3<T extends void Function<TT>(TT)>(T t);
-typedef void TEST4<T extends TT Function<TT>(TT)>(T t);
+typedef TEST1<T extends void Function<TT>()> = void Function(T t);
+typedef TEST2<T extends TT Function<TT>()> = void Function(T t);
+typedef TEST3<T extends void Function<TT>(TT)> = void Function(T t);
+typedef TEST4<T extends TT Function<TT>(TT)> = void Function(T t);
 
 typedef exp1 = void Function(void Function<T>());
 typedef exp2 = void Function(T Function<T>());

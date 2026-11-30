@@ -32,7 +32,7 @@ import "../../Utils/expect.dart";
 
 extension type V1<T extends Object Function(num)>(T id) {}
 
-typedef num Foo(Object o);
+typedef Foo = num Function(Object o);
 
 Foo foo = (Object o) => o as num;
 

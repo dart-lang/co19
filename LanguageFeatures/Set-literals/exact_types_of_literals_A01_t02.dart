@@ -16,9 +16,11 @@ import "dart:collection";
 
 class C<T> with SetMixin<T> implements Set<T> {
 
-  factory C({bool equals(T e1, T e2)?,
-    int hashCode(T e)?,
-    bool isValidKey(potentialKey)?}) => throw "Should not reach here";
+  factory C({
+    bool Function(T e1, T e2)? equals,
+    int Function(T e)? hashCode,
+    bool Function(dynamic potentialKey)? isValidKey,
+  }) => throw "Should not reach here";
 
   @override
   bool add(T value) => throw "Should not reach here";
