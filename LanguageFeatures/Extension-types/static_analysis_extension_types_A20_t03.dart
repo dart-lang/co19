@@ -22,10 +22,10 @@ extension type const Check._(Object? _) {
       assert(identical(expected, object));
 }
 
-typedef int IntFunction(int);
-typedef T GenFunction<T>();
-typedef List<T> ListFunction<T>();
-typedef Map<K, V> MapFunction<K, V>();
+typedef IntFunction = int Function(int);
+typedef GenFunction<T> = T Function();
+typedef ListFunction<T> = List<T> Function();
+typedef MapFunction<K, V> = Map<K, V> Function();
 
 extension type const ExtFuncInt(IntFunction _) {}
 extension type const ExtFuncGen<T>(GenFunction<T> _) {}
