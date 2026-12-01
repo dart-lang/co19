@@ -13,7 +13,7 @@
 /// @author msyabro
 
 class C {
-  C.formal(p1, int p2, const p3, $()) {}
+  C.formal(p1, int p2, const p3, Function() $) {}
 //                     ^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified

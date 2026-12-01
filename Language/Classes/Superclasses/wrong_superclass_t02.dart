@@ -14,7 +14,7 @@
 enum E {e1, e2}
 
 typedef EAlias = E;
-typedef void Foo();
+typedef Foo = void Function();
 typedef D = dynamic;
 
 class A1 extends Foo {}

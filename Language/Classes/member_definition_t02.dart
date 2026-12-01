@@ -37,11 +37,10 @@
 /// another class as it is not among the allowed class member definitions.
 /// @author msyabro
 
-
 class A {
 //    ^
 // [cfe] unspecified
-  typedef int f();
+  typedef f = int Function();
 //        ^
 // [analyzer] unspecified
 // [cfe] unspecified

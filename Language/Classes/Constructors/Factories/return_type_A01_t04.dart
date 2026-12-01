@@ -24,7 +24,7 @@ class M<T, U, V> {
 class C<T, U, V> implements M<T, U, V> {
 }
 
-typedef f();
+typedef f = dynamic Function();
 
 main() {
   M<S2, num, Function> m1 = new M<S3, int, f>();

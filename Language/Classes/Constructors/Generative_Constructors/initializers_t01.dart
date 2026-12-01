@@ -24,7 +24,7 @@
 /// @description Checks various valid variations of an initializer list.
 /// @author iefremov
 
-typedef void FType();
+typedef FType = void Function();
 
 void foo() {}
 

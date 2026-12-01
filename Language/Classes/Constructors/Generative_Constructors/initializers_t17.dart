@@ -25,7 +25,7 @@
 /// type aliases
 /// @author sgrekhov@unipro.ru
 
-typedef void FType();
+typedef FType = void Function();
 
 void foo() {}
 
