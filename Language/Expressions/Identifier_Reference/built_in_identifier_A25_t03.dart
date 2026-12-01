@@ -10,8 +10,8 @@
 /// `typedef` is used as the declared name of a type alias.
 /// @author rodionov
 
-typedef int typedef();
-//          ^^^^^^^
+typedef typedef = int Function();
+//      ^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

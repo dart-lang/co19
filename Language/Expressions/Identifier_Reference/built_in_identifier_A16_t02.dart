@@ -39,8 +39,8 @@ extension Ext<late> on List {}
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef int F1<late>();
-//             ^^^^
+typedef F1<late> = int Function();
+//         ^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

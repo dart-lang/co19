@@ -10,8 +10,8 @@
 /// `Function` is used as the declared name of a type alias.
 /// @author sgrekhov22@gmail.com
 
-typedef int Function();
-//          ^^^^^^^^
+typedef Function = int Function();
+//      ^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

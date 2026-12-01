@@ -10,8 +10,8 @@
 /// `static` is used as the declared name of a type alias.
 /// @author rodionov
 
-typedef int static();
-//          ^^^^^^
+typedef static = int Function();
+//      ^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

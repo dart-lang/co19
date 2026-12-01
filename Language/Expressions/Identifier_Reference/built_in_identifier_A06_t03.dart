@@ -10,8 +10,8 @@
 /// `export` is used as the declared name of a type alias.
 /// @author ngl@unipro.ru
 
-typedef int export();
-//          ^^^^^^
+typedef export = int Function();
+//      ^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

@@ -39,8 +39,8 @@ extension Ext<set> on List {}
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef int F1<set>();
-//             ^^^
+typedef F1<set> = int Function();
+//         ^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

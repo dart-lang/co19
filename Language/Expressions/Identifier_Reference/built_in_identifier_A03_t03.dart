@@ -10,8 +10,8 @@
 /// `covariant` is used as the declared name of a type alias.
 /// @author sgrekhov22@gmail.com
 
-typedef int covariant();
-//          ^^^^^^^^^
+typedef covariant = int Function();
+//      ^^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

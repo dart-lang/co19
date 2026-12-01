@@ -10,8 +10,8 @@
 /// `set` is used as the declared name of a type alias.
 /// @author rodionov
 
-typedef int set();
-//          ^^^
+typedef set = int Function();
+//      ^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

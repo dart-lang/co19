@@ -39,8 +39,8 @@ extension Ext<operator> on List {}
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef int F1<operator>();
-//             ^^^^^^^^
+typedef F1<operator> = int Function();
+//         ^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

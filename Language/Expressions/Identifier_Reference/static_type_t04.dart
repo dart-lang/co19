@@ -25,8 +25,7 @@
 /// local function the static type of e the function type defined by d.
 /// @author ilya
 
-
-typedef FuncType(int x);
+typedef FuncType = dynamic Function(int x);
 
 libraryFunc(int x) => x;
 

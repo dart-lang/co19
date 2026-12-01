@@ -10,8 +10,8 @@
 /// `external` is used as the declared name of a type alias.
 /// @author ngl@unipro.ru
 
-typedef int external();
-//          ^^^^^^^^
+typedef external = int Function();
+//      ^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

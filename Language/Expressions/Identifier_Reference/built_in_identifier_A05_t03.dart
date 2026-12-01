@@ -10,8 +10,8 @@
 /// "dynamic" is used as the declared name of a type alias.
 /// @author rodionov
 
-typedef int dynamic();
-//          ^^^^^^^
+typedef dynamic = int Function();
+//      ^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

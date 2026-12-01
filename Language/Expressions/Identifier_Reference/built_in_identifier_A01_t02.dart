@@ -39,8 +39,8 @@ extension Ext<abstract> on List {}
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef int F1<abstract>();
-//             ^^^^^^^^
+typedef F1<abstract> = int Function();
+//         ^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

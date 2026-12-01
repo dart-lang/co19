@@ -10,8 +10,8 @@
 /// `part` is used as the declared name of a type alias.
 /// @author ngl@unipro.ru
 
-typedef int part();
-//          ^^^^
+typedef part = int Function();
+//      ^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

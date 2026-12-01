@@ -10,8 +10,8 @@
 /// `factory` factory is used as the declared name of a type alias.
 /// @author rodionov
 
-typedef int factory();
-//          ^^^^^^^
+typedef factory = int Function();
+//      ^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

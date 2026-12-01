@@ -10,8 +10,8 @@
 /// `implements` is used as the declared name of a type alias.
 /// @author rodionov
 
-typedef int implements();
-//          ^^^^^^^^^^
+typedef implements = int Function();
+//      ^^^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

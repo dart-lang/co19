@@ -39,8 +39,8 @@ extension Ext<covariant> on List {}
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef int F1<covariant>();
-//             ^^^^^^^^^
+typedef F1<covariant> = int Function();
+//         ^^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

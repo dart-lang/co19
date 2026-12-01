@@ -40,8 +40,8 @@ extension Ext<deferred> on List {}
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef int F1<deferred>();
-//             ^^^^^^^^
+typedef F1<deferred> = int Function();
+//         ^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

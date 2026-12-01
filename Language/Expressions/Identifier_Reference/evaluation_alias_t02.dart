@@ -14,8 +14,7 @@
 /// expression in a return statement refers to a function type definition.
 /// @author kaigorodov
 
-
-typedef int add(int a, int b);
+typedef add = int Function(int a, int b);
 
 class B {
   func() {

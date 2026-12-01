@@ -10,8 +10,8 @@
 /// `extension` is used as the declared name of a type alias.
 /// @author sgrekhov22@gmail.com
 
-typedef int extension();
-//          ^^^^^^^^^
+typedef extension = int Function();
+//      ^^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

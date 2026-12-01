@@ -11,8 +11,8 @@
 /// @author ngl@unipro.ru
 /// @issue 25732
 
-typedef int deferred();
-//          ^^^^^^^^
+typedef deferred = int Function();
+//      ^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

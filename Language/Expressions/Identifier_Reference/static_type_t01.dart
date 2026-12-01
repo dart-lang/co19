@@ -25,8 +25,7 @@
 /// the static type of e is Type.
 /// @author ilya
 
-
-typedef int TypeAlias(int x);
+typedef TypeAlias = int Function(int x);
 
 class C<T> {
   Type f() => T;

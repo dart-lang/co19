@@ -10,8 +10,8 @@
 /// `late` is used as the declared name of a type alias.
 /// @author sgrekhov22@gmail.com
 
-typedef int late();
-//          ^^^^
+typedef late = int Function();
+//      ^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

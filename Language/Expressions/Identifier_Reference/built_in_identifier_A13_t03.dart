@@ -10,8 +10,8 @@
 /// `import` is used as the declared name of a type alias.
 /// @author ngl@unipro.ru
 
-typedef int import();
-//          ^^^^^^
+typedef import = int Function();
+//      ^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
