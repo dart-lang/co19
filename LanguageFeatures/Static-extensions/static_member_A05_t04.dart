@@ -25,6 +25,8 @@ class C {}
 
 mixin M {}
 
+mixin class MC {}
+
 extension type ET(int _) {}
 
 enum E {
@@ -38,6 +40,12 @@ extension ExtC on C {
 }
 
 extension ExtM on M {
+  static void set foo(String v) {
+    log = v;
+  }
+}
+
+extension ExtMC on MC {
   static void set foo(String v) {
     log = v;
   }
@@ -60,6 +68,8 @@ main() {
   Expect.equals("ExtC", log);
   M.foo = "ExtM";
   Expect.equals("ExtM", log);
+  MC.foo = "ExtMC";
+  Expect.equals("ExtMC", log);
   ET.foo = "ExtET";
   Expect.equals("ExtET", log);
   E.foo = "ExtE";
@@ -69,6 +79,8 @@ main() {
   Expect.equals("ExtC", log);
   ExtM.foo = "ExtM";
   Expect.equals("ExtM", log);
+  ExtMC.foo = "ExtMC";
+  Expect.equals("ExtMC", log);
   ExtET.foo = "ExtET";
   Expect.equals("ExtET", log);
   ExtE.foo = "ExtE";

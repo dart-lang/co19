@@ -23,6 +23,8 @@ class C {}
 
 mixin M {}
 
+mixin class MC {}
+
 extension type ET(int _) {}
 
 enum E {
@@ -37,6 +39,10 @@ extension ExtM on M {
   static String get foo => "ExtM";
 }
 
+extension ExtMC on MC {
+  static String get foo => "ExtMC";
+}
+
 extension ExtET on ET {
   static String get foo => "ExtET";
 }
@@ -48,11 +54,13 @@ extension ExtE on E {
 main() {
   Expect.equals("ExtC", C.foo);
   Expect.equals("ExtM", M.foo);
+  Expect.equals("ExtMC", MC.foo);
   Expect.equals("ExtET", ET.foo);
   Expect.equals("ExtE", E.foo);
 
   Expect.equals("ExtC", ExtC.foo);
   Expect.equals("ExtM", ExtM.foo);
+  Expect.equals("ExtMC", ExtMC.foo);
   Expect.equals("ExtET", ExtET.foo);
   Expect.equals("ExtE", ExtE.foo);
 }
