@@ -11,6 +11,9 @@
 /// types.
 /// @author sgrekhov22@gmail.com
 
+// dart2jsOptions=--deprecated-js-interop
+// ddcOptions=--deprecated-js-interop
+
 import 'dart:html';
 import 'dart:js_interop';
 import '../../Utils/expect.dart';
