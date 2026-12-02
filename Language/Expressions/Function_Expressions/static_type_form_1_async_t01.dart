@@ -11,28 +11,28 @@
 /// for all R, if T << Future<R> then S << R.
 /// In any case where Ti, 1 <= i <= n + k, is not specified, it is considered
 /// to have been specified as dynamic.
+///
 /// @description Checks that the static type of function literal of the form
 /// (T1 a1,...,Tn an, [Tn+1 xn+1 = d1,...,Tn+k xn+k = dk]) async => e is
-/// (T1,...,Tn, [Tn+1 xn+1,...,Tn+k xn+k]) -> Future <flatten(T0)>.
+/// (T1,...,Tn, [Tn+1 xn+1,...,Tn+k xn+k]) -> Future<flatten(T0)>.
 /// @author ngl@unipro
-
 
 import 'dart:async';
 
-typedef Future<int> intFunc();
-typedef Future<num> numFunc();
-typedef Future<Object> objFunc();
+typedef IntFunc = Future<int> Function();
+typedef NumFunc = Future<num> Function();
+typedef ObjFunc = Future<Object> Function();
 
-typedef Future<int> intFuncParam(int p1, int p2);
-typedef Future<num> numFuncParam(int p1, int p2);
-typedef Future<Object> objFuncParam(int p1, int p2);
+typedef IntFuncParam = Future<int> Function(int p1, int p2);
+typedef NumFuncParam = Future<num> Function(int p1, int p2);
+typedef ObjFuncParam = Future<Object> Function(int p1, int p2);
 
 main() {
-  intFunc intf = () async => 1;
-  numFunc numf = () async => 1;
-  objFunc objf = () async => 1;
+  IntFunc intf = () async => 1;
+  NumFunc numf = () async => 1;
+  ObjFunc objf = () async => 1;
 
-  intFuncParam intfp = (int p1, int p2) async => 1;
-  numFuncParam numfp = (int p1, int p2) async => 1;
-  objFuncParam objfp = (int p1, int p2) async => 1;
+  IntFuncParam intfp = (int p1, int p2) async => 1;
+  NumFuncParam numfp = (int p1, int p2) async => 1;
+  ObjFuncParam objfp = (int p1, int p2) async => 1;
 }

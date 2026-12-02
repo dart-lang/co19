@@ -8,23 +8,23 @@
 /// the static type of e.
 /// In any case where Ti, 1 <= i <= n + k, is not specified, it is considered
 /// to have been specified as dynamic.
+///
 /// @description Checks that the static type of function literal of the form
 /// (T1 a1,...,Tn an, {Tn+1 xn+1: d1,...,Tn+k xn+k: dk}) async => e is
 /// (T1,...,Tn, {Tn+1 xn+1,...,Tn+k xn+k}) -> Future<flatten(T0)>.
 /// @author ngl@unipro.ru
 
-
 import 'dart:async';
 
-typedef Future<bool> boolFuncParam(bool p1, {bool? p2});
-typedef Future<Object> objBoolFuncParam(bool p1, {bool? p2});
-typedef Future<List> listFuncParam({Map? m});
-typedef Future<Object> objListFuncParam({Map? m});
+typedef BoolFuncParam = Future<bool> Function(bool p1, {bool? p2});
+typedef ObjBoolFuncParam = Future<Object> Function(bool p1, {bool? p2});
+typedef ListFuncParam = Future<List> Function({Map? m});
+typedef ObjListFuncParam = Future<Object> Function({Map? m});
 
 main() {
-  boolFuncParam bfp = (bool p1, {bool? p2}) async => false;
-  objBoolFuncParam ofp = (bool p1, {bool? p2 = false}) async => true;
+  BoolFuncParam bfp = (bool p1, {bool? p2}) async => false;
+  ObjBoolFuncParam ofp = (bool p1, {bool? p2 = false}) async => true;
 
-  listFuncParam lfp = ({Map? m = const {}}) async => [m];
-  objListFuncParam olfp = ({Map? m}) async => [[m]];
+  ListFuncParam lfp = ({Map? m = const {}}) async => [m];
+  ObjListFuncParam olfp = ({Map? m}) async => [[m]];
 }

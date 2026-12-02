@@ -8,19 +8,19 @@
 /// the static type of e.
 /// In any case where Ti, 1 <= i <= n + k, is not specified, it is considered
 /// to have been specified as dynamic.
+///
 /// @description Checks that it is a compile error if a function literal of
 /// the form (T1 a1,...,Tn an, {Tn+1 xn+1 = d1,...,Tn+k xn+k = dk}) async => e,
 /// where the type of e is bool is assigned to a variable of a function type
 /// with a Future<int> return type.
 /// @author ngl@unipro.ru
 
-
 import 'dart:async';
 
-typedef Future<int> boolFuncParam(bool p1, {bool? p2});
+typedef BoolFuncParam = Future<int> Function(bool p1, {bool? p2});
 
 main() {
-  boolFuncParam bfp = (bool p1, {bool? p2}) async => false;
+  BoolFuncParam bfp = (bool p1, {bool? p2}) async => false;
 //                                                   ^
 // [analyzer] unspecified
 // [cfe] unspecified

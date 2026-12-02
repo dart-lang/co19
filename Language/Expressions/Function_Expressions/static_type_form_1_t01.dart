@@ -8,54 +8,54 @@
 /// of e.
 /// In any case where Ti, 1 <= i <= n + k, is not specified, it is considered
 /// to have been specified as dynamic.
+///
 /// @description Checks that the static type of function literal of the form
 /// (T1 a1,...,Tn an, [Tn+1 xn+1 = d1,...,Tn+k xn+k = dk]) => e or
 /// id(T1 a1,...,Tn an, [Tn+1 xn+1 = d1,...,Tn+k xn+k = dk]) => e
 /// is (T1,...,Tn, [Tn+1 xn+1,...,Tn+k xn+k]) -> T0.
 /// @author msyabro
 
-
 int libf() { return 1; }
 
-typedef bool boolFunc();
-typedef int intFunc();
-typedef num numFunc();
-typedef String stringFunc();
-typedef List listFunc();
+typedef BoolFunc = bool Function();
+typedef IntFunc = int Function();
+typedef NumFunc = num Function();
+typedef StringFunc = String Function();
+typedef ListFunc = List Function();
 
-typedef bool boolFuncParam(bool p1, [bool p2]);
-typedef int intFuncParam(int p1, int p2);
-typedef String stringFuncParam(String s);
-typedef List listFuncParam([Map m]);
+typedef BoolFuncParam = bool Function(bool p1, [bool p2]);
+typedef IntFuncParam = int Function(int p1, int p2);
+typedef StringFuncParam = String Function(String s);
+typedef ListFuncParam = List Function([Map m]);
 
 main() {
-  boolFunc bf = () => true;
+  BoolFunc bf = () => true;
   bf = () => 1 < 2;
   bf = () => true || false;
 
-  intFunc intf = () => 1;
+  IntFunc intf = () => 1;
   intf = () => 1 + 2;
   intf = () => libf();
 
-  numFunc numf = () => 1;
+  NumFunc numf = () => 1;
   numf = () => 1.0;
   numf = () => 0;
 
-  stringFunc sf = () => "";
+  StringFunc sf = () => "";
   sf = () => "a""b";
 
-  listFunc lf = () => [];
+  ListFunc lf = () => [];
   lf = () => const [1, 2, 3];
 
-  boolFuncParam bfp = (bool p1, [bool? p2]) => false;
+  BoolFuncParam bfp = (bool p1, [bool? p2]) => false;
   bfp = (bool p1, [bool p2 = false]) => false && true;
 
-  intFuncParam ifp = (int p1, int p2) => 0;
+  IntFuncParam ifp = (int p1, int p2) => 0;
   ifp = (int i1, int i2) => 1 - 2;
 
-  stringFuncParam sfp = (String s) => "string";
+  StringFuncParam sfp = (String s) => "string";
   sfp = (String p) => "";
 
-  listFuncParam lfp = ([Map m = const {}]) => [m];
+  ListFuncParam lfp = ([Map m = const {}]) => [m];
   lfp = ([Map? m]) => [[m]];
 }
