@@ -11,21 +11,20 @@
 /// expressions don't produce compile-time errors.
 /// @author kaigorodov
 
-
 abstract class I {}
 class C implements I{}
-typedef tf();
+typedef TF = dynamic Function();
 
 main() {
   () {}();
   (k) { return k; }(1);
   (() => 1)();
   ((C? x, y) => new C())(null, null);
-  ((C? p1, tf? p2, [tf? p3]) => null)(null, null);
-  ((C? p1, tf? p2, {tf? p3}) => null)(null, null);
+  ((C? p1, TF? p2, [TF? p3]) => null)(null, null);
+  ((C? p1, TF? p2, {TF? p3}) => null)(null, null);
 
-  (tf? p1, tf? p2, [tf? p3]) => null;
+  (TF? p1, TF? p2, [TF? p3]) => null;
   try {
-    ((tf? p1, tf? p2, [tf? p3]) => null)(null, null);
+    ((TF? p1, TF? p2, [TF? p3]) => null)(null, null);
   } catch (x) {}
 }

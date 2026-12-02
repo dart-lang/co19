@@ -7,19 +7,17 @@
 /// functionExpression:
 ///   formalParameterList functionExpressionBody
 /// ;
-/// @description Checks that it is a compile-time error to call non-function type
-/// as a function.
+/// @description Checks that it is a compile-time error to call an expression
+/// of a non-function type as a function.
 /// @author sgrekhov@unipro.ru
-
-typedef tf();
 
 main() {
   null();
 //^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
-  (tf p1, tf p2) => null();
-//                  ^^^^
+  () => null();
+//      ^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
   42();

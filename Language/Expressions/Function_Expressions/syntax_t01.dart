@@ -12,11 +12,10 @@
 /// @author kaigorodov
 /// @note the test split into t01 and t05
 
-
 abstract class I {}
 class C implements I {}
 
-typedef int tf(int x, double y);
+typedef TF = int Function(int x, double y);
 
 main() {
   // as right side of an assignment
@@ -26,8 +25,8 @@ main() {
   var g2 = (int k) => k;
   var interfaceFunc = (C x, y) => new C();
   var classFunc = ([p1, String? p2]) { var x = p2; };
-  var funcFunc = (tf p1, tf p2, [tf? p3]) => null;
-  var funcFunc1 = (tf p1, tf p2, {tf? p3}) => null;
+  var funcFunc = (TF p1, TF p2, [TF? p3]) => null;
+  var funcFunc1 = (TF p1, TF p2, {TF? p3}) => null;
 
   // as function expression statement
   () {};
@@ -35,7 +34,7 @@ main() {
   () => 1;
   (C x, y) => new C();
   ([p1, String? p2]) { { var x = 1; } };
-  (tf p1, tf p2, [tf? p3]) => null;
+  (TF p1, TF p2, [TF? p3]) => null;
 
   // as an invocation of function expression
   // see test A01/t05
