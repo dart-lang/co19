@@ -10,8 +10,8 @@
 /// `library` is used as the declared name of a type alias.
 /// @author ngl@unipro.ru
 
-typedef int library();
-//          ^^^^^^^
+typedef library = int Function();
+//      ^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

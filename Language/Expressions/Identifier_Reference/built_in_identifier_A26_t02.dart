@@ -41,8 +41,8 @@ extension Ext<augment> on List {}
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef int F1<augment>();
-//             ^^^^^^^
+typedef F1<augment> = int Function();
+//         ^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

@@ -10,8 +10,8 @@
 /// `abstract` is used as the declared name of a type alias.
 /// @author rodionov
 
-typedef int abstract();
-//          ^^^^^^^^
+typedef abstract = int Function();
+//      ^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

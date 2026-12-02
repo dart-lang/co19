@@ -10,8 +10,8 @@
 /// `interface` is used as the declared name of a type alias.
 /// @author sgrekhov22@gmail.com
 
-typedef int interface();
-//          ^^^^^^^^^
+typedef interface = int Function();
+//      ^^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

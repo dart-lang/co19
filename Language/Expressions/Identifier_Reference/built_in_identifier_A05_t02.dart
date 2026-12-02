@@ -39,8 +39,8 @@ extension Ext<dynamic> on List {}
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef int F1<dynamic>();
-//             ^^^^^^^
+typedef F1<dynamic> = int Function();
+//         ^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

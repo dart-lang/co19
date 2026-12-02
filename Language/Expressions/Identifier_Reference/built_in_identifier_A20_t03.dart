@@ -12,8 +12,8 @@
 
 // SharedOptions=--enable-experiment=variance
 
-typedef int out();
-//          ^^^
+typedef out = int Function();
+//      ^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

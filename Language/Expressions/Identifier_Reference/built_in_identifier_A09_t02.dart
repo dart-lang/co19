@@ -39,8 +39,8 @@ extension Ext<factory> on List {}
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef int F1<factory>();
-//             ^^^^^^^
+typedef F1<factory> = int Function();
+//         ^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

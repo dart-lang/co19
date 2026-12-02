@@ -10,8 +10,8 @@
 /// `get` is used as the declared name of a type alias.
 /// @author rodionov
 
-typedef int get();
-//          ^^^
+typedef get = int Function();
+//      ^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

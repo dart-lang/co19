@@ -39,8 +39,8 @@ extension Ext<static> on List {}
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef int F1<static>();
-//             ^^^^^^
+typedef F1<static> = int Function();
+//         ^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

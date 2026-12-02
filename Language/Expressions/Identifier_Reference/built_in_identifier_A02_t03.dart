@@ -10,8 +10,8 @@
 /// `as` is used as the declared name of a type alias.
 /// @author ngl@unipro.ru
 
-typedef int as();
-//          ^^
+typedef as = int Function();
+//      ^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

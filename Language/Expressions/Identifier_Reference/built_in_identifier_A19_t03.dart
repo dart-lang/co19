@@ -10,8 +10,8 @@
 /// `operator` is used as the declared name of a type alias.
 /// @author rodionov
 
-typedef int operator();
-//          ^^^^^^^^
+typedef operator = int Function();
+//      ^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

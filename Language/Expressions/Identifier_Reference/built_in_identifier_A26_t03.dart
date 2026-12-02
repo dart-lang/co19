@@ -12,8 +12,8 @@
 
 // SharedOptions=--enable-experiment=augmentations
 
-typedef int augment();
-//          ^^^^^^^
+typedef augment = int Function();
+//      ^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

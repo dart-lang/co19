@@ -39,8 +39,8 @@ extension Ext<required> on List {}
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef int F1<required>();
-//             ^^^^^^^^
+typedef F1<required> = int Function();
+//         ^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
