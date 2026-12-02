@@ -25,7 +25,7 @@
 /// initializer references an instance method rather than a variable.
 /// @author rodionov
 
-typedef void Foo();
+typedef Foo = void Function();
 
 class C {
   C() : bar = null {}

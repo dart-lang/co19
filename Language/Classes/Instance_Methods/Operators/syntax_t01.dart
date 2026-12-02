@@ -20,7 +20,7 @@
 /// parameter, void or no return type at all) can be specified for any operator.
 /// @author iefremov
 
-typedef int Foo(double d);
+typedef Foo = int Function(double d);
 
 class C<T> {
   int operator +(v) => 42;

@@ -27,7 +27,7 @@ abstract class I<T, U, V> {
 
 class M<T, U, V> implements I<T, U, V> {}
 
-typedef f();
+typedef f = dynamic Function();
 
 main() {
   I<S2, num, Function> m1 = new I<S3, int, f>();

@@ -11,8 +11,8 @@
 /// in a class's implements clause denotes a function type.
 /// @author rodionov
 
-typedef void Foo();
-typedef int Baz<T extends num>(T t, {String s});
+typedef Foo = void Function();
+typedef Baz<T extends num> = int Function(T t, {String s});
 
 class A implements Foo {}
 //                 ^
