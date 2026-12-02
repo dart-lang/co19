@@ -20,9 +20,8 @@ typedef FutureFunc = Future Function();
 
 main() {
   FutureFunc ff1 = () async {};
-  ff1 = (int p1, {int p2: 1}) async {};
-//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ff1 = (int p1, {int p2 = 1}) async {};
+//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
-
 }

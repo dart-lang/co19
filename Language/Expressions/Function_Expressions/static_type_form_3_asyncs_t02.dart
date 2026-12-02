@@ -21,10 +21,7 @@ typedef StreamFuncParam = Stream Function(int p1, {bool p2});
 main() {
   StreamFuncParam sfp1 = (int p1, {bool? p2}) async* {};
   sfp1 = (int p1, {int? p2}) async* {};
-//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+//       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
-
-
-  sfp1(2);
 }
