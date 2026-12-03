@@ -9,7 +9,7 @@
 /// not denote a class.
 /// @author msyabro
 
-typedef int f(int x, int y);
+typedef f = int Function(int x, int y);
 
 main() {
   new f();

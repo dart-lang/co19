@@ -24,7 +24,7 @@ class C implements I {
 
 abstract class G<S, T> {}
 
-typedef bool func(int i);
+typedef func = bool Function(int i);
 
 main() {
   Expect.throws(() { 1 as func;            }, (e) => e is TypeError);

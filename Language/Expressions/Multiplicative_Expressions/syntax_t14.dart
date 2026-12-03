@@ -22,8 +22,7 @@
 /// error.
 /// @author msyabro
 
-
-typedef int f();
+typedef f = int Function();
 
 main() {
   f * 1;

@@ -9,8 +9,7 @@
 /// @description Checks that it is a compile-time error if T is a type alias.
 /// @author msyabro
 
-
-typedef foo();
+typedef foo = dynamic Function();
 
 main() {
   const foo();

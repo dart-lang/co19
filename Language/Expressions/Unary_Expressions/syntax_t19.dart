@@ -31,8 +31,7 @@
 /// a reference to a function type alias name without a compile error.
 /// @author msyabro
 
-
-typedef f();
+typedef f = dynamic Function();
 
 main() {
   ~f;

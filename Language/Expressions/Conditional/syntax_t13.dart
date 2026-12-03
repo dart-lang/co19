@@ -13,8 +13,7 @@
 /// error.
 /// @author msyabro
 
-
-typedef int fun();
+typedef fun = int Function();
 
 main() {
   try {

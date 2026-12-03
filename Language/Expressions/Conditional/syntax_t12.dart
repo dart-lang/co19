@@ -12,8 +12,7 @@
 /// used as the condition in a conditional expression without a compile error.
 /// @author msyabro
 
-
-typedef int fun();
+typedef fun = int Function();
 
 main() {
   fun ? 1 : 2;

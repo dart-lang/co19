@@ -19,7 +19,7 @@ n() => null;
 
 class C {}
 abstract class G<S, T> {}
-typedef bool func(int);
+typedef func = bool Function(int);
 
 main() {
     Expect.isNull(n() as int?, "null expected");

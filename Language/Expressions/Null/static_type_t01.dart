@@ -9,10 +9,9 @@
 /// static type warnings.
 /// @author hlodvig
 
-
 class A {}
 
-typedef F();
+typedef F = dynamic Function();
 
 main() {
   var v = null;

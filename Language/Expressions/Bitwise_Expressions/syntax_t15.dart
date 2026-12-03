@@ -27,7 +27,7 @@
 /// used as the second operand of a bitwise expression without a compile error.
 /// @author kaigorodov
 
-typedef String fun();
+typedef fun = String Function();
 
 main() {
   1 ^ 2 ^ fun;
