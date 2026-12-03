@@ -53,6 +53,11 @@ enum E<X> {
   e1<String>._();
 
   const E._();
+  // `Type get t => X;` is not declared here because the factory constructors
+  // of `ExtE` can only return one of the existing enum values. Type arguments
+  // of the enum values are determined at compile time and do not depend on the
+  // type arguments of the constructor invocation. So, there's nothing to check
+  // at run time.
 }
 
 extension type ET<X>._(String id) {
@@ -88,6 +93,7 @@ main() {
   var c1 = new C.named("1");
   c1.expectStaticType<Exactly<C<dynamic>>>();
   Expect.equals("ExtC.named(1)", c1.id);
+  Expect.equals(dynamic, c1.t);
   var c2 = new C<int>.named("2");
   c2.expectStaticType<Exactly<C<int>>>();
   Expect.equals("ExtC.named(2)", c2.id);
@@ -110,6 +116,7 @@ main() {
   var m1 = new M.named("1");
   m1.expectStaticType<Exactly<M<dynamic>>>();
   Expect.equals("ExtM.named(1)", m1.id);
+  Expect.equals(dynamic, m1.t);
   var m2 = new M<int>.named("2");
   m2.expectStaticType<Exactly<M<int>>>();
   Expect.equals("ExtM.named(2)", m2.id);
@@ -132,6 +139,7 @@ main() {
   var mc1 = new MC.named("1");
   mc1.expectStaticType<Exactly<MC<dynamic>>>();
   Expect.equals("ExtMC.named(1)", mc1.id);
+  Expect.equals(dynamic, mc1.t);
   var mc2 = new MC<int>.named("2");
   mc2.expectStaticType<Exactly<MC<int>>>();
   Expect.equals("ExtMC.named(2)", mc2.id);
@@ -171,6 +179,7 @@ main() {
   var et1 = new ET.named("1");
   et1.expectStaticType<Exactly<ET<dynamic>>>();
   Expect.equals("ExtET.named(1)", et1.id);
+  Expect.equals(dynamic, et1.t);
   var et2 = new ET<int>.named("2");
   et2.expectStaticType<Exactly<ET<int>>>();
   Expect.equals("ExtET.named(2)", et2.id);

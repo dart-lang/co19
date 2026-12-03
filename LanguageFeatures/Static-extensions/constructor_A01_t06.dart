@@ -31,7 +31,7 @@ extension Ext2 on ET<void> {
 }
 
 extension Ext3 on ET<Object?> {
-  factory foo(int v) = ET._;
+  factory foo(int v) = ET<Never>._;
 //^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified

@@ -23,6 +23,9 @@ import '../../Utils/expect.dart';
 const k = "top-level k";
 String v = "top-level v";
 String get g => "top-level g";
+set s(String value) {
+  v = value;
+}
 String m() => "top-level m()";
 
 class C {
@@ -138,4 +141,6 @@ main() {
 
   Expect.equals("ExtET.k;ExtET.v;ExtET.g;ExtET.m()", ET.named().id);
   Expect.equals("x;ExtET.k;ExtET.v;ExtET.g;ExtET.m()", ET.named("x").id);
+
+  Expect.equals("top-level v", v);
 }

@@ -14,10 +14,13 @@
 /// contains.
 ///
 /// @description Checks that if `C` is a type alias whose expansion is a type
-/// of the form `D<U1, ..., Um>`, then instance creation expressions and
-/// constructor tearoffs of the form `C.name`, `C<TypeArguments>.name`, `C` and
-/// `C<TypeArguments>` refer to the constructor declared by the extension with
-/// on-declaration `D`, as if the type alias was expanded.
+/// of the form `D<U1, ..., Um>`, then instance creation expressions of the form
+/// `C.name(arguments)`, `C<TypeArguments>.name(arguments)`, `C(arguments)`,
+/// `C<TypeArguments>(arguments)`, `C.new(arguments)`,
+/// `C<TypeArguments>.new(arguments)` and constructor tearoffs of the form
+/// `C.name`, `C<TypeArguments>.name`, `C.new` and `C<TypeArguments>.new` refer
+/// to the constructor declared by the extension with on-declaration `D`, as if
+/// the type alias was expanded.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=static-extensions
@@ -47,6 +50,13 @@ mixin class MC<X> {
   Type get t => X;
 }
 
+enum E<X> {
+  e0<int>._(),
+  e1<String>._();
+
+  E._();
+}
+
 extension type ET<X>._(String id) {
   Type get t => X;
 }
@@ -57,6 +67,9 @@ typedef MInt = M<int>;
 typedef MAlias<T> = M<T>;
 typedef MCInt = MC<int>;
 typedef MCAlias<T> = MC<T>;
+typedef EInt = E<int>;
+typedef EString = E<String>;
+typedef EAlias<T> = E<T>;
 typedef ETInt = ET<int>;
 typedef ETAlias<T> = ET<T>;
 
@@ -73,6 +86,11 @@ extension ExtM<T> on M<T> {
 extension ExtMC<T> on MC<T> {
   factory named(String id) => MC<T>._()..id = "ExtMC.named($id)";
   factory(String id) => MC<T>._()..id = "ExtMC($id)";
+}
+
+extension ExtE<T> on E<T> {
+  factory named() => E.e0 as E<T>;
+  factory() => E.e1 as E<T>;
 }
 
 extension ExtET<T> on ET<T> {
@@ -152,6 +170,26 @@ main() {
   mc6.expectStaticType<Exactly<MC<String> Function(String)>>();
   Expect.equals("ExtMC(6)", mc6("6").id);
   Expect.equals(ExtMC<String>.new, mc6);
+
+  var e1 = EInt.named();
+  e1.expectStaticType<Exactly<E<int>>>();
+  Expect.equals(E.e0, e1);
+  var e2 = EString();
+  e2.expectStaticType<Exactly<E<String>>>();
+  Expect.equals(E.e1, e2);
+  var e3 = EAlias<int>.named();
+  e3.expectStaticType<Exactly<E<int>>>();
+  Expect.equals(E.e0, e3);
+  EAlias<String> e4 = EAlias.new();
+  Expect.equals(E.e1, e4);
+  var e5 = EInt.named;
+  e5.expectStaticType<Exactly<E<int> Function()>>();
+  Expect.equals(E.e0, e5());
+  Expect.equals(ExtE<int>.named, e5);
+  var e6 = EAlias<String>.new;
+  e6.expectStaticType<Exactly<E<String> Function()>>();
+  Expect.equals(E.e1, e6());
+  Expect.equals(ExtE<String>.new, e6);
 
   var et1 = ETInt.named("1");
   et1.expectStaticType<Exactly<ET<int>>>();
