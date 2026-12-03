@@ -34,7 +34,7 @@ test(String method, int contentLength) async {
         Expect.isNotNull(request.headers);
         Expect.equals(server.port, request.headers.port);
         Expect.equals(localhost, request.headers.host);
-        Expect.equals(contentLength, contentLength);
+        Expect.equals(contentLength, request.headers.contentLength);
         return request.close();
   }).then((HttpClientResponse response) {
     response.cast<List<int>>().transform(utf8.decoder).listen((content) {});
@@ -45,7 +45,7 @@ test(String method, int contentLength) async {
 main() {
   test("get", 0);
   test("head", 0);
-  test("delete", -1);
+  test("delete", 0);
   test("put", -1);
   test("post", -1);
   test("patch", -1);
