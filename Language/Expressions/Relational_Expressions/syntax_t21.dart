@@ -20,8 +20,7 @@
 /// operand in a relational expression without a compile error.
 /// @author kaigorodov
 
-
-typedef void proc();
+typedef proc = void Function();
 
 main() {
   1 >= proc;

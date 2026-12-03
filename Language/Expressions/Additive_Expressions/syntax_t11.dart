@@ -17,8 +17,7 @@
 /// @description Checks that a function type alias name can not be used
 /// as left operand in an additive expression. It is a compile error.
 
-
-typedef f();
+typedef f = dynamic Function();
 
 main() {
   try {

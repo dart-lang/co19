@@ -12,4 +12,4 @@ class A {
   static var y;
 }
 
-typedef int B(String s);
+typedef B = int Function(String s);

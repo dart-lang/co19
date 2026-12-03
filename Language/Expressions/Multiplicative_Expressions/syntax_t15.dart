@@ -21,8 +21,7 @@
 /// used as the right operand of a multiplicative expression without a compile error.
 /// @author msyabro
 
-
-typedef int f();
+typedef f = int Function();
 
 main() {
   1 / f;

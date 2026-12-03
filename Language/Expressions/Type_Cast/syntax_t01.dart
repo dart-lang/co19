@@ -19,7 +19,7 @@ class C implements I {}
 class G<Q, R> {}
 class GG<S, T> extends G<S, T> {}
 
-typedef String func(num n, String p);
+typedef func = String Function(num n, String p);
 num f(double d, Pattern p) { return double.nan; }
 
 main() {

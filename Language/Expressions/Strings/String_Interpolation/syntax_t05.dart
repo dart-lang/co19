@@ -15,8 +15,7 @@
 /// Reference).
 /// @author kaigorodov
 
-
-typedef int fun();
+typedef fun = int Function();
 
 main() {
   '$fun';

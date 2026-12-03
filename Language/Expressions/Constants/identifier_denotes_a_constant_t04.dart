@@ -15,8 +15,8 @@
 
 import '../../../Utils/expect.dart';
 
-typedef int F(int);
-typedef T FF<T>(T);
+typedef F = int Function(int);
+typedef FF<T> = T Function(T);
 
 const a = F;
 const b = FF;

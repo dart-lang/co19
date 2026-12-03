@@ -13,7 +13,7 @@
 /// operand of a type test expression is a type alias name.
 /// @author kaigorodov
 
-typedef f();
+typedef f = dynamic Function();
 
 main() {
   f is Type;

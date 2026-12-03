@@ -27,8 +27,7 @@
 /// error.
 /// @author msyabro
 
-
-typedef f();
+typedef f = dynamic Function();
 
 main() {
   try {

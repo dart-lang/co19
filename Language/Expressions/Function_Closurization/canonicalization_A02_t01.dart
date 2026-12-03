@@ -41,7 +41,7 @@ class D extends C {
 X foo<X>(X x) => x;
 Y bar<Y>(Y y) => y;
 
-typedef int Func(int i);
+typedef Func = int Function(int i);
 
 main() {
   const Func e1 = foo;

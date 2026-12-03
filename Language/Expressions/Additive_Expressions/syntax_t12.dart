@@ -18,8 +18,7 @@
 /// as right operand in an additive expression. It is a compile error.
 /// @author msyabro
 
-
-typedef f();
+typedef f = dynamic Function();
 
 main() {
   try {

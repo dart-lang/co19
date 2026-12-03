@@ -18,8 +18,7 @@
 /// used as the first operand of a shift expression without a compile error
 /// @author kaigorodov
 
-
-typedef void proc();
+typedef proc = void Function();
 
 main() {
   proc >> 1;
