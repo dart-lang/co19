@@ -12,15 +12,18 @@
 /// type T0 and named optional parameters Tn+1 pn+1, ..., Tn+k pn+k. Then the
 /// type of F is (T1, ..., Tn, {Tn+1 pn+1, ..., Tn+k pn+k}) → T0.
 /// The run time type of a function object always implements the class Function.
+///
 /// @description Checks the type of functions with parameters. Also checks that
 /// run time type of a function object always implements the class Function.
 /// @author ngl@unipro.ru
 
+// ignore_for_file: unnecessary_type_check
+
 import "../../../Utils/expect.dart";
 
-typedef int F1(int i1);
-typedef int F2(int i1, int i2, [int p3, int p4]);
-typedef int F3(int i1, int p2, int p3, {int p4, int p5});
+typedef F1 = int Function(int i1);
+typedef F2 = int Function(int i1, int i2, [int p3, int p4]);
+typedef F3 = int Function(int i1, int p2, int p3, {int p4, int p5});
 
 main() {
   int f1(int p1) {return p1;};

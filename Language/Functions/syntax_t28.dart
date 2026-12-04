@@ -21,8 +21,8 @@
 /// of a function of the form [functionSignature '=>' expression ';'].
 /// @author msyabro
 
-f() => typedef void f();
-//                     ^
+f() => typedef F = void Function();
+//             ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

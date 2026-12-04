@@ -30,19 +30,19 @@
 /// formal parameters do not cause any errors.
 /// @author msyabro
 
-func_func(void g(x)?) {}
+func_func(void Function(dynamic x)? g) {}
 func_typed(int? $) {}
 func_undeclared(z) {}
-func(x, int? y, void f()?) {}
+func(x, int? y, void Function()? f) {}
 
 class A<TypeParam> {
   A(this.x);
   A.named(TypeParam this.x);
   var x;
-  method_func(void g(x)? ) {}
+  method_func(void Function(dynamic x)? g) {}
   method_typed(int? x) {}
   method_undeclared(z) {}
-  method(x, int? y, void f()?) {}
+  method(x, int? y, void Function()? f) {}
 }
 
 main() {

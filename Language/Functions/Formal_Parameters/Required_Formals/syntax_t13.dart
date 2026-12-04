@@ -29,8 +29,8 @@
 /// @author ilya
 
 main() {
-  f(this.x(y)) {}
-//  ^
+  f(Function(dynamic y) this.x) {}
+//                      ^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
