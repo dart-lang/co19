@@ -27,9 +27,8 @@
 /// allowed in library functions.
 /// @author ilya
 
-
-f(this.x(y)) {}
-//^
+f(Function(dynamic y) this.x) {}
+//                    ^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

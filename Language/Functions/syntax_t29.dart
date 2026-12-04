@@ -22,10 +22,9 @@
 ///
 /// @author msyabro
 
-
 f() {
-  typedef void f();
-//               ^
+  typedef F = void Function();
+//^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 }

@@ -27,9 +27,8 @@
 /// parameter of a function type has default values
 /// @author ilya
 
-
-f(g([x = 1])) {}
-//     ^
+f(Function([dynamic x = 1]) g) {}
+//                    ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

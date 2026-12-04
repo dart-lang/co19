@@ -20,7 +20,7 @@
 /// @author msyabro
 
 void func() {}
-void f(void f()) {}
+void f(void Function() f) {}
 x() => f(func);
 
 class A {
@@ -41,7 +41,7 @@ class A {
 }
 
 main() {
-  f(g(h())) {}
+  f(Function(Function() h) g) {}
   int func([int? x = null, int? y = null, int? z = null]) => 3;
   int foo(Object x, y) => func(1, 2, 3);
 }
