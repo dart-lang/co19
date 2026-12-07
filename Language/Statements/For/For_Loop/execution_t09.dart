@@ -21,16 +21,16 @@
 
 import '../../../../Utils/expect.dart';
 
-typedef int foo();
+typedef Foo = int Function();
 
 main() {
-  List<foo> closures = <foo>[];
+  List<Foo> closures = <Foo>[];
   for (int i = 0; i < 10; i++) {
     closures.add(() => i);
   }
 
   int cnt = 0;
-  for (foo f in closures) {
+  for (Foo f in closures) {
     Expect.equals(cnt++, f());
   }
 }

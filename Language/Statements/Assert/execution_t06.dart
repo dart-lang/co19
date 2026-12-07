@@ -16,16 +16,15 @@
 /// value of type bool.
 /// @author rodionov
 
+typedef BoolFunc = bool Function();
 
-typedef bool boolfunc();
-
-boolfunc foo() {
+BoolFunc foo() {
   return (() => true);
 }
 
 main() {
-  assert (foo);
-//        ^
+  assert(foo);
+//       ^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 }

@@ -15,7 +15,7 @@ class E1 implements Exception {}
 class E2 extends E1 {}
 class E3 extends E1 {}
 
-int test1(void f()) {
+int test1(void Function() f) {
   int log = 0;
   void append(int digit) { log = log * 10 + digit; }
 
@@ -34,7 +34,7 @@ int test1(void f()) {
   return log;
 }
 
-int test2(void f()) {
+int test2(void Function() f) {
   int log = 0;
   void append(int digit) { log = log * 10 + digit; }
 
@@ -54,7 +54,7 @@ int test2(void f()) {
   return log;
 }
 
-void test(void f()) {
+void test(void Function() f) {
   Expect.equals(test1(f), test2(f));
 }
 
