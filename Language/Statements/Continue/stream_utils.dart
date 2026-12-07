@@ -15,7 +15,6 @@ Stream makeStream(Iterable iterable,
 class _StreamWrapper extends Stream {
   late Stream _stream;
   Function? _beforeCancel;
-
   _StreamWrapper(this._stream, this._beforeCancel);
 
   @override
@@ -27,8 +26,8 @@ class _StreamWrapper extends Stream {
   }
 }
 
-class _StreamSubscriptionWrapper<T> implements StreamSubscription<T> {
-  StreamSubscription<T> _streamSubscription;
+class _StreamSubscriptionWrapper implements StreamSubscription {
+  StreamSubscription _streamSubscription;
   Function? _beforeCancel;
   _StreamSubscriptionWrapper(this._streamSubscription, this._beforeCancel);
 
@@ -39,7 +38,7 @@ class _StreamSubscriptionWrapper<T> implements StreamSubscription<T> {
 
   @override
   Future cancel() {
-    if (_beforeCancel != null ) {
+    if (_beforeCancel != null) {
       (_beforeCancel as Function)();
     }
     return _streamSubscription.cancel();
@@ -49,7 +48,7 @@ class _StreamSubscriptionWrapper<T> implements StreamSubscription<T> {
   bool get isPaused => _streamSubscription.isPaused;
 
   @override
-  void onData(void Function(T data)? handleData) {
+  void onData(void Function(dynamic data)? handleData) {
     _streamSubscription.onData(handleData);
   }
 
@@ -64,7 +63,7 @@ class _StreamSubscriptionWrapper<T> implements StreamSubscription<T> {
   }
 
   @override
-  void pause([Future<void>? resumeSignal]) {
+  void pause([Future? resumeSignal]) {
     _streamSubscription.pause(resumeSignal);
   }
 
