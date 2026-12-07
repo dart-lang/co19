@@ -19,7 +19,7 @@ import '../../Utils/static_type_helper.dart';
 typedef Alias<T>(T t);
 
 Alias testme = (a) {
-  // For historical reasons the upper bound of T is `dynamic`
+  // For historical reasons, `T` is inferred as `dynamic`
   a.testDynamic;
 };
 
