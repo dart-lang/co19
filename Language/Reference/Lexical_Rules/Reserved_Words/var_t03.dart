@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void var();
-//           ^
+typedef var = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

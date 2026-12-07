@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void break();
-//           ^
+typedef break = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void catch();
-//           ^
+typedef catch = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

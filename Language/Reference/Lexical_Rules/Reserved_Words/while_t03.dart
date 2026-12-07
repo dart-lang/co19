@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void while();
-//           ^
+typedef while = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

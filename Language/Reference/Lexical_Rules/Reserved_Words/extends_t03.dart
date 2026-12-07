@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void extends();
-//           ^
+typedef extends = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void try();
-//           ^
+typedef try = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

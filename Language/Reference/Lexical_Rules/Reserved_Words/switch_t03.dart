@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void switch();
-//           ^
+typedef switch = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

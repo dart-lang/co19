@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void null();
-//           ^
+typedef null = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

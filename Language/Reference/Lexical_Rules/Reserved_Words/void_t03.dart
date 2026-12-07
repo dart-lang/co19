@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void void();
-//           ^
+typedef void = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

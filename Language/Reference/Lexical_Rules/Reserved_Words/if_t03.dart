@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void if();
-//           ^
+typedef if = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
