@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void throw();
-//           ^
+typedef throw = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

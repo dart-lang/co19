@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void default();
-//           ^
+typedef default = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

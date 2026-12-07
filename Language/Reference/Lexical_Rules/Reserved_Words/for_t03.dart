@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void for();
-//           ^
+typedef for = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

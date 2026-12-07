@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void continue();
-//           ^
+typedef continue = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

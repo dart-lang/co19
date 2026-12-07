@@ -10,8 +10,8 @@
 /// @author ngl@unipro.ru
 
 
-typedef void enum();
-//           ^
+typedef enum = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

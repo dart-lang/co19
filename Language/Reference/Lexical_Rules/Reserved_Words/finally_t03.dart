@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void finally();
-//           ^
+typedef finally = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

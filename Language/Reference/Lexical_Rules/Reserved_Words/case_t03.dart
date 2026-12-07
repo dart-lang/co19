@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void case();
-//           ^
+typedef case = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

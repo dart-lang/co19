@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void const();
-//           ^
+typedef const = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

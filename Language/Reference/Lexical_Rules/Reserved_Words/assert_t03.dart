@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void assert();
-//           ^
+typedef assert = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

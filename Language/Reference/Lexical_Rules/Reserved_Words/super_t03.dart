@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void super();
-//           ^
+typedef super = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

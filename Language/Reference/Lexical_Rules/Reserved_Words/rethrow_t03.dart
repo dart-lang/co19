@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void rethrow();
-//           ^
+typedef rethrow = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

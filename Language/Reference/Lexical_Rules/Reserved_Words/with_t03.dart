@@ -10,8 +10,8 @@
 /// @author rodionov
 
 
-typedef void with();
-//           ^
+typedef with = void Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
