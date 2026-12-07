@@ -5,16 +5,16 @@
 /// @assertion If a declaration d named n is in the namespace induced by a 
 /// scope S, then d hides any declaration named n that is available in the 
 /// lexically enclosing scope of S.
+///
 /// @description Checks that a type parameter correctly hides a function type 
-/// alias and no static warning is produced.
+/// alias and no error is produced.
 /// @author iefremov
 
+typedef Foo = dynamic Function();
 
-typedef foo();
-
-class C<foo> {
-  C(foo boo) {
-    foo f = boo;
+class C<Foo> {
+  C(Foo boo) {
+    Foo f = boo;
   }
 }
 

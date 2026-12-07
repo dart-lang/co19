@@ -12,12 +12,11 @@
 /// declares two identically named parameters.
 /// @author iefremov
 
-
-typedef f(x, x);
-//           ^
+typedef F = dynamic Function(dynamic x, dynamic x);
+//                                              ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
 main() {
-  f foo = (x, y) {};
+  F foo = (x, y) {};
 }

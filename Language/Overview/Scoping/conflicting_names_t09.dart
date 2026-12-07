@@ -13,13 +13,13 @@
 /// declaration with the same name are declared within the library scope.
 /// @author msyabro
 
-class conflictingName {}
+class ConflictingName {}
 
-typedef conflictingName();
+typedef ConflictingName = dynamic Function();
 //      ^^^^^^^^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
 main() {
-  print(conflictingName);
+  print(ConflictingName);
 }

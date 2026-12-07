@@ -5,13 +5,13 @@
 /// @assertion If a declaration d named n is in the namespace induced by a 
 /// scope S, then d hides any declaration named n that is available in the 
 /// lexically enclosing scope of S.
-/// @description Checks that no warning is produced if a local variable 
+///
+/// @description Checks that no error is produced if a local variable
 /// introduces a name that is identical to a function type alias available in 
 /// the current scope.
 /// @author iefremov
 
-
-typedef foo();
+typedef foo = dynamic Function();
 
 main() {
   var foo;

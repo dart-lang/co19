@@ -18,7 +18,7 @@
 import "../lib.dart";
 
 class _InaccessibleClass {}
-typedef _inaccessibleFuncType(p1);
+typedef _InaccessibleFuncType = dynamic Function(dynamic p1);
 var _inaccessibleVariable;
 _inaccessibleFunction() {}
 

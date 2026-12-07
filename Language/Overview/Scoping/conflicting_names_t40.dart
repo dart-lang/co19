@@ -12,12 +12,11 @@
 /// declares a positional and an optional parameter using the same name.
 /// @author iefremov
 
-
-typedef f(x, [x]);
-//            ^
+typedef F = dynamic Function(dynamic x, [dynamic x]);
+//                                               ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
 main() {
-  f foo = (x, [y]) {};
+  F foo = (x, [y]) {};
 }

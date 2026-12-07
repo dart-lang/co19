@@ -12,12 +12,11 @@
 /// specifies two type parameters with the same name.
 /// @author iefremov
 
-
-typedef f<T, T>();
+typedef F<T, T> = dynamic Function();
 //           ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
 main() {
-  f<int, String> foo = () {};
+  F<int, String> foo = () {};
 }

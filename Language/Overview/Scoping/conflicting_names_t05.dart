@@ -15,7 +15,7 @@
 
 void conflictingName() {}
 
-typedef conflictingName();
+typedef conflictingName = dynamic Function();
 //      ^
 // [analyzer] unspecified
 // [cfe] unspecified

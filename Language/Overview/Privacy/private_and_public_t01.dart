@@ -23,7 +23,7 @@ class C extends AccessibleClass {}
 main() {
   AccessibleClass c = new AccessibleClass();
   AccessibleClass c2 = new C();
-  accessibleFuncType f = () => 42;
+  AccessibleFuncType f = () => 42;
   accessibleFunction();
   accessibleVariable = 1;
 }

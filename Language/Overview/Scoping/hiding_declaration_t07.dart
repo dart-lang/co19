@@ -13,6 +13,6 @@ import "../../../Utils/expect.dart";
 
 main() {
   int g() {return 1;}
-  int f(int g()) {return g();}
+  int f(int Function() g) {return g();}
   Expect.equals(2, f(() => 2));
 }

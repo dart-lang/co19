@@ -17,7 +17,7 @@
 import "../lib.dart" as lib;
 
 main() {
-  (p) {} is lib._inaccessibleFuncType;
+  (p) {} is lib._InaccessibleFuncType;
 //          ^
 // [analyzer] unspecified
 // [cfe] unspecified

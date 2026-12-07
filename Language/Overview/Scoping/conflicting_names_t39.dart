@@ -12,11 +12,11 @@
 /// declares two identically named optional parameters.
 /// @author iefremov
 
-typedef f([x, x]);
-//            ^
+typedef F = dynamic Function([dynamic x, dynamic x]);
+//                                               ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
 main() {
-  print(f);
+  print(F);
 }

@@ -13,13 +13,13 @@
 /// contains two typedef declarations with the same name.
 /// @author msyabro
 
-typedef conflictingName();
+typedef ConflictingName = dynamic Function();
 
-typedef conflictingName(p1, p2);
+typedef ConflictingName = dynamic Function(dynamic p1, dynamic p2);
 //      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
 main() {
-  conflictingName func = () {};
+  ConflictingName func = () {};
 }

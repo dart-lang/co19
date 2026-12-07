@@ -12,7 +12,7 @@ import "../lib.dart";
 
 main() {
   AccessibleClass c = new AccessibleClass();
-  accessibleFuncType f = () => 42;
+  AccessibleFuncType f = () => 42;
   accessibleFunction();
   accessibleVariable = 1;
 }
