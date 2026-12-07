@@ -17,7 +17,7 @@
 /// @author sgrekhov22@gmail.com
 
 class S {}
-typedef void Foo();
+typedef Foo = void Function();
 
 class C = S with Foo;
 //               ^^^

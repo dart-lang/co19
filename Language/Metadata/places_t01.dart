@@ -27,7 +27,7 @@ class C1 {}
 
 // typedef
 @A()
-typedef void Foo();
+typedef Foo = void Function();
 
 // type parameter
 class C2<@A() T> {}

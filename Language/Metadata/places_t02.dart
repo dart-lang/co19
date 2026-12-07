@@ -12,7 +12,6 @@
 /// declaration. Test generic metadata
 /// @author sgekhov@unipro.ru
 
-
 class A<T> {
     const A(T t);
 }
@@ -25,7 +24,7 @@ class C1 {}
 
 // typedef
 @A<int>(42)
-typedef void Foo();
+typedef Foo = void Function();
 
 // type parameter
 class C2<@A<int>(42) T> {}
