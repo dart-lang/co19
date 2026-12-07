@@ -24,9 +24,9 @@
 /// is incorrect for [typedef] which defines class.
 /// @author iarkh@unipro.ru
 
-typedef void AAlias<T>(T);
-typedef T1 BAlias<T1, T2>(T1, {T2});
-typedef T1 CAlias<T1, T2, T3>(T2, [T3]);
+typedef AAlias<T> = void Function(dynamic);
+typedef BAlias<T1, T2> = T1 Function(dynamic, {dynamic T2});
+typedef CAlias<T1, T2, T3> = T1 Function(dynamic, [dynamic]);
 
 main() {
   AAlias                                a1;

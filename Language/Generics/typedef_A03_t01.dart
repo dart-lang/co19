@@ -18,10 +18,9 @@
 /// named arguments.
 /// @author iarkh@unipro.ru
 
-
 import "../../Utils/expect.dart";
 
-typedef int test1<T extends num>(int x, {int? y, int? z});
+typedef test1<T extends num> = int Function(int x, {int? y, int? z});
 
 int t1<T extends int>(int x, {int? y, int? z}) {
   return x + (y == null ? 0 : y)+ (z == null ? 0 : z);

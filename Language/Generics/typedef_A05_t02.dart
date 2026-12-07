@@ -31,8 +31,8 @@ T checkme3<T extends Y>(expected, ret) {
   return ret;
 }
 
-typedef T Test1<T>(dynamic d1, dynamic d2);
-typedef T Test2<T extends X>(dynamic d1, dynamic d2);
+typedef Test1<T> = T Function(dynamic d1, dynamic d2);
+typedef Test2<T extends X> = T Function(dynamic d1, dynamic d2);
 
 main() {
   Test1 t1 = checkme1;

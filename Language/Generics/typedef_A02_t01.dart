@@ -18,14 +18,13 @@
 /// metadata.
 /// @author iarkh@unipro.ru
 
-
 import "../../Utils/expect.dart";
 
 const i = 1;
 class A { const A(); }
 
-@i   typedef int test1<T extends num>();
-@A() typedef T test2<T>(T x, int y);
+@i   typedef test1<T extends num> = int Function();
+@A() typedef test2<T> = T Function(T x, int y);
 
 int t1<T extends int>() {
   Expect.equals(int, T);

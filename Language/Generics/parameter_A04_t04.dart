@@ -9,16 +9,19 @@
 /// Type parameters are declared in the type parameter scope of a class or
 /// function. The type parameters of a generic [G] are in scope in the bounds of
 /// all of the type parameters of [G].
+///
 /// @description Checks that typedef type parameter is in the type parameter
 /// scope.
 /// @author iarkh@unipro.ru
+
+// ignore_for_file: unnecessary_type_check
 
 import "../../Utils/expect.dart";
 
 class A {}
 class B extends A {}
 
-typedef void Test<X1 extends A, X2 extends X1>(X1 exp1, X2 exp2);
+typedef Test<X1 extends A, X2 extends X1> = void Function(X1 exp1, X2 exp2);
 
 void testme1(A x, A y) {}
 void testme2(B x, A y) {}

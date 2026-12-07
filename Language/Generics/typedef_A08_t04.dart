@@ -26,7 +26,7 @@
 
 class A<X extends A<X>> {}
 
-typedef AAlias<T extends A<T>>(T);
+typedef AAlias<T extends A<T>> = Function(dynamic);
 
 main() {
   AAlias             a1;

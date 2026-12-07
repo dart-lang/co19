@@ -4,12 +4,12 @@
 
 /// @assertion A class declaration, type alias, or function [G] may be generic,
 /// that is, [G] may have formal type parameters declared.
+///
 /// @description Checks that at least one typeParameter is a must in the generic
 /// typedef.
 /// @author iarkh@unipro.ru
 
-
-typedef f1<>();
+typedef f1<> = Function();
 //         ^
 // [analyzer] unspecified
 // [cfe] unspecified

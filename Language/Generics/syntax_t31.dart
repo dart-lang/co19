@@ -4,6 +4,7 @@
 
 /// @assertion A generic type is a type which is introduced by a generic class
 /// declaration or a generic type alias, or it is the type [FutureOr].
+///
 /// @description Checks that it is a compile error when try to use non-generic
 /// type with typed parameter
 /// @author iarkh@unipro.ru
@@ -12,7 +13,7 @@ class A {}
 void testme() {}
 
 typedef AAlias = A;
-typedef int TestFunction();
+typedef TestFunction = int Function();
 typedef Func1 = void Function(int);
 
 main() {

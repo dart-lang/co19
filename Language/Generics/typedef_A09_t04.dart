@@ -19,14 +19,15 @@
 /// Function(U)> Function()] can still be specified explicitly for every [U]
 /// which satisfies the bounds declared by [A]. So the types can be expressed,
 /// they just cannot be abbreviated using a generic type alias.
+///
 /// @description Checks that example from the Spec throws compile error as
 /// expected.
 /// @Issue 42436
 /// @author iarkh@unipro.ru
 
 class A<X extends void Function(num)> {}
-typedef A<Y> Testme<Y>();
-//        ^
+typedef Testme<Y> = A<Y> Function();
+//                    ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
