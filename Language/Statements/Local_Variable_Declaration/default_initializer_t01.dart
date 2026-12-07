@@ -15,7 +15,7 @@ import '../../../Utils/expect.dart';
 
 class C {}
 abstract class I { }
-typedef f();
+typedef F = dynamic Function();
 
 main() {
   var id;
@@ -48,6 +48,6 @@ main() {
   Map<int, String>? id7;
   Expect.equals(null, id7);
 
-  f? id8;
+  F? id8;
   Expect.equals(null, id8);
 }

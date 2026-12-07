@@ -26,7 +26,7 @@ class E1 implements Exception {}
 class E2 extends E1 {}
 class E3 extends E1 {}
 
-void test(void f(), int expected) {
+void test(void Function() f, int expected) {
   int log = 0;
   void append(int digit) {log = log * 10 + digit;}
 

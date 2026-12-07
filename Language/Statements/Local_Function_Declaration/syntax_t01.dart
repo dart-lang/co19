@@ -25,8 +25,8 @@
 
 main() {
   void func() {}
-  void f(void func()) { f(func); }
-  ff(void fp()) => f(fp);
+  void f(void Function() func) { f(func); }
+  ff(void Function() fp) => f(fp);
 
   int? funktion(args) { f(func); func(); }
 
@@ -36,7 +36,7 @@ main() {
   int func3(dynamic x, {dynamic y = 1}) { return x * y; }
   Object? obj() => null;
 
-  fgh(g(h())) {}
+  fgh(dynamic Function(dynamic Function() h) g) {}
   int func4([int x = 0, int y = 0, int z = 0]) {
     return func2(x, y) + func3(y, y: z);
   }
