@@ -14,7 +14,7 @@
 /// @author msyabro
 
 
-typedef f(p1, p2);
+typedef F = dynamic Function(dynamic p1, dynamic p2);
 
 import "library1.dart";
 //^
@@ -22,7 +22,7 @@ import "library1.dart";
 // [cfe] unspecified
 
 main() {
-  f func = (p1, p2) {}
+  F func = (p1, p2) {}
 //                   ^
 // [analyzer] unspecified
 // [cfe] unspecified

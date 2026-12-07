@@ -41,9 +41,9 @@ A h([p1, p2]) {
   return new A();
 }
 
-typedef typeF();
-typedef int typeG();
-typedef void typeH(p1, p2);
+typedef TypeF = dynamic Function();
+typedef TypeG = int Function();
+typedef TypeH = void Function(dynamic p1, dynamic p2);
 
 external int extFunc(bool);
 external int get extGetter;
@@ -69,9 +69,9 @@ main() {
   g(1, 2);
   h('', "");
 
-  typeF funcF = () => 1;
-  typeG funcG = () { throw "Error"; };
-  typeH funcH = (p1, p2) {};
+  TypeF funcF = () => 1;
+  TypeG funcG = () { throw "Error"; };
+  TypeH funcH = (p1, p2) {};
 
   x;
   y;

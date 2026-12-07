@@ -4,7 +4,7 @@
 
 library Imports_A03_t21_p1_lib2;
 
-typedef foo();
+typedef Foo = dynamic Function();
 
 class Bar {
   static int BAR = 1;

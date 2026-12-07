@@ -18,7 +18,7 @@ class SomeClass {}
 
 typedef SomeClassAlias = SomeClass;
 
-typedef int Func(Object a);
+typedef Func = int Function(Object a);
 
 enum SomeEnum {
   e1, e2;

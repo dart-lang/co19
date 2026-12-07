@@ -4,4 +4,4 @@
 
 library Imports_A02_t27_lib2;
 
-typedef bar(int, double);
+typedef Bar = dynamic Function(int, double);

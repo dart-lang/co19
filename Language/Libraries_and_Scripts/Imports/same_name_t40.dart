@@ -21,5 +21,5 @@ import "same_name_t11_p2_lib.dart";
 import "same_name_t11_p2_lib.dart" as P2;
 
 main() {
-  1 is P2.foo;
+  1 is P2.Foo;
 }

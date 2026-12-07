@@ -5,7 +5,7 @@
 library Imports_A02_p1_lib;
 
 List bList(int i) => [null];
-typedef String bFunc<B extends bool, S extends String>(B t, [S s]);
+typedef BFunc<B extends bool, S extends String> = String Function(B t, [S s]);
 final bFoo = "B_FOO";
 
 class B {

@@ -22,5 +22,5 @@ import "same_name_t20_p1_lib.dart";
 import "same_name_t20_p2_lib.dart";
 
 main() {
-  foo x;
+  Foo x;
 }

@@ -20,5 +20,5 @@ import "same_name_t30_lib.dart";
 import "same_name_t30_lib.dart";
 
 main() {
-  1 is foo;
+  1 is Foo;
 }

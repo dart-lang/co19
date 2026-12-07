@@ -71,7 +71,7 @@ class JJ extends J {
 main() {
   Expect.equals("A_FOO", aFoo);
   Expect.equals('aFunc', aFunc());
-  aTypeAlias ff = (b, s) {};
+  ATypeAlias ff = (b, s) {};
 
   A a = new A();
   J j = new JJ();
@@ -81,7 +81,7 @@ main() {
 
   // from namespace_changes_p1_lib.dart
   Expect.listEquals([null], bList(1));
-  bFunc? bf = null;
+  BFunc? bf = null;
   Expect.equals("B_FOO", bFoo);
   Expect.equals("1_Imports_A02_p1_lib.foo()", new B.spec().foo());
   Expect.equals("i.foo()", new I().foo());

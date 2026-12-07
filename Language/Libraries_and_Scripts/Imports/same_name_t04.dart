@@ -17,17 +17,17 @@
 /// @author rodionov
 
 
-import "same_name_t01_p1_lib.dart" hide foo, Bar;
+import "same_name_t01_p1_lib.dart" hide Foo, Bar;
 import "same_name_t01_p2_lib.dart";
 
-class Foo2 extends foo {}
+class Foo2 extends Foo {}
 
-class Foo3<T extends foo> {}
+class Foo3<T extends Foo> {}
 
 main() {
-  1 is foo;
-  null as foo?;
-  new foo();
+  1 is Foo;
+  null as Foo?;
+  new Foo();
   new Foo2();
   new Foo3<Foo2>();
   Bar.BAR;

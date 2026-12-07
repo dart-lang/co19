@@ -17,7 +17,8 @@ int bar(int x, int y) { return x + y ; }
 List list(int iParam) { return new List.filled(iParam, 0); }
 _privateFunc() { return 0; }
 
-typedef String func<B extends bool, S extends String>(B t, [S sParam]);
+typedef Func<B extends bool, S extends String> =
+    String Function(B t, [S sParam]);
 
 get value { return _value; }
 set value(value) { _value = value; }

@@ -18,9 +18,9 @@ A h([p1, p2]) {
   return new A();
 }
 
-typedef typeF();
-typedef int typeG();
-typedef void typeH(p1, p2);
+typedef TypeF = dynamic Function();
+typedef TypeG = int Function();
+typedef TypeH = void Function(dynamic p1, dynamic p2);
 
 final x = 'x';
 String y = 'y';

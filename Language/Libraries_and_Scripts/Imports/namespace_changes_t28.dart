@@ -64,6 +64,6 @@ import "namespace_changes_t27_lib2.dart" as foo;
 import "namespace_changes_t27_lib1.dart";
 
 main() {
-  Expect.isTrue((int, double) {} is foo.bar);
-  Expect.runtimeIsType<foo.bar>((int, double) {});
+  Expect.isTrue((int, double) {} is foo.Bar);
+  Expect.runtimeIsType<foo.Bar>((int, double) {});
 }

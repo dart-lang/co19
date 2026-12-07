@@ -4,7 +4,7 @@
 
 library Imports_A03_t41_p3_lib;
 
-class foo {}
+class Foo {}
 
 class Bar {
   static int BAR = 1;

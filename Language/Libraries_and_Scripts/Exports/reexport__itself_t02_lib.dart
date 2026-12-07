@@ -5,4 +5,4 @@
 library Exports_A06_t02_lib;
 export "reexport__itself_t02_lib.dart";
 
-typedef foo();
+typedef Foo = dynamic Function();

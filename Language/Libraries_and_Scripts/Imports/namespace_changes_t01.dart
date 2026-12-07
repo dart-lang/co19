@@ -65,7 +65,7 @@ import "namespace_changes_lib.dart";
 main() {
   Expect.equals("A_FOO", aFoo);
   Expect.equals('aFunc', aFunc());
-  aTypeAlias ff = (b, s) {};
+  ATypeAlias ff = (b, s) {};
 
   A a = new A();
   J j = new J();

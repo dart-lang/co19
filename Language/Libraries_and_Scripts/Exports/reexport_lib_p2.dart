@@ -4,5 +4,5 @@
 
 library Exports_A04_lib_p2;
 
-class foo { }
-bar(int x, bool b) { return 0; }
+class Foo { }
+Bar(int x, bool b) { return 0; }
