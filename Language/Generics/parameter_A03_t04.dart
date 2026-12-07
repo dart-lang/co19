@@ -15,17 +15,18 @@
 /// supertype of its upper bound.
 /// @author iarkh@unipro.ru
 
-typedef void Alias1<X extends X>(X);
-//                  ^
+typedef Alias1<X extends X> = void Function(dynamic);
+//             ^
 // [analyzer] unspecified
 // [cfe] unspecified
-typedef void Alias2<X extends Y, Y extends X>(X, Y);
-//                  ^
+typedef Alias2<X extends Y, Y extends X> = void Function(dynamic, dynamic);
+//             ^
 // [analyzer] unspecified
 // [cfe] unspecified
-typedef void Alias3<X extends Y, Y extends Z, Z extends X>(X, Y, Z);
-//                  ^
+typedef Alias3<X extends Y, Y extends Z, Z extends X> =
+//             ^
 // [analyzer] unspecified
 // [cfe] unspecified
+    void Function(dynamic, dynamic, dynamic);
 
 main() {}

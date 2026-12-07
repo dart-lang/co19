@@ -12,7 +12,7 @@
 
 class A<T extends A<T>> {}
 
-typedef X B<X extends A<X>>();
+typedef B<X extends A<X>> = X Function();
 
 main() {
   B b1;

@@ -16,9 +16,9 @@ class A {}
 class B extends A {}
 class C extends B {}
 
-typedef Alias1<T extends A>(T t);
-typedef Alias2<T extends B>(T t);
-typedef Alias3<T extends C>(T t);
+typedef Alias1<T extends A> = Function(T t);
+typedef Alias2<T extends B> = Function(T t);
+typedef Alias3<T extends C> = Function(T t);
 
 testme(a) {}
 

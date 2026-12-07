@@ -15,18 +15,19 @@ class A<T extends A<T>> {}
 
 // Here `B1` is a well-bounded type, but the bound is a raw type `A` that
 // doesn't have simple bounds, and that's a compile-time error.
-typedef void B1<X extends A>(X);
-//                        ^
+typedef B1<X extends A> = void Function(dynamic);
+//                   ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef void B2<X extends A<A>>(X);
-//                          ^
+typedef B2<X extends A<A>> = void Function(dynamic);
+//                     ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef void B3<X extends A<int>>(X); // A<int> is a  malbounded type
-//                          ^^^
+// A<int> is a malbounded type.
+typedef B3<X extends A<int>> = void Function(dynamic);
+//                     ^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

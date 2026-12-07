@@ -17,9 +17,8 @@
 /// @description Checks that exception is thrown if generic metadata is incorrect
 /// @author iarkh@unipro.ru
 
-
 int i = 1;
-@i typedef int test<T extends num>();
+@i typedef test<T extends num> = int Function();
 //^
 // [analyzer] unspecified
 // [cfe] unspecified

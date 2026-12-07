@@ -11,7 +11,7 @@
 
 class A<T extends A<T>> {}
 
-typedef void B<X extends A<X>>(X);
+typedef B<X extends A<X>> = void Function(dynamic);
 
 main() {
   B<A> b2;

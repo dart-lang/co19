@@ -9,7 +9,7 @@
 /// typedef with type parameter.
 /// @author iarkh@unipro.ru
 
-typedef void MyTypedef(int);
+typedef MyTypedef = void Function(dynamic);
 
 main() {
   MyTypedef a1;

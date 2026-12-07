@@ -6,24 +6,21 @@
 ///    typeParameter ::= metadata identifier (extends typeNotVoid)?
 ///    typeParameters ::= ‘<’ typeParameter (‘,’ typeParameter)* ‘>’
 /// ...
-/// If no extends clause is present, the upper bound is Object.
-/// @description Checks that the upper bound is [Object] if [extends] clause is
+/// If no extends clause is present, the upper bound is Object?.
+///
+/// @description Checks that the upper bound is [Object?] if `extends` clause is
 /// absent.
 /// @author iarkh@unipro.ru
 
+import '../../Utils/static_type_helper.dart';
 
-class A {}
-class B extends A {}
-class C extends B {}
+typedef Alias<T> = Function(T t);
 
-typedef Alias<T>(T t);
-
-testme(a) {}
+Alias testme = (a) {
+  // For historical reasons the upper bound of T is `dynamic`
+  a.testDynamic;
+};
 
 main() {
-  Alias a1 = testme;
-  Alias<A> a2 = testme;
-  Alias<B> a3 = testme;
-  Alias<C> a4 = testme;
-  Alias<Object> a5 = testme;
+  testme.expectStaticType<Exactly<Alias<Object?>>>();
 }

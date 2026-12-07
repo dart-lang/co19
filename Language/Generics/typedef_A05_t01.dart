@@ -8,6 +8,7 @@
 ///   S0 Function(T1, . . . , Tn, {Tn+1 xn+1, . . . , Tn+k xn+k})
 ///   ...
 /// [D] introduces a mapping from actual type argument lists to types.
+///
 /// @description Checks that [D] maps argument list to types
 /// @author iarkh@unipro.ru
 
@@ -20,8 +21,8 @@ checkme1<T>(expected) { Expect.equals(expected, T); }
 checkme2<T extends X>(expected) { Expect.equals(expected, T); }
 checkme3<T extends Y>(expected) { Expect.equals(expected, T); }
 
-typedef Test1<T>(dynamic);
-typedef Test2<T extends X>(dynamic);
+typedef Test1<T> = Function(dynamic);
+typedef Test2<T extends X> = Function(dynamic);
 
 main() {
   Test1 t1 = checkme1;

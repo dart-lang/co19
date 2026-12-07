@@ -18,10 +18,9 @@
 /// optional position arguments.
 /// @author iarkh@unipro.ru
 
-
 import "../../Utils/expect.dart";
 
-typedef int test1<T extends num>(int x, [int y]);
+typedef test1<T extends num> = int Function(int x, [int y]);
 
 int t1<T extends int>(int x, [int y = 0]) {
   return y == 0 ? x : y;
