@@ -8,7 +8,7 @@ import "namespace_changes_p2_lib.dart";
 
 final aFoo = "A_FOO";
 
-typedef aTypeAlias(p1, p2);
+typedef ATypeAlias = dynamic Function(dynamic p1, dynamic p2);
 
 aFunc() => 'aFunc';
 

@@ -21,7 +21,7 @@
 import "same_name_t20_p1_lib.dart";
 import "same_name_t20_p2_lib.dart";
 
-class Foo2 extends foo {}
+class Foo2 extends Foo {}
 
 main() {
   new Foo2();

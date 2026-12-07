@@ -22,7 +22,7 @@ import "same_name_t01_p2_lib.dart";
 //^
 // [cfe] unspecified
 
-class Foo2 extends foo {}
+class Foo2 extends Foo {}
 //                 ^
 // [analyzer] unspecified
 

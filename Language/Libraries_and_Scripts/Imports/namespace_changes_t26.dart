@@ -63,7 +63,7 @@ import "syntax_lib.dart" as prefix;
 // [analyzer] unspecified
 // [cfe] unspecified
 
-typedef prefix(int);
+typedef prefix = dynamic Function(int);
 
 main() {
   (int) {} is prefix;

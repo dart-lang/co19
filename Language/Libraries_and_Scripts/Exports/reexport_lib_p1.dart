@@ -4,5 +4,5 @@
 
 library Exports_A04_lib_p1;
 
-typedef foo();
-typedef num bar(int i, [double? d]);
+typedef Foo = dynamic Function();
+typedef Bar = num Function(int i, [double? d]);

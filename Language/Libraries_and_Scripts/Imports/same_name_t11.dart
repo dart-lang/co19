@@ -23,7 +23,7 @@ import "same_name_t11_p2_lib.dart";
 // [cfe] unspecified
 
 main() {
-  foo? x;
+  Foo? x;
 //^
 // [analyzer] unspecified
 }

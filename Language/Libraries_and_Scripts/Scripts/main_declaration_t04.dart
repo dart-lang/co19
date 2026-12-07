@@ -12,8 +12,8 @@
 
 library export_main;
 
-typedef void main(List<String> args);
-//           ^^^^
+typedef main = void Function(List<String> args);
+//      ^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 

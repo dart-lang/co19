@@ -23,6 +23,6 @@ import "same_name_t20_p2_lib.dart";
 
 main() {
   try {
-    1 as foo;
+    1 as Foo;
   } catch (anything) {}
 }

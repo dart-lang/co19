@@ -16,6 +16,6 @@ import "../../../Utils/expect.dart";
 import "reexport__itself_t02_lib.dart";
 
 main() {
-  Expect.isTrue(() {} is foo);
-  Expect.runtimeIsType<foo>(() {});
+  Expect.isTrue(() {} is Foo);
+  Expect.runtimeIsType<Foo>(() {});
 }

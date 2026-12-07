@@ -30,7 +30,7 @@ main() {
   Expect.equals(0, _privateFunc());
 
   //function alias
-  func<bool, String>? ff = (bool bParam, [String sParam = ""]) { throw ""; };
+  Func<bool, String>? ff = (bool bParam, [String sParam = ""]) { throw ""; };
 
   // get/set
   value = 1;

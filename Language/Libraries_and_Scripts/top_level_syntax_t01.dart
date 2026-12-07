@@ -38,9 +38,9 @@ main() {
   g(1, 2);
   h('', "");
 
-  typeF funcF = () => 1;
-  typeG funcG = () { return 0; };
-  typeH funcH = (p1, p2) {};
+  TypeF funcF = () => 1;
+  TypeG funcG = () { return 0; };
+  TypeH funcH = (p1, p2) {};
 
   x;
   y;

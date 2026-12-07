@@ -20,7 +20,7 @@ import "same_name_t11_p1_lib.dart";
 import "same_name_t11_p2_lib.dart";
 
 main() {
-  new foo();
+  new Foo();
 //    ^
 // [analyzer] unspecified
 // [cfe] unspecified
