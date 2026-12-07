@@ -22,7 +22,7 @@ import 'dart:js_interop_unsafe';
 import '../../../Utils/expect.dart';
 import '../js_utils.dart';
 
-const isJSBackend = const bool.fromEnvironment('dart.library.html');
+const isJSBackend = !const bool.fromEnvironment('dart.tool.dart2wasm');
 
 final completer = Completer<void>();
 
