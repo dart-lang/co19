@@ -6,6 +6,7 @@
 /// with every possible combination of named parameters. These methods all have
 /// dynamic as their return type, and their formal parameters all have type
 /// dynamic.
+///
 /// @description Checks that invoking all sorts of methods on a dynamic variable
 /// with all sorts of arguments and assigning the results to local variables of
 /// various types does not produce any static type warnings.
@@ -14,8 +15,8 @@
 
 import "../../../Utils/expect.dart";
 
-typedef func();
-typedef int func2(int x);
+typedef Func = Function();
+typedef Func2 = int Function(int x);
 
 main() {
   dynamic x = null;
@@ -30,12 +31,12 @@ main() {
   } on NoSuchMethodError {}
 
   try {
-    func f = x.eatPatty();
+    Func f = x.eatPatty();
     Expect.fail("NoSuchMethodError expected");
   } on NoSuchMethodError {}
 
   try {
-    func2 f2 = x.goSleep(new Duration(), true, secretFlag: true);
+    Func2 f2 = x.goSleep(new Duration(), true, secretFlag: true);
     Expect.fail("NoSuchMethodError expected");
   } on NoSuchMethodError {}
 }

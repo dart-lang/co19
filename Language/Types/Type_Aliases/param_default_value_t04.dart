@@ -9,8 +9,8 @@
 /// specified for one of the required arguments in a function type alias.
 /// @author iefremov, sgrekhov@unipro.ru
 
-typedef F(a, b, c, z = null);
-//                   ^
+typedef F = Function(dynamic a, dynamic b, dynamic c, dynamic z = null);
+//                                                              ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

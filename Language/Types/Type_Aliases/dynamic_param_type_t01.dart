@@ -4,10 +4,13 @@
 
 /// @assertion Likewise, if a type annotation is omitted on a formal parameter
 /// in typedef declaration, it is taken to be dynamic.
+///
 /// @description Checks that function types with various types of formal
 /// parameter are subtypes of given type t1 whose declaration omits parameter
 /// types, therefore the type of formal parameter of t1 should be dynamic.
 /// @author iefremov, sgrekhov@unipro.ru
+
+// @dart=3.15
 
 import '../../../Utils/expect.dart';
 

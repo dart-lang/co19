@@ -9,8 +9,8 @@
 /// specified for an optional named argument in a function type alias.
 /// @author iefremov, sgrekhov@unipro.ru
 
-typedef F({int? a = null});
-//                ^
+typedef F = Function({int? a = null});
+//                           ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
