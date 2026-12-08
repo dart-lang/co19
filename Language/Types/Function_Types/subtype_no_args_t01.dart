@@ -15,27 +15,27 @@
 
 import "../../../Utils/expect.dart";
 
-typedef void check_t();
+typedef Check_t = void Function();
 
-typedef t1();
-typedef void t2();
-typedef int t3();
-typedef String t4();
-typedef double t5();
-typedef Object t6();
-typedef t1 t7();
-typedef List t8();
-typedef List<int> t9();
-typedef Map<int, List<List<List>>>? t10();
-typedef t10? t11();
+typedef T1 = dynamic Function();
+typedef T2 = void Function();
+typedef T3 = int Function();
+typedef T4 = String Function();
+typedef T5 = double Function();
+typedef T6 = Object Function();
+typedef T7 = T1 Function();
+typedef T8 = List Function();
+typedef T9 = List<int> Function();
+typedef T10 = Map<int, List<List<List>>>? Function();
+typedef T11 = T10? Function();
 
 
-class Checker<T extends check_t> {
+class Checker<T extends Check_t> {
   Checker(T f) {
-    Expect.isTrue(f is check_t);
-    Expect.runtimeIsType<check_t>(f);
+    Expect.isTrue(f is Check_t);
+    Expect.runtimeIsType<Check_t>(f);
     //check assignability () -> S = () -> T
-    check_t check1 = f;
+    Check_t check1 = f;
   }
 }
 
@@ -45,22 +45,22 @@ int f3() => 42;
 String f4() => "Lily was here";
 double f5() => 3.14;
 Object f6() => new Object();
-t1 f7() => f1;
+T1 f7() => f1;
 List f8() => [];
 List<int> f9() => [3, 1, 4];
 Map<int, List<List<List>>>? f10() {}
-t10? f11() {}
+T10? f11() {}
 
 main() {
-  new Checker<t1>  (f1);
-  new Checker<t2>  (f2);
-  new Checker<t3>  (f3);
-  new Checker<t4>  (f4);
-  new Checker<t5>  (f5);
-  new Checker<t6>  (f6);
-  new Checker<t7>  (f7);
-  new Checker<t8>  (f8);
-  new Checker<t9>  (f9);
-  new Checker<t10> (f10);
-  new Checker<t11> (f11);
+  new Checker<T1>  (f1);
+  new Checker<T2>  (f2);
+  new Checker<T3>  (f3);
+  new Checker<T4>  (f4);
+  new Checker<T5>  (f5);
+  new Checker<T6>  (f6);
+  new Checker<T7>  (f7);
+  new Checker<T8>  (f8);
+  new Checker<T9>  (f9);
+  new Checker<T10> (f10);
+  new Checker<T11> (f11);
 }

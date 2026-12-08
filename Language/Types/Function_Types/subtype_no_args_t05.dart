@@ -18,43 +18,43 @@ import "../../../Utils/expect.dart";
 class A {}
 class B {}
 
-typedef int t1();
-typedef A t2();
-typedef List<A> t3();
-typedef t1 t4();
+typedef T1 = int Function();
+typedef T2 = A Function();
+typedef T3 = List<A> Function();
+typedef T4 = T1 Function();
 
 double f1() => 3.14;
 bool f2() => false;
 A f3() => new A();
 List<int> f4() => [3, 1, 4];
-t2? f5() {}
-t3? f6() {}
+T2? f5() {}
+T3? f6() {}
 
 main() {
-  Expect.isFalse(f1 is t1);
-  Expect.isFalse(f2 is t1);
-  Expect.isFalse(f3 is t1);
-  Expect.isFalse(f4 is t1);
-  Expect.isFalse(f5 is t1);
-  Expect.isFalse(f5 is t1);
+  Expect.isFalse(f1 is T1);
+  Expect.isFalse(f2 is T1);
+  Expect.isFalse(f3 is T1);
+  Expect.isFalse(f4 is T1);
+  Expect.isFalse(f5 is T1);
+  Expect.isFalse(f5 is T1);
 
-  Expect.isFalse(f1 is t2);
-  Expect.isFalse(f2 is t2);
-  Expect.isFalse(f4 is t2);
-  Expect.isFalse(f5 is t2);
-  Expect.isFalse(f6 is t2);
+  Expect.isFalse(f1 is T2);
+  Expect.isFalse(f2 is T2);
+  Expect.isFalse(f4 is T2);
+  Expect.isFalse(f5 is T2);
+  Expect.isFalse(f6 is T2);
 
-  Expect.isFalse(f1 is t3);
-  Expect.isFalse(f2 is t3);
-  Expect.isFalse(f3 is t3);
-  Expect.isFalse(f4 is t3);
-  Expect.isFalse(f5 is t3);
-  Expect.isFalse(f6 is t3);
+  Expect.isFalse(f1 is T3);
+  Expect.isFalse(f2 is T3);
+  Expect.isFalse(f3 is T3);
+  Expect.isFalse(f4 is T3);
+  Expect.isFalse(f5 is T3);
+  Expect.isFalse(f6 is T3);
 
-  Expect.isFalse(f1 is t4);
-  Expect.isFalse(f2 is t4);
-  Expect.isFalse(f3 is t4);
-  Expect.isFalse(f4 is t4);
-  Expect.isFalse(f5 is t4);
-  Expect.isFalse(f6 is t4);
+  Expect.isFalse(f1 is T4);
+  Expect.isFalse(f2 is T4);
+  Expect.isFalse(f3 is T4);
+  Expect.isFalse(f4 is T4);
+  Expect.isFalse(f5 is T4);
+  Expect.isFalse(f6 is T4);
 }

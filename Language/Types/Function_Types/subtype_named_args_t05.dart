@@ -21,36 +21,36 @@ import "../../../Utils/expect.dart";
 class A {}
 class B {}
 
-typedef t1({int p});
-typedef t2({A? p});
-typedef t3({List<A> p});
-typedef t4({t1? p});
+typedef T1 = dynamic Function({int p});
+typedef T2 = dynamic Function({A? p});
+typedef T3 = dynamic Function({List<A> p});
+typedef T4 = dynamic Function({T1? p});
 
 main() {
-  Expect.isFalse(({double p = 3.14}) {} is t1);
-  Expect.isFalse(({bool p = false}) {} is t1);
-  Expect.isFalse(({A? p}) {} is t1);
-  Expect.isFalse(({List<int> p = const [3, 1, 4]}) {} is t1);
-  Expect.isFalse(({t2? p}) {} is t1);
+  Expect.isFalse(({double p = 3.14}) {} is T1);
+  Expect.isFalse(({bool p = false}) {} is T1);
+  Expect.isFalse(({A? p}) {} is T1);
+  Expect.isFalse(({List<int> p = const [3, 1, 4]}) {} is T1);
+  Expect.isFalse(({T2? p}) {} is T1);
 
-  Expect.isFalse(({double p = 3.14}) {} is t2);
-  Expect.isFalse(({bool p = false}) {} is t2);
-  Expect.isFalse(({List<int> p = const [3, 1, 4]}) {} is t2);
-  Expect.isFalse(({t2? p}) {} is t2);
-  Expect.isFalse(({B? p}) {} is t2);
+  Expect.isFalse(({double p = 3.14}) {} is T2);
+  Expect.isFalse(({bool p = false}) {} is T2);
+  Expect.isFalse(({List<int> p = const [3, 1, 4]}) {} is T2);
+  Expect.isFalse(({T2? p}) {} is T2);
+  Expect.isFalse(({B? p}) {} is T2);
 
-  Expect.isFalse(({double p = 3.14}) {} is t3);
-  Expect.isFalse(({bool p = false}) {} is t3);
-  Expect.isFalse(({A? p}) {} is t3);
-  Expect.isFalse(({List<int> p = const <int>[]}) {} is t3);
-  Expect.isFalse(({List<B>? p}) {} is t3);
-  Expect.isFalse(({t2? p}) {} is t3);
+  Expect.isFalse(({double p = 3.14}) {} is T3);
+  Expect.isFalse(({bool p = false}) {} is T3);
+  Expect.isFalse(({A? p}) {} is T3);
+  Expect.isFalse(({List<int> p = const <int>[]}) {} is T3);
+  Expect.isFalse(({List<B>? p}) {} is T3);
+  Expect.isFalse(({T2? p}) {} is T3);
 
-  Expect.isFalse(({double p = 42}) {} is t4);
-  Expect.isFalse(({bool p = true}) {} is t4);
-  Expect.isFalse(({A? p}) {} is t4);
-  Expect.isFalse(({List<int> p = const []}) {} is t4);
-  Expect.isFalse(({t2? p}) {} is t4);
-  Expect.isFalse(({t3? p}) {} is t4);
-  Expect.isFalse(({t4? p}) {} is t4);
+  Expect.isFalse(({double p = 42}) {} is T4);
+  Expect.isFalse(({bool p = true}) {} is T4);
+  Expect.isFalse(({A? p}) {} is T4);
+  Expect.isFalse(({List<int> p = const []}) {} is T4);
+  Expect.isFalse(({T2? p}) {} is T4);
+  Expect.isFalse(({T3? p}) {} is T4);
+  Expect.isFalse(({T4? p}) {} is T4);
 }

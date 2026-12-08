@@ -32,13 +32,13 @@ class C implements B {}
 
 class D implements C {}
 
-typedef B func(Object o);
-typedef B t1(
+typedef Func = B Function(Object o);
+typedef T1 = B Function(
   int i,
   B b,
   Map<int, num> m,
-  x, {
-  ox,
+  dynamic x, {
+  dynamic ox,
   B? ob,
   List<num>? ol,
   bool? obool,
@@ -60,8 +60,8 @@ D f2(
   int i,
   D b,
   Map<int, int> m,
-  func x, {
-  func? ox,
+  Func x, {
+  Func? ox,
   D? ob,
   List<int>? ol,
   bool? obool,
@@ -81,10 +81,10 @@ C f4(
 }) => C();
 
 main() {
-  Expect.isTrue(f1 is t1);
-  Expect.isFalse(f2 is t1);
-  Expect.isTrue(f4 is t1);
-  Expect.runtimeIsType<t1>(f1);
-  Expect.runtimeIsNotType<t1>(f2);
-  Expect.runtimeIsType<t1>(f4);
+  Expect.isTrue(f1 is T1);
+  Expect.isFalse(f2 is T1);
+  Expect.isTrue(f4 is T1);
+  Expect.runtimeIsType<T1>(f1);
+  Expect.runtimeIsNotType<T1>(f2);
+  Expect.runtimeIsType<T1>(f4);
 }

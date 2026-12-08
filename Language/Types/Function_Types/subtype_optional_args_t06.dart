@@ -17,19 +17,19 @@
 
 import "../../../Utils/expect.dart";
 
-typedef t1(int x);
-typedef t2(int x, int y);
-typedef t3(int x, int y, [int z]);
+typedef T1 = dynamic Function(int x);
+typedef T2 = dynamic Function(int x, int y);
+typedef T3 = dynamic Function(int x, int y, [int z]);
 
 main() {
-  Expect.isFalse(() {} is t1);
-  Expect.isFalse((int x, y) {} is t1);
-  Expect.isFalse((int x, int y) {} is t1);
+  Expect.isFalse(() {} is T1);
+  Expect.isFalse((int x, y) {} is T1);
+  Expect.isFalse((int x, int y) {} is T1);
 
-  Expect.isFalse(([int x = 42]) {} is t2);
-  Expect.isFalse((int x) {} is t2);
-  Expect.isFalse((int y) {} is t2);
-  Expect.isFalse((int x, int y, int z) {} is t2);
+  Expect.isFalse(([int x = 42]) {} is T2);
+  Expect.isFalse((int x) {} is T2);
+  Expect.isFalse((int y) {} is T2);
+  Expect.isFalse((int x, int y, int z) {} is T2);
 
-  Expect.isFalse((int x, int y, int z) {} is t3);
+  Expect.isFalse((int x, int y, int z) {} is T3);
 }

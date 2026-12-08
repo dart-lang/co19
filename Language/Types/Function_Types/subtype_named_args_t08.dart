@@ -18,17 +18,17 @@
 
 import "../../../Utils/expect.dart";
 
-typedef t1({int? x, double? d, String? s});
+typedef T1 = dynamic Function({int? x, double? d, String? s});
 
 main() {
-  Expect.isTrue(({int? x, String? s, double? d}) {} is t1);
-  Expect.isTrue(({double? d, int? x, String? s}) {} is t1);
-  Expect.isTrue(({double? d, String? s, int? x}) {} is t1);
-  Expect.isTrue(({String? s, double? d, int? x}) {} is t1);
-  Expect.isTrue(({String? s, int? x, double? d}) {} is t1);
-  Expect.runtimeIsType<t1>(({int? x, String? s, double? d}) {});
-  Expect.runtimeIsType<t1>(({double? d, int? x, String? s}) {});
-  Expect.runtimeIsType<t1>(({double? d, String? s, int? x}) {});
-  Expect.runtimeIsType<t1>(({String? s, double? d, int? x}) {});
-  Expect.runtimeIsType<t1>(({String? s, int? x, double? d}) {});
+  Expect.isTrue(({int? x, String? s, double? d}) {} is T1);
+  Expect.isTrue(({double? d, int? x, String? s}) {} is T1);
+  Expect.isTrue(({double? d, String? s, int? x}) {} is T1);
+  Expect.isTrue(({String? s, double? d, int? x}) {} is T1);
+  Expect.isTrue(({String? s, int? x, double? d}) {} is T1);
+  Expect.runtimeIsType<T1>(({int? x, String? s, double? d}) {});
+  Expect.runtimeIsType<T1>(({double? d, int? x, String? s}) {});
+  Expect.runtimeIsType<T1>(({double? d, String? s, int? x}) {});
+  Expect.runtimeIsType<T1>(({String? s, double? d, int? x}) {});
+  Expect.runtimeIsType<T1>(({String? s, int? x, double? d}) {});
 }

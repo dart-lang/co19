@@ -19,14 +19,14 @@ import "../../../Utils/expect.dart";
 
 class B {}
 
-typedef B func(Object o);
+typedef Func = B Function(Object o);
 
-typedef B t1(
+typedef T1 = B Function(
   int i,
   B b,
   Map<int, num> m,
-  x, [
-  ox,
+  dynamic x, [
+  dynamic ox,
   B? ob,
   List<num>? ol,
   bool? obool,
@@ -45,7 +45,7 @@ B f1(
 
 B f2(
   int i,
-  func b, // Not B
+  Func b, // Not B
   Map<int, num> m,
   x, [
   ox,
@@ -57,7 +57,7 @@ B f2(
 B f3(
   int i,
   B b,
-  Map<int, func> m, // Not Map<int, num>
+  Map<int, Func> m, // Not Map<int, num>
   x, [
   ox,
   B? ob,
@@ -66,7 +66,7 @@ B f3(
 ]) => B();
 
 main() {
-  Expect.isFalse(f1 is t1);
-  Expect.isFalse(f2 is t1);
-  Expect.isFalse(f3 is t1);
+  Expect.isFalse(f1 is T1);
+  Expect.isFalse(f2 is T1);
+  Expect.isFalse(f3 is T1);
 }

@@ -19,34 +19,34 @@ import "../../../Utils/expect.dart";
 class A {}
 class B {}
 
-typedef t1(int a);
-typedef t3(A a);
-typedef t4(List<A> a);
-typedef t5(t1 a);
+typedef T1 = dynamic Function(int a);
+typedef T3 = dynamic Function(A a);
+typedef T4 = dynamic Function(List<A> a);
+typedef T5 = dynamic Function(T1 a);
 
 main() {
-  Expect.isFalse((double p) {} is t1);
-  Expect.isFalse((bool p) {} is t1);
-  Expect.isFalse((A p) {} is t1);
-  Expect.isFalse((List<int> p) {} is t1);
-  Expect.isFalse((t3 p) {} is t1);
+  Expect.isFalse((double p) {} is T1);
+  Expect.isFalse((bool p) {} is T1);
+  Expect.isFalse((A p) {} is T1);
+  Expect.isFalse((List<int> p) {} is T1);
+  Expect.isFalse((T3 p) {} is T1);
 
-  Expect.isFalse((double p) {} is t3);
-  Expect.isFalse((bool p) {} is t3);
-  Expect.isFalse((List<int> p) {} is t3);
-  Expect.isFalse((t3 p) {} is t3);
-  Expect.isFalse((B p) {} is t3);
+  Expect.isFalse((double p) {} is T3);
+  Expect.isFalse((bool p) {} is T3);
+  Expect.isFalse((List<int> p) {} is T3);
+  Expect.isFalse((T3 p) {} is T3);
+  Expect.isFalse((B p) {} is T3);
 
-  Expect.isFalse((double p) {} is t4);
-  Expect.isFalse((bool p) {} is t4);
-  Expect.isFalse((A p) {} is t4);
-  Expect.isFalse((List<int> p) {} is t4);
-  Expect.isFalse((List<B> p) {} is t4);
-  Expect.isFalse((t3 p) {} is t4);
+  Expect.isFalse((double p) {} is T4);
+  Expect.isFalse((bool p) {} is T4);
+  Expect.isFalse((A p) {} is T4);
+  Expect.isFalse((List<int> p) {} is T4);
+  Expect.isFalse((List<B> p) {} is T4);
+  Expect.isFalse((T3 p) {} is T4);
 
-  Expect.isFalse((double p) {} is t5);
-  Expect.isFalse((bool p) {} is t5);
-  Expect.isFalse((A p) {} is t5);
-  Expect.isFalse((List<int> p) {} is t5);
-  Expect.isFalse((t4 p) {} is t5);
+  Expect.isFalse((double p) {} is T5);
+  Expect.isFalse((bool p) {} is T5);
+  Expect.isFalse((A p) {} is T5);
+  Expect.isFalse((List<int> p) {} is T5);
+  Expect.isFalse((T4 p) {} is T5);
 }
