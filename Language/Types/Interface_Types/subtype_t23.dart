@@ -36,7 +36,7 @@ class I4 extends I2 {}
 class G<T> {}
 
 typedef T1 = dynamic Function();
-typedef T1_1 = void Function(); // void <: Dynamic
+typedef T1_1 = void Function(); // `void` <: `dynamic`
 typedef T1_2 = G<List<T1>> Function();
 
 typedef T2 = I2 Function(I2 i, [I2 j]);
