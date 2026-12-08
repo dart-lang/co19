@@ -4,6 +4,7 @@
 
 /// @assertion Type dynamic has properties for every possible identifier. These
 /// properties all have type dynamic.
+///
 /// @description Checks that accessing properties with all sort of names on a
 /// dynamic variable and assigning the results (in case of getters) to local
 /// variables of various types does not produce any static type warnings.
@@ -12,8 +13,8 @@
 
 import "../../../Utils/expect.dart";
 
-typedef func();
-typedef int func2(int x);
+typedef Func = Function();
+typedef Func2 = int Function(int x);
 
 main() {
   dynamic x = null;
@@ -28,12 +29,12 @@ main() {
   } on NoSuchMethodError {}
 
   try {
-    func f = x.razorsedge;
+    Func f = x.razorsedge;
     Expect.fail("NoSuchMethodError expected");
   } on NoSuchMethodError {}
 
   try {
-    func2 f2 = x.andromeda;
+    Func2 f2 = x.andromeda;
     Expect.fail("NoSuchMethodError expected");
   } on NoSuchMethodError {}
 

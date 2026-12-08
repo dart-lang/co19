@@ -9,20 +9,20 @@
 /// specified in the signature of a function type in a type alias
 /// @author sgrekhov@unipro.ru
 
-typedef void F1(String s = "");
-//                       ^
+typedef F1 = void Function(String s = "");
+//                                  ^
 // [analyzer] unspecified
 // [cfe] unspecified
-typedef String F2(String s, int i = -1);
-//                                ^
+typedef F2 = String Function(String s, int i = -1);
+//                                           ^
 // [analyzer] unspecified
 // [cfe] unspecified
-typedef int F3(String s, [int i = -1]);
-//                              ^
+typedef F3 = int Function(String s, [int i = -1]);
+//                                         ^
 // [analyzer] unspecified
 // [cfe] unspecified
-typedef F4(String s, {int i = -1});
-//                          ^
+typedef F4 = dynamic Function(String s, {int i = -1});
+//                                             ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

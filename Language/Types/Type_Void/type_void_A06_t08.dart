@@ -9,6 +9,8 @@
 /// old-style typedef.
 /// @author rodionov
 
+// @dart=3.15
+
 typedef int void();
 //          ^^^^
 // [analyzer] unspecified

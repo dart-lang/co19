@@ -4,6 +4,7 @@
 
 /// @assertion In either case, iff no return type is specified, it is taken to
 /// be dynamic.
+///
 /// @description checks that function types with various return types
 /// are all subtypes of given type t1 that declares no return type, therefore
 /// the return type of t1 should be dynamic.
@@ -11,10 +12,10 @@
 
 import '../../../Utils/expect.dart';
 
-typedef F1();
+typedef F1 = Function();
 
-typedef Func();
-typedef int Func2(int x);
+typedef Func = Function();
+typedef Func2 = int Function(int x);
 
 int ifunc() => 42;
 bool bfunc() => false;
@@ -34,4 +35,3 @@ main() {
   Expect.runtimeIsType<F1>(ffunc);
   Expect.runtimeIsType<F1>(f2func);
 }
-
