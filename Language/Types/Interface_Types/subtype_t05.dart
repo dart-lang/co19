@@ -25,14 +25,13 @@
 /// any nullable variable.
 /// @author iefremov
 
-
 class A {}
 
 abstract class I {}
 
-typedef t1();
-typedef void t2();
-typedef List t3(List<int>? l, [Map<List, List<Map>>? m]);
+typedef T1 = dynamic Function();
+typedef T2 = void Function();
+typedef T3 = List Function(List<int>? l, [Map<List, List<Map>>? m]);
 
 main() {
   var x = null;
@@ -48,7 +47,7 @@ main() {
   A? a = null;
   I? j = null;
   Function? f = null;
-  t1? v1 = null;
-  t2? v2 = null;
-  t3? v3 = null;
+  T1? v1 = null;
+  T2? v2 = null;
+  T3? v3 = null;
 }

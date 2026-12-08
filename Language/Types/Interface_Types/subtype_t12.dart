@@ -41,23 +41,38 @@ class C implements B {}
 
 class D implements C {}
 
-typedef B func(Object o);
-typedef A f1(
+typedef Func = B Function(Object o);
+typedef F1 = A Function(
   int i,
   D d,
   Map<int, num> m,
-  x, [
-  ox,
+  dynamic x, [
+  dynamic ox,
   D od,
   List<num> ol,
   bool obool,
 ]);
 
 //fewer optional parameters
-typedef B f1_1(int i, B b, Map<int, num> m, x, [ox, B ob, List<num> ol]);
-typedef B f1_2(int i, B b, Map<int, num> m, x, [ox, B ob]);
-typedef B f1_3(int i, B b, Map<int, num> m, x, [ox]);
-typedef B f1_4(int i, B b, Map<int, num> m, x);
+typedef F1_1 = B Function(
+  int i,
+  B b,
+  Map<int, num> m,
+  dynamic x, [
+  dynamic ox,
+  B ob,
+  List<num> ol,
+]);
+typedef F1_2 = B Function(
+  int i,
+  B b,
+  Map<int, num> m,
+  dynamic x, [
+  dynamic ox,
+  B ob,
+]);
+typedef F1_3 = B Function(int i, B b, Map<int, num> m, dynamic x, [dynamic ox]);
+typedef F1_4 = B Function(int i, B b, Map<int, num> m, dynamic x);
 
 B f01(
   int i,
@@ -173,8 +188,8 @@ B f24(
 ]) => B();
 
 main() {
-  //functions on the right are subtypes of f1
-  f1 fvar = f01;
+  //functions on the right are subtypes of F1
+  F1 fvar = f01;
   fvar = f02;
   fvar = f03;
   fvar = f04;
@@ -182,8 +197,8 @@ main() {
   fvar = f06;
 
   //function on the right is a subtype of f1_*
-  f1_1 fvar_1 = f21;
-  f1_2 fvar_2 = f22;
-  f1_3 fvar_3 = f23;
-  f1_4 fvar_4 = f24;
+  F1_1 fvar_1 = f21;
+  F1_2 fvar_2 = f22;
+  F1_3 fvar_3 = f23;
+  F1_4 fvar_4 = f24;
 }

@@ -26,39 +26,43 @@
 /// arguments.
 /// @author iefremov
 
-
 class I {}
 class J extends I {}
 class K extends J {}
 class C implements K {}
 
-typedef Map<List, List<Map<num,List>>> complexFunction_t1();
-typedef t1_1();
-typedef Map<List<int>, List> t1_2();
-typedef Map<List<int>, List<Map>> t1_3();
-typedef Map<List<complexFunction_t1>,
-            List<Map<int,
-                     List<Map<complexFunction_t1,
-                              complexFunction_t2>>>>> t1_4();
+typedef ComplexFunction_t1 = Map<List, List<Map<num, List>>> Function();
+typedef T1_1 = dynamic Function();
+typedef T1_2 = Map<List<int>, List> Function();
+typedef T1_3 = Map<List<int>, List<Map>> Function();
+typedef T1_4 =
+    Map<
+      List<ComplexFunction_t1>,
+      List<Map<int, List<Map<ComplexFunction_t1, ComplexFunction_t2>>>>
+    >
+    Function();
 
-typedef badFunction(int x); //not assignable to complexFunction_t1
+// Not assignable to ComplexFunction_t1.
+typedef BadFunction = dynamic Function(int x);
 
-typedef complexFunction_t1 complexFunction_t2(
-                                              complexFunction_t1 f1,
-                                              complexFunction_t1 f2);
-typedef t1_1 t2_1(t1_2 f1, badFunction f2); //not assignable to complexFunction_t2 because of badFunction
+typedef ComplexFunction_t2 =
+    ComplexFunction_t1 Function(ComplexFunction_t1 f1, ComplexFunction_t1 f2);
+// Not assignable to ComplexFunction_t2 because of BadFunction.
+typedef T2_1 = T1_1 Function(T1_2 f1, BadFunction f2);
 
-typedef K typeParameter1(J j, complexFunction_t1 f1, [num i, complexFunction_t2 f2]);
-//      <=>              <=>  <=>                     <=>    <=/=>
-typedef C typeParameter2(K j, t1_4 f1,               [int i, t2_1 f2]);
+typedef TypeParameter1 =
+    K Function(J j, ComplexFunction_t1 f1, [num i, ComplexFunction_t2 f2]);
+//  <=>        <=>  <=>                     <=>    <=/=>
+typedef TypeParameter2 =
+    C Function(K j, T1_4 f1,               [int i, T2_1 f2]);
 
 
 class Generic<G> {}
 
-Generic<typeParameter2> f() => new Generic<typeParameter2>();
+Generic<TypeParameter2> f() => new Generic<TypeParameter2>();
 
 main() {
-  Generic<typeParameter1> g = f();
+  Generic<TypeParameter1> g = f();
 //                            ^
 // [analyzer] unspecified
 // [cfe] unspecified

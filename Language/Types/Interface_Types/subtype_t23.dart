@@ -35,43 +35,43 @@ class I4 extends I2 {}
 
 class G<T> {}
 
-typedef t1();
-typedef void t1_1(); // void <: Dynamic
-typedef G<List<t1>> t1_2();
+typedef T1 = dynamic Function();
+typedef T1_1 = void Function(); // `void` <: `dynamic`
+typedef T1_2 = G<List<T1>> Function();
 
-typedef I2 t2(I2 i, [I2 j]);
-typedef I0 t2_1(I0 i, [I0 j]);
-typedef I4 t2_2(I4 i, [I4 j]);
-typedef I4 t2_3(I0 i, [I4 j]);
-typedef I0 t2_4(I4 i, [I0 j]);
+typedef T2 = I2 Function(I2 i, [I2 j]);
+typedef T2_1 = I0 Function(I0 i, [I0 j]);
+typedef T2_2 = I4 Function(I4 i, [I4 j]);
+typedef T2_3 = I4 Function(I0 i, [I4 j]);
+typedef T2_4 = I0 Function(I4 i, [I0 j]);
 
-typedef t1 t3(t1 f1, [t1 f2]);
-typedef t1_1 t3_1(t1_1 f1, [t1_1 f2]);
-typedef t1_2 t3_2(t1_2 f1, [t1_2 f2]);
+typedef T3 = T1 Function(T1 f1, [T1 f2]);
+typedef T3_1 = T1_1 Function(T1_1 f1, [T1_1 f2]);
+typedef T3_2 = T1_2 Function(T1_2 f1, [T1_2 f2]);
 
 main() {
-  Expect.isTrue(new List<t1>.empty() is List<t1>);
-  Expect.runtimeIsType<List<t1>>(new List<t1>.empty());
-  Expect.isTrue(new List<t1_1>.empty() is List<t1>);
-  Expect.runtimeIsType<List<t1>>(new List<t1_1>.empty());
-  Expect.isTrue(new List<t1_2>.empty() is List<t1>);
-  Expect.runtimeIsType<List<t1>>(new List<t1_2>.empty());
+  Expect.isTrue(new List<T1>.empty() is List<T1>);
+  Expect.runtimeIsType<List<T1>>(new List<T1>.empty());
+  Expect.isTrue(new List<T1_1>.empty() is List<T1>);
+  Expect.runtimeIsType<List<T1>>(new List<T1_1>.empty());
+  Expect.isTrue(new List<T1_2>.empty() is List<T1>);
+  Expect.runtimeIsType<List<T1>>(new List<T1_2>.empty());
 
-  Expect.isTrue(new List<t2>.empty() is List<t2>);
-  Expect.isFalse(new List<t2_1>.empty() is List<t2>);
-  Expect.isFalse(new List<t2_2>.empty() is List<t2>);
-  Expect.isFalse(new List<t2_3>.empty() is List<t2>);
-  Expect.isFalse(new List<t2_4>.empty() is List<t2>);
-  Expect.runtimeIsType<List<t2>>(new List<t2>.empty());
-  Expect.runtimeIsNotType<List<t2>>(new List<t2_1>.empty());
-  Expect.runtimeIsNotType<List<t2>>(new List<t2_2>.empty());
-  Expect.runtimeIsNotType<List<t2>>(new List<t2_3>.empty());
-  Expect.runtimeIsNotType<List<t2>>(new List<t2_4>.empty());
+  Expect.isTrue(new List<T2>.empty() is List<T2>);
+  Expect.isFalse(new List<T2_1>.empty() is List<T2>);
+  Expect.isFalse(new List<T2_2>.empty() is List<T2>);
+  Expect.isFalse(new List<T2_3>.empty() is List<T2>);
+  Expect.isFalse(new List<T2_4>.empty() is List<T2>);
+  Expect.runtimeIsType<List<T2>>(new List<T2>.empty());
+  Expect.runtimeIsNotType<List<T2>>(new List<T2_1>.empty());
+  Expect.runtimeIsNotType<List<T2>>(new List<T2_2>.empty());
+  Expect.runtimeIsNotType<List<T2>>(new List<T2_3>.empty());
+  Expect.runtimeIsNotType<List<T2>>(new List<T2_4>.empty());
 
-  Expect.isTrue(new List<t3>.empty() is List<t3>);
-  Expect.isTrue(new List<t3_1>.empty() is List<t3>);
-  Expect.isFalse(new List<t3_2>.empty() is List<t3>);
-  Expect.runtimeIsType<List<t3>>(new List<t3>.empty());
-  Expect.runtimeIsType<List<t3>>(new List<t3_1>.empty());
-  Expect.runtimeIsNotType<List<t3>>(new List<t3_2>.empty());
+  Expect.isTrue(new List<T3>.empty() is List<T3>);
+  Expect.isTrue(new List<T3_1>.empty() is List<T3>);
+  Expect.isFalse(new List<T3_2>.empty() is List<T3>);
+  Expect.runtimeIsType<List<T3>>(new List<T3>.empty());
+  Expect.runtimeIsType<List<T3>>(new List<T3_1>.empty());
+  Expect.runtimeIsNotType<List<T3>>(new List<T3_2>.empty());
 }

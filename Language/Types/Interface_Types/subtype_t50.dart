@@ -38,13 +38,13 @@ class C implements B {}
 
 class D implements C {}
 
-typedef B func(Object o);
-typedef A f1(
+typedef Func = B Function(Object o);
+typedef F1 = A Function(
   int i,
   D d,
   Map<int, num> m,
-  x, [
-  ox,
+  dynamic x, [
+  dynamic ox,
   D od,
   List<num> ol,
   bool obool,
@@ -64,7 +64,7 @@ B f01(
 C f11(num i, A b, Map<Object, Object> m, x) => C();
 
 main() {
-  f1 fvar = f11;
+  F1 fvar = f11;
 //          ^^^
 // [analyzer] unspecified
 // [cfe] unspecified

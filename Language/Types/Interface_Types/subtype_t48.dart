@@ -27,8 +27,8 @@
 
 import "../../../Utils/expect.dart";
 
-typedef void F1(int i, String s, [int p]);
-typedef void F2(int i, String s, {int n});
+typedef F1 = void Function(int i, String s, [int p]);
+typedef F2 = void Function(int i, String s, {int n});
 
 class Whatever {}
 

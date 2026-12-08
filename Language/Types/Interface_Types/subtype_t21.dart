@@ -33,9 +33,9 @@ class K extends J {}
 class L extends K {}
 
 // subtypes of each other, according to (Types/Function Types)
-typedef J f(List<num> l, [J i]);
-typedef I f_1(List<int> l, [I i]);
-typedef K f_2(List<int> l, [L i]);
+typedef F = J Function(List<num> l, [J i]);
+typedef F1 = I Function(List<int> l, [I i]);
+typedef F2 = K Function(List<int> l, [L i]);
 
 main() {
   Expect.isTrue(new List<List>.empty() is List);
@@ -54,10 +54,10 @@ main() {
   Expect.isTrue(new List<Map<int, double>>.empty() is List<Map<num, num>>);
   Expect.runtimeIsType<List<Map<num, num>>>(new List<Map<int, double>>.empty());
 
-  Expect.isTrue(new List<f>.empty() is List<f>);
-  Expect.runtimeIsType<List<f>>(new List<f>.empty());
-  Expect.isFalse(new List<f_1>.empty() is List<f>);
-  Expect.runtimeIsNotType<List<f>>(new List<f_1>.empty());
-  Expect.isFalse(new List<f_2>.empty() is List<f>);
-  Expect.runtimeIsNotType<List<f>>(new List<f_2>.empty());
+  Expect.isTrue(new List<F>.empty() is List<F>);
+  Expect.runtimeIsType<List<F>>(new List<F>.empty());
+  Expect.isFalse(new List<F1>.empty() is List<F>);
+  Expect.runtimeIsNotType<List<F>>(new List<F1>.empty());
+  Expect.isFalse(new List<F2>.empty() is List<F>);
+  Expect.runtimeIsNotType<List<F>>(new List<F2>.empty());
 }
