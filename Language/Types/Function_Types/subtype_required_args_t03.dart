@@ -16,11 +16,11 @@
 
 import "../../../Utils/expect.dart";
 
-typedef f(int someComplexName);
+typedef F = dynamic Function(int someComplexName);
 
 main() {
-  Expect.isTrue((int someOtherComplexName6031769) {} is f);
-  Expect.isFalse((double someComplexName) {} is f);
-  Expect.runtimeIsType<f>((int someOtherComplexName6031769) {});
-  Expect.runtimeIsNotType<f>((double someComplexName) {});
+  Expect.isTrue((int someOtherComplexName6031769) {} is F);
+  Expect.isFalse((double someComplexName) {} is F);
+  Expect.runtimeIsType<F>((int someOtherComplexName6031769) {});
+  Expect.runtimeIsNotType<F>((double someComplexName) {});
 }

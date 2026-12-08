@@ -13,10 +13,10 @@ class B extends A {}
 
 class X {}
 
-typedef B t1(B b);
+typedef T1 = B Function(B b);
 
 main() {
-  t1 x1x = (X x) => new B();
+  T1 x1x = (X x) => new B();
 //         ^
 // [analyzer] unspecified
 // [cfe] unspecified

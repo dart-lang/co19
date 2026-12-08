@@ -16,19 +16,19 @@ class C extends B {}
 
 class X {}
 
-typedef C t1(C c);
+typedef T1 = C Function(C c);
 
 main() {
-  t1 x1a = (A x) => new C();
-  t1 x1b = (B x) => new C();
-  t1 x1c = (C x) => new C();
+  T1 x1a = (A x) => new C();
+  T1 x1b = (B x) => new C();
+  T1 x1c = (C x) => new C();
 
-  Expect.isTrue((A x) {return new C();} is t1);
-  Expect.runtimeIsType<t1>((A x) {return new C();});
-  Expect.isTrue((B x) {return new C();} is t1);
-  Expect.runtimeIsType<t1>((B x) {return new C();});
-  Expect.isTrue((C x) {return new C();} is t1);
-  Expect.runtimeIsType<t1>((C x) {return new C();});
-  Expect.isFalse((X x) {return new C();} is t1);
-  Expect.runtimeIsNotType<t1>((X x) {return new C();});
+  Expect.isTrue((A x) {return new C();} is T1);
+  Expect.runtimeIsType<T1>((A x) {return new C();});
+  Expect.isTrue((B x) {return new C();} is T1);
+  Expect.runtimeIsType<T1>((B x) {return new C();});
+  Expect.isTrue((C x) {return new C();} is T1);
+  Expect.runtimeIsType<T1>((C x) {return new C();});
+  Expect.isFalse((X x) {return new C();} is T1);
+  Expect.runtimeIsNotType<T1>((X x) {return new C();});
 }

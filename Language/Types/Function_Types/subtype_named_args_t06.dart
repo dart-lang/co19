@@ -18,20 +18,20 @@
 
 import "../../../Utils/expect.dart";
 
-typedef t1(int x);
-typedef t2(int x, int y);
+typedef T1 = dynamic Function(int x);
+typedef T2 = dynamic Function(int x, int y);
 
 main() {
-  Expect.isFalse(() {} is t1);
-  Expect.isFalse((int x, y) {} is t1);
-  Expect.isFalse((int x, int y) {} is t1);
-  Expect.isFalse(({required int x}) {} is t1);
-  Expect.isFalse(({required x}) {} is t1);
+  Expect.isFalse(() {} is T1);
+  Expect.isFalse((int x, y) {} is T1);
+  Expect.isFalse((int x, int y) {} is T1);
+  Expect.isFalse(({required int x}) {} is T1);
+  Expect.isFalse(({required x}) {} is T1);
 
-  Expect.isFalse(() {} is t2);
-  Expect.isFalse((int x) {} is t2);
-  Expect.isFalse((int y) {} is t2);
-  Expect.isFalse((int x, {required int y}) {} is t2);
-  Expect.isFalse(({required int x, required int y}) {} is t2);
-  Expect.isFalse((int x, int y, int z) {} is t2);
+  Expect.isFalse(() {} is T2);
+  Expect.isFalse((int x) {} is T2);
+  Expect.isFalse((int y) {} is T2);
+  Expect.isFalse((int x, {required int y}) {} is T2);
+  Expect.isFalse(({required int x, required int y}) {} is T2);
+  Expect.isFalse((int x, int y, int z) {} is T2);
 }

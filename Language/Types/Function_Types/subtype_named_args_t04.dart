@@ -32,12 +32,17 @@ class C implements B {}
 
 class D implements C {}
 
-typedef B func(Object o);
-typedef B t1(int i, B b, Map<int, num> m, x,
-    {required ox,
-    required B ob,
-    required List<num> ol,
-    required bool obool});
+typedef Func = B Function(Object o);
+typedef T1 = B Function(
+  int i,
+  B b,
+  Map<int, num> m,
+  dynamic x, {
+  required dynamic ox,
+  required B ob,
+  required List<num> ol,
+  required bool obool,
+});
 
 B f1(int i, B b, Map<int, num> m, x,
         {required extraParam,
@@ -46,8 +51,8 @@ B f1(int i, B b, Map<int, num> m, x,
         required D ob,
         required List<num>? ol}) =>
     new B();
-D f2(int i, D b, Map<int, int> m, func x,
-        {required func ox,
+D f2(int i, D b, Map<int, int> m, Func x,
+        {required Func ox,
         required D ob,
         required List<int> ol,
         required bool obool}) =>
@@ -72,14 +77,14 @@ C f5(int i, A b, Map<Object, Object> m, x,
     new C();
 
 main() {
-  Expect.isFalse(f1 is t1);
-  Expect.runtimeIsNotType<t1>(f1);
-  Expect.isFalse(f2 is t1);
-  Expect.runtimeIsNotType<t1>(f2);
-  Expect.isFalse(f3 is t1);
-  Expect.runtimeIsNotType<t1>(f3);
-  Expect.isFalse(f4 is t1);
-  Expect.runtimeIsNotType<t1>(f4);
-  Expect.isTrue(f5 is t1);
-  Expect.runtimeIsType<t1>(f5);
+  Expect.isFalse(f1 is T1);
+  Expect.runtimeIsNotType<T1>(f1);
+  Expect.isFalse(f2 is T1);
+  Expect.runtimeIsNotType<T1>(f2);
+  Expect.isFalse(f3 is T1);
+  Expect.runtimeIsNotType<T1>(f3);
+  Expect.isFalse(f4 is T1);
+  Expect.runtimeIsNotType<T1>(f4);
+  Expect.isTrue(f5 is T1);
+  Expect.runtimeIsType<T1>(f5);
 }

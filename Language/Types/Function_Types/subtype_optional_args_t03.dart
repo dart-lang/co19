@@ -32,22 +32,62 @@ class D implements C {}
 
 class G<T, S, U, W> {}
 
-typedef classesFunc(A aa, [A? a, B? b, C? c, D? d]);
-typedef genericsFunc([Map<num, int>? m, List<List<B>>? l, G<A, B, C, D>? g]);
-typedef dynamicFunc([dynamic x, dynamic y, dynamic z, dynamic v]);
-typedef funcFunc([classesFunc? f1, genericsFunc? f2, dynamicFunc? f3]);
-typedef mixFunc([dynamic x, B? b, G<A, B, C, D>? g, funcFunc? f]);
+typedef ClassesFunc = dynamic Function(A aa, [A? a, B? b, C? c, D? d]);
+typedef GenericsFunc = dynamic Function([
+  Map<num, int>? m,
+  List<List<B>>? l,
+  G<A, B, C, D>? g,
+]);
+typedef DynamicFunc = dynamic Function([
+  dynamic x,
+  dynamic y,
+  dynamic z,
+  dynamic v,
+]);
+typedef FuncFunc = dynamic Function([
+  ClassesFunc? f1,
+  GenericsFunc? f2,
+  DynamicFunc? f3,
+]);
+typedef MixFunc = dynamic Function([
+  dynamic x,
+  B? b,
+  G<A, B, C, D>? g,
+  FuncFunc? f,
+]);
 
-typedef okWithClassesFunc_1(A aa, [A? a, A1? b, A1? c, A1? d]);
-typedef okWithClassesFunc_2(A aa, [D? a, D? b, D? c, D? d]);
+typedef OkWithClassesFunc_1 = dynamic Function(
+  A aa, [
+  A? a,
+  A1? b,
+  A1? c,
+  A1? d,
+]);
+typedef OkWithClassesFunc_2 = dynamic Function(A aa, [D? a, D? b, D? c, D? d]);
 
-typedef okWithGenericsFunc_1(
-    [Map<num, num>? m, List<List<A1>>? l, G<A, A1, A1, A1>? g]);
-typedef okWithGenericsFunc_2(
-    [Map<int, int>? m, List<List<D>>? l, G<D, D, D, D>? g]);
+typedef OkWithGenericsFunc_1 = dynamic Function([
+  Map<num, num>? m,
+  List<List<A1>>? l,
+  G<A, A1, A1, A1>? g,
+]);
+typedef OkWithGenericsFunc_2 = dynamic Function([
+  Map<int, int>? m,
+  List<List<D>>? l,
+  G<D, D, D, D>? g,
+]);
 
-typedef okWithDynamicFunc_1([A? x, G? y, mixFunc z, dynamic v]);
-typedef okWithDynamicFunc_2([int? x, bool? y, List<Map>? z, classesFunc? v]);
+typedef OkWithDynamicFunc_1 = dynamic Function([
+  A? x,
+  G? y,
+  MixFunc z,
+  dynamic v,
+]);
+typedef OkWithDynamicFunc_2 = dynamic Function([
+  int? x,
+  bool? y,
+  List<Map>? z,
+  ClassesFunc? v,
+]);
 
 main() {
   Expect.isFalse((dynamic vv,
@@ -57,42 +97,42 @@ main() {
       A? d,
       dynamic xx,
       Map? xxx,
-      Object? xxxx]) {} is classesFunc);
-  Expect.runtimeIsNotType<classesFunc>(
+      Object? xxxx]) {} is ClassesFunc);
+  Expect.runtimeIsNotType<ClassesFunc>(
       (dynamic vv, [A? a, C? c, B? b, D? d, Map? xxx, Object? xxxx]) {});
 
   Expect.isTrue(
-      ([m, l, g, xx, xxx, xxxx]) {} is genericsFunc);
-  Expect.runtimeIsType<genericsFunc>(
+      ([m, l, g, xx, xxx, xxxx]) {} is GenericsFunc);
+  Expect.runtimeIsType<GenericsFunc>(
       ([m, l, g, xx, xxx, xxxx]) {});
-  Expect.runtimeIsType<genericsFunc>(
+  Expect.runtimeIsType<GenericsFunc>(
       ([m, l, g, xx, xxx, xxxx]) {});
   Expect.isFalse((
       [A? x,
       G? y,
-      mixFunc? z,
+      MixFunc? z,
       dynamic v,
       Object? xx,
-      List<Map<int, mixFunc>>? xxx,
-      mixFunc? xxxx]) {} is dynamicFunc);
-  Expect.runtimeIsNotType<dynamicFunc>((
+      List<Map<int, MixFunc>>? xxx,
+      MixFunc? xxxx]) {} is DynamicFunc);
+  Expect.runtimeIsNotType<DynamicFunc>((
       [A? x,
       G? y,
-      mixFunc? z,
+      MixFunc? z,
       dynamic v,
       Object? xx,
-      List<Map<int, mixFunc>>? xxx,
-      mixFunc? xxxx]) {});
+      List<Map<int, MixFunc>>? xxx,
+      MixFunc? xxxx]) {});
   Expect.isTrue((
-      [okWithClassesFunc_2? f1,
-      okWithGenericsFunc_2? f2,
-      okWithDynamicFunc_2? f3,
-      mixFunc? xx,
-      funcFunc? xxx]) {} is funcFunc);
-  Expect.runtimeIsType<funcFunc>((
-      [okWithClassesFunc_2? f1,
-      okWithGenericsFunc_2? f2,
-      okWithDynamicFunc_2? f3,
-      mixFunc? xx,
-      funcFunc? xxx]) {});
+      [OkWithClassesFunc_2? f1,
+      OkWithGenericsFunc_2? f2,
+      OkWithDynamicFunc_2? f3,
+      MixFunc? xx,
+      FuncFunc? xxx]) {} is FuncFunc);
+  Expect.runtimeIsType<FuncFunc>((
+      [OkWithClassesFunc_2? f1,
+      OkWithGenericsFunc_2? f2,
+      OkWithDynamicFunc_2? f3,
+      MixFunc? xx,
+      FuncFunc? xxx]) {});
 }

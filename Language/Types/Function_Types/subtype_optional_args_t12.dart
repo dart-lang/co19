@@ -20,21 +20,21 @@
 
 import "../../../Utils/expect.dart";
 
-typedef t1(int x);
-typedef t2(int x, int y);
+typedef T1 = dynamic Function(int x);
+typedef T2 = dynamic Function(int x, int y);
 
 class Whatever {}
 
 main() {
-  Expect.isTrue(([int x = 0, Whatever? w]) {} is t1);
-  Expect.isTrue(([x, Whatever? w, Whatever? w2]) {} is t1);
-  Expect.isTrue((int x, [int y = 0, Whatever? w]) {} is t2);
-  Expect.isTrue((int x, [int y = 0, Whatever? w, Whatever? w2]) {} is t2);
-  Expect.isTrue(([int x = 42, int y = 0, Whatever? w, Whatever? w2]) {} is t2);
-  Expect.runtimeIsType<t1>(([int x = 0, Whatever? w]) {});
-  Expect.runtimeIsType<t1>(([x, Whatever? w, Whatever? w2]) {});
-  Expect.runtimeIsType<t1>((int x, [int y = 0, Whatever? w]) {});
-  Expect.runtimeIsType<t1>((int x, [int y = 0, Whatever? w, Whatever? w2]) {});
-  Expect.runtimeIsType<t1>(
+  Expect.isTrue(([int x = 0, Whatever? w]) {} is T1);
+  Expect.isTrue(([x, Whatever? w, Whatever? w2]) {} is T1);
+  Expect.isTrue((int x, [int y = 0, Whatever? w]) {} is T2);
+  Expect.isTrue((int x, [int y = 0, Whatever? w, Whatever? w2]) {} is T2);
+  Expect.isTrue(([int x = 42, int y = 0, Whatever? w, Whatever? w2]) {} is T2);
+  Expect.runtimeIsType<T1>(([int x = 0, Whatever? w]) {});
+  Expect.runtimeIsType<T1>(([x, Whatever? w, Whatever? w2]) {});
+  Expect.runtimeIsType<T1>((int x, [int y = 0, Whatever? w]) {});
+  Expect.runtimeIsType<T1>((int x, [int y = 0, Whatever? w, Whatever? w2]) {});
+  Expect.runtimeIsType<T1>(
       ([int x = 42, int y = 0, Whatever? w, Whatever? w2]) {});
 }

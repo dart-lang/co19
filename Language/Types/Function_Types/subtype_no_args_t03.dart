@@ -16,9 +16,9 @@
 
 import "../../../Utils/expect.dart";
 
-typedef returnsDynamic();
-typedef Object returnsObject();
-typedef num returnsNum();
+typedef ReturnsDynamic = dynamic Function();
+typedef ReturnsObject = Object Function();
+typedef ReturnsNum = num Function();
 
   //() -> T is () -> dynamic
 void f1() {}
@@ -26,7 +26,7 @@ int f2() => 42;
 String f3() => "Lily was here";
 double f4() => 3.14;
 Object f5() => new Object();
-returnsDynamic? f6() {}
+ReturnsDynamic? f6() {}
 List f7() => [];
 List<int> f8() => [3, 1, 4];
 Map<int, List<List<List>>>? f9() {}
@@ -45,46 +45,46 @@ num f19() => 3;
 
 main() {
   //() -> T is () -> dynamic
-  Expect.isTrue(f1 is returnsDynamic);
-  Expect.isTrue(f2 is returnsDynamic);
-  Expect.isTrue(f3 is returnsDynamic);
-  Expect.isTrue(f4 is returnsDynamic);
-  Expect.isTrue(f5 is returnsDynamic);
-  Expect.isTrue(f6 is returnsDynamic);
-  Expect.isTrue(f7 is returnsDynamic);
-  Expect.isTrue(f8 is returnsDynamic);
-  Expect.isTrue(f9 is returnsDynamic);
-  Expect.runtimeIsType<returnsDynamic>(f1);
-  Expect.runtimeIsType<returnsDynamic>(f2);
-  Expect.runtimeIsType<returnsDynamic>(f3);
-  Expect.runtimeIsType<returnsDynamic>(f4);
-  Expect.runtimeIsType<returnsDynamic>(f5);
-  Expect.runtimeIsType<returnsDynamic>(f6);
-  Expect.runtimeIsType<returnsDynamic>(f7);
-  Expect.runtimeIsType<returnsDynamic>(f8);
-  Expect.runtimeIsType<returnsDynamic>(f9);
+  Expect.isTrue(f1 is ReturnsDynamic);
+  Expect.isTrue(f2 is ReturnsDynamic);
+  Expect.isTrue(f3 is ReturnsDynamic);
+  Expect.isTrue(f4 is ReturnsDynamic);
+  Expect.isTrue(f5 is ReturnsDynamic);
+  Expect.isTrue(f6 is ReturnsDynamic);
+  Expect.isTrue(f7 is ReturnsDynamic);
+  Expect.isTrue(f8 is ReturnsDynamic);
+  Expect.isTrue(f9 is ReturnsDynamic);
+  Expect.runtimeIsType<ReturnsDynamic>(f1);
+  Expect.runtimeIsType<ReturnsDynamic>(f2);
+  Expect.runtimeIsType<ReturnsDynamic>(f3);
+  Expect.runtimeIsType<ReturnsDynamic>(f4);
+  Expect.runtimeIsType<ReturnsDynamic>(f5);
+  Expect.runtimeIsType<ReturnsDynamic>(f6);
+  Expect.runtimeIsType<ReturnsDynamic>(f7);
+  Expect.runtimeIsType<ReturnsDynamic>(f8);
+  Expect.runtimeIsType<ReturnsDynamic>(f9);
 
   //() -> T is () -> Object
-  Expect.isTrue(f10 is returnsObject);
-  Expect.isTrue(f11 is returnsObject);
-  Expect.isTrue(f12 is returnsObject);
-  Expect.isTrue(f13 is returnsObject);
-  Expect.isTrue(f14 is returnsObject);
-  Expect.isTrue(f15 is returnsObject);
-  Expect.isFalse(f16 is returnsObject);
-  Expect.runtimeIsType<returnsObject>(f10);
-  Expect.runtimeIsType<returnsObject>(f11);
-  Expect.runtimeIsType<returnsObject>(f12);
-  Expect.runtimeIsType<returnsObject>(f13);
-  Expect.runtimeIsType<returnsObject>(f14);
-  Expect.runtimeIsType<returnsObject>(f15);
-  Expect.runtimeIsNotType<returnsObject>(f16);
+  Expect.isTrue(f10 is ReturnsObject);
+  Expect.isTrue(f11 is ReturnsObject);
+  Expect.isTrue(f12 is ReturnsObject);
+  Expect.isTrue(f13 is ReturnsObject);
+  Expect.isTrue(f14 is ReturnsObject);
+  Expect.isTrue(f15 is ReturnsObject);
+  Expect.isFalse(f16 is ReturnsObject);
+  Expect.runtimeIsType<ReturnsObject>(f10);
+  Expect.runtimeIsType<ReturnsObject>(f11);
+  Expect.runtimeIsType<ReturnsObject>(f12);
+  Expect.runtimeIsType<ReturnsObject>(f13);
+  Expect.runtimeIsType<ReturnsObject>(f14);
+  Expect.runtimeIsType<ReturnsObject>(f15);
+  Expect.runtimeIsNotType<ReturnsObject>(f16);
 
   //() -> T is () -> num
-  Expect.isTrue(f17 is returnsNum);
-  Expect.isTrue(f18 is returnsNum);
-  Expect.isTrue(f19 is returnsNum);
-  Expect.runtimeIsType<returnsNum>(f17);
-  Expect.runtimeIsType<returnsNum>(f18);
-  Expect.runtimeIsType<returnsNum>(f19);
+  Expect.isTrue(f17 is ReturnsNum);
+  Expect.isTrue(f18 is ReturnsNum);
+  Expect.isTrue(f19 is ReturnsNum);
+  Expect.runtimeIsType<ReturnsNum>(f17);
+  Expect.runtimeIsType<ReturnsNum>(f18);
+  Expect.runtimeIsType<ReturnsNum>(f19);
 }

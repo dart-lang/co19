@@ -17,16 +17,16 @@
 
 import "../../../Utils/expect.dart";
 
-typedef t1(int x);
-typedef t2(int x, int y);
+typedef T1 = dynamic Function(int x);
+typedef T2 = dynamic Function(int x, int y);
 
 main() {
-  Expect.isTrue(([int x = 42]) {} is t1);
-  Expect.isTrue(([x]) {} is t1);
-  Expect.isTrue((int x, [int y = 42]) {} is t2);
-  Expect.isTrue(([int x = 4, int y = 2]) {} is t2);
-  Expect.runtimeIsType<t1>(([int x = 42]) {});
-  Expect.runtimeIsType<t1>(([x]) {});
-  Expect.runtimeIsType<t1>((int x, [int y = 42]) {} );
-  Expect.runtimeIsType<t1>(([int x = 4, int y = 2]) {});
+  Expect.isTrue(([int x = 42]) {} is T1);
+  Expect.isTrue(([x]) {} is T1);
+  Expect.isTrue((int x, [int y = 42]) {} is T2);
+  Expect.isTrue(([int x = 4, int y = 2]) {} is T2);
+  Expect.runtimeIsType<T1>(([int x = 42]) {});
+  Expect.runtimeIsType<T1>(([x]) {});
+  Expect.runtimeIsType<T1>((int x, [int y = 42]) {} );
+  Expect.runtimeIsType<T1>(([int x = 4, int y = 2]) {});
 }
