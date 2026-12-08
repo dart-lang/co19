@@ -4,6 +4,7 @@
 
 /// @assertion In either case, iff no return type is specified, it is taken to
 /// be dynamic.
+///
 /// @description checks that function types with various return types are all
 /// subtypes of given type t1 that declares no return type, therefore the return
 /// type of t1 should be dynamic. Test a type alias declared using the old
