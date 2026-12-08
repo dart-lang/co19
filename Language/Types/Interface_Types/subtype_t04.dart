@@ -28,21 +28,26 @@
 
 import "../../../Utils/expect.dart";
 
-typedef void t1();
-typedef num t2();
-typedef t3();
-typedef t4(x);
-typedef int t5(x);
-typedef String t6(x, int y);
-typedef t1? t7(t2 x, t3 y);
-typedef t7? t8(t7 x, [t7? y]);
-typedef void t9([x]);
-typedef int t10([int? x]);
-typedef List t11(int x, int y, List z, Map<String, Object> m);
-typedef List t12(int x, [int? y, List? z, Map<String, Object>? m]);
-typedef List<Map<int, List<List<int>>>>
-        t13(int x, v, [int? y, List? z, Map<String, List<int>>? m]);
-typedef t13? t14(t13 a, [t13? b]);
+typedef T1 = void Function();
+typedef T2 = num Function();
+typedef T3 = dynamic Function();
+typedef T4 = dynamic Function(dynamic x);
+typedef T5 = int Function(dynamic x);
+typedef T6 = String Function(dynamic x, int y);
+typedef T7 = T1? Function(T2 x, T3 y);
+typedef T8 = T7? Function(T7 x, [T7? y]);
+typedef T9 = void Function([dynamic x]);
+typedef T10 = int Function([int? x]);
+typedef T11 = List Function(int x, int y, List z, Map<String, Object> m);
+typedef T12 = List Function(int x, [int? y, List? z, Map<String, Object>? m]);
+typedef T13 = List<Map<int, List<List<int>>>> Function(
+  int x,
+  dynamic v, [
+  int? y,
+  List? z,
+  Map<String, List<int>>? m,
+]);
+typedef T14 = T13? Function(T13 a, [T13? b]);
 
 void f1() {}
 num f2() => 42;
@@ -50,14 +55,14 @@ f3() {}
 f4(x) {}
 int f5(x) => 42;
 String f6(x, int y) => "Lily was here";
-t1? f7(t2 x, t3 y) {}
-t7? f8(t7 x, [t7? y]) {}
+T1? f7(T2 x, T3 y) {}
+T7? f8(T7 x, [T7? y]) {}
 void f9([x]) {}
 int f10([int? x]) => 0;
 List f11(int x, int y, List z, Map<String, Object> m) => [];
 List f12(int x, [int? y, List? z, Map<String, Object>? m]) => [];
 List<Map<int, List<List<int>>>> f13(int x, v, [int? y, List? z, Map<String, List<int>>? m]) => [];
-t13? f14(t13 a, [t13? b]) {}
+T13? f14(T13 a, [T13? b]) {}
 
 class Checker<T> {
   Checker() {}
@@ -75,18 +80,18 @@ class Checker<T> {
 }
 
 main() {
-  new Checker<t1>().check(f1);
-  new Checker<t2>().check(f2);
-  new Checker<t3>().check(f3);
-  new Checker<t4>().check(f4);
-  new Checker<t5>().check(f5);
-  new Checker<t6>().check(f6);
-  new Checker<t7>().check(f7);
-  new Checker<t8>().check(f8);
-  new Checker<t9>().check(f9);
-  new Checker<t10>().check(f10);
-  new Checker<t11>().check(f11);
-  new Checker<t12>().check(f12);
-  new Checker<t13>().check(f13);
-  new Checker<t14>().check(f14);
+  new Checker<T1>().check(f1);
+  new Checker<T2>().check(f2);
+  new Checker<T3>().check(f3);
+  new Checker<T4>().check(f4);
+  new Checker<T5>().check(f5);
+  new Checker<T6>().check(f6);
+  new Checker<T7>().check(f7);
+  new Checker<T8>().check(f8);
+  new Checker<T9>().check(f9);
+  new Checker<T10>().check(f10);
+  new Checker<T11>().check(f11);
+  new Checker<T12>().check(f12);
+  new Checker<T13>().check(f13);
+  new Checker<T14>().check(f14);
 }

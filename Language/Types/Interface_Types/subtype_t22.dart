@@ -36,41 +36,41 @@ class K extends J {}
 
 class C extends K {}
 
-typedef J f(I<K, List<Map<int, double>>, int> i, [List<Map> j]);
-typedef K f_1(I<J, List<Map<int, num>>, num> i, [List<Map> j]);
-typedef C f_2(I<J, List<Map<int, num>>, num> i, [List<Map> j]);
+typedef F = J Function(I<K, List<Map<int, double>>, int> i, [List<Map> j]);
+typedef F1 = K Function(I<J, List<Map<int, num>>, num> i, [List<Map> j]);
+typedef F2 = C Function(I<J, List<Map<int, num>>, num> i, [List<Map> j]);
 
 main() {
-  Expect.isTrue(new I<f_1, int, List<Map<int, Map<int, int>>>>()
-      is I<f, num, List<Map<num, Map>>>);
-  Expect.runtimeIsType<I<f, num, List<Map<num, Map>>>>(
-      new I<f_1, int, List<Map<int, Map<int, int>>>>());
-  Expect.isTrue(new I<f_2, int, List<Map<int, Map<int, int>>>>()
-      is I<f, num, List<Map<num, Map>>>);
-  Expect.runtimeIsType<I<f, num, List<Map<num, Map>>>>(
-      new I<f_2, int, List<Map<int, Map<int, int>>>>());
-  Expect.isTrue(new J<f_1, int, List<Map<int, Map<int, int>>>>()
-      is I<f, num, List<Map<num, Map>>>);
-  Expect.runtimeIsType<I<f, num, List<Map<num, Map>>>>(
-      new J<f_1, int, List<Map<int, Map<int, int>>>>());
-  Expect.isTrue(new J<f_2, int, List<Map<int, Map<int, int>>>>()
-      is I<f, num, List<Map<num, Map>>>);
-  Expect.runtimeIsType<I<f, num, List<Map<num, Map>>>>(
-      new J<f_2, int, List<Map<int, Map<int, int>>>>());
-  Expect.isFalse(new K() is I<f, num, List<Map<num, Map>>>);
-  Expect.runtimeIsNotType<I<f, num, List<Map<num, Map>>>>(new K());
-  Expect.isFalse(new C() is I<f, num, List<Map<num, Map>>>);
-  Expect.runtimeIsNotType<I<f, num, List<Map<num, Map>>>>(new C());
+  Expect.isTrue(new I<F1, int, List<Map<int, Map<int, int>>>>()
+      is I<F, num, List<Map<num, Map>>>);
+  Expect.runtimeIsType<I<F, num, List<Map<num, Map>>>>(
+      new I<F1, int, List<Map<int, Map<int, int>>>>());
+  Expect.isTrue(new I<F2, int, List<Map<int, Map<int, int>>>>()
+      is I<F, num, List<Map<num, Map>>>);
+  Expect.runtimeIsType<I<F, num, List<Map<num, Map>>>>(
+      new I<F2, int, List<Map<int, Map<int, int>>>>());
+  Expect.isTrue(new J<F1, int, List<Map<int, Map<int, int>>>>()
+      is I<F, num, List<Map<num, Map>>>);
+  Expect.runtimeIsType<I<F, num, List<Map<num, Map>>>>(
+      new J<F1, int, List<Map<int, Map<int, int>>>>());
+  Expect.isTrue(new J<F2, int, List<Map<int, Map<int, int>>>>()
+      is I<F, num, List<Map<num, Map>>>);
+  Expect.runtimeIsType<I<F, num, List<Map<num, Map>>>>(
+      new J<F2, int, List<Map<int, Map<int, int>>>>());
+  Expect.isFalse(new K() is I<F, num, List<Map<num, Map>>>);
+  Expect.runtimeIsNotType<I<F, num, List<Map<num, Map>>>>(new K());
+  Expect.isFalse(new C() is I<F, num, List<Map<num, Map>>>);
+  Expect.runtimeIsNotType<I<F, num, List<Map<num, Map>>>>(new C());
 
-  I<f, num, List<Map<num, Map>>> v1_ =
-      new I<f_1, int, List<Map<int, Map<int, int>>>>();
+  I<F, num, List<Map<num, Map>>> v1_ =
+      new I<F1, int, List<Map<int, Map<int, int>>>>();
 
-  I<f, num, List<Map<num, Map>>> v2_ =
-      new I<f_2, int, List<Map<int, Map<int, int>>>>();
+  I<F, num, List<Map<num, Map>>> v2_ =
+      new I<F2, int, List<Map<int, Map<int, int>>>>();
 
-  I<f, num, List<Map<num, Map>>> v3_ =
-      new J<f_1, int, List<Map<int, Map<int, int>>>>();
+  I<F, num, List<Map<num, Map>>> v3_ =
+      new J<F1, int, List<Map<int, Map<int, int>>>>();
 
-  I<f, num, List<Map<num, Map>>> v4_ =
-      new J<f_2, int, List<Map<int, Map<int, int>>>>();
+  I<F, num, List<Map<num, Map>>> v4_ =
+      new J<F2, int, List<Map<int, Map<int, int>>>>();
 }

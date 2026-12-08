@@ -25,22 +25,21 @@
 /// one type argument is not assignable. Using complex generic types.
 /// @author iefremov
 
-
 class I<A, B, C> {}
 class J<A, B, C> extends I<A, B, C> {}
 class K extends J {}
 class C extends K {}
 
-typedef J   f(I<J, List<Map>,           num> i, [List j]);
-typedef K f_1(I<K, List<Map<int, num>>, int> i, [List<Map> j]);
+typedef F = J Function(I<J, List<Map>, num> i, [List j]);
+typedef F1 = K Function(I<K, List<Map<int, num>>, int> i, [List<Map> j]);
 
-I<f, num, List<Map<num, Map<int, double>>>>? checker() {}
+I<F, num, List<Map<num, Map<int, double>>>>? checker() {}
 
 main() {
-//  I<f_1, int, List<Map<int, Map<int, int>>>> i = new I<f, num, List<Map<num, Map<int, double>>>>();
-//                                     ^^^     <=/=>                                    ^^^
-  I<f_1, int, List<Map<int, Map<int, int>>>>? i = checker();
-//                                                ^
+//  I<F1, int, List<Map<int, Map<int, int>>>> i = new I<F, num, List<Map<num, Map<int, double>>>>();
+//                                    ^^^     <=/=>                                    ^^^
+  I<F1, int, List<Map<int, Map<int, int>>>>? i = checker();
+//                                               ^
 // [analyzer] unspecified
 // [cfe] unspecified
 }

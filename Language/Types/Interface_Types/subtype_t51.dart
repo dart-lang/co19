@@ -28,21 +28,20 @@
 /// @issue 27556
 /// @author sgrekhov@unipro.ru
 
-
 class I<T> {}
 class J<T> extends I<T> {}
 class K extends J {}
 class C implements K {}
 
-typedef J f(J<K> i);
-typedef K f_1(I<J> i);
-typedef C f_2(J<J> i);
+typedef F = J Function(J<K> i);
+typedef F1 = K Function(I<J> i);
+typedef F2 = C Function(J<J> i);
 
-class Checker_I<T extends I<f>> implements I {
+class Checker_I<T extends I<F>> implements I {
 }
 
 main() {
-  new Checker_I<I<f>>();
-  new Checker_I<I<f_1>>();
-  new Checker_I<I<f_2>>();
+  new Checker_I<I<F>>();
+  new Checker_I<I<F1>>();
+  new Checker_I<I<F2>>();
 }

@@ -28,29 +28,28 @@
 /// @issue 27556
 /// @author iefremov
 
-
 class I<A, B, T> {}
 class J<A, B, T> extends I<A, B, T> {}
 class K extends J {}
 class C implements K {}
 
-typedef J f(I<K, List<Map<int, double>>, int> i, [List<Map> j]);
-typedef K f_1(I<J, List<Map<int, num>>, num> i, [List<Map> j]);
-typedef C f_2(I<J, List<Map<int, num>>, num> i, [List<Map> j]);
+typedef F = J Function(I<K, List<Map<int, double>>, int> i, [List<Map> j]);
+typedef F1 = K Function(I<J, List<Map<int, num>>, num> i, [List<Map> j]);
+typedef F2 = C Function(I<J, List<Map<int, num>>, num> i, [List<Map> j]);
 
-class Checker_I<T extends I<f, num, List<Map<num, Map>>>> implements I {
+class Checker_I<T extends I<F, num, List<Map<num, Map>>>> implements I {
   Checker_I() {}
 
   check() {
-    Checker_I<I<f, num, List<Map<num, Map>>>> i1 = new Checker_I<T>();
+    Checker_I<I<F, num, List<Map<num, Map>>>> i1 = new Checker_I<T>();
   }
 }
 
 main() {
   new Checker_I().check();
-  new Checker_I<I<f, num, List<Map<num, Map>>>>().check();
-  new Checker_I<I<f_1, int, List<Map<int, Map<int, int>>>>>().check();
-  new Checker_I<I<f_2, int, List<Map<int, Map<int, int>>>>>().check();
-  new Checker_I<J<f_1, int, List<Map<int, Map<int, int>>>>>().check();
-  new Checker_I<J<f_2, int, List<Map<int, Map<int, int>>>>>().check();
+  new Checker_I<I<F, num, List<Map<num, Map>>>>().check();
+  new Checker_I<I<F1, int, List<Map<int, Map<int, int>>>>>().check();
+  new Checker_I<I<F2, int, List<Map<int, Map<int, int>>>>>().check();
+  new Checker_I<J<F1, int, List<Map<int, Map<int, int>>>>>().check();
+  new Checker_I<J<F2, int, List<Map<int, Map<int, int>>>>>().check();
 }

@@ -26,15 +26,14 @@
 /// @issue 27556
 /// @author iefremov
 
-
 class I {}
 class J extends I {}
 class K extends J {}
 class L extends K {}
 
-typedef J f(List<int> l, [L i]);
-typedef J f_1(List<num> l, [I i]);
-typedef K f_2(List<int> l, [K i]);
+typedef F = J Function(List<int> l, [L i]);
+typedef F1 = J Function(List<num> l, [I i]);
+typedef F2 = K Function(List<int> l, [K i]);
 
 main() {
   List l1_ = new List<List>.empty();
@@ -52,9 +51,9 @@ main() {
 
   List<Map<num, num>> l7_ = new List<Map<int, double>>.empty();
 
-  List<f> l8 = new List<f>.empty();
+  List<F> l8 = new List<F>.empty();
 
-  List<f> l9_ = new List<f_1>.empty();
+  List<F> l9_ = new List<F1>.empty();
 
-  List<f> l10_ = new List<f_2>.empty();
+  List<F> l10_ = new List<F2>.empty();
 }
