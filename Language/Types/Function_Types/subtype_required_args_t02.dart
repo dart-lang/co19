@@ -42,7 +42,7 @@ typedef FuncFunc = dynamic Function(
   GenericsFunc f2,
   DynamicFunc f3,
 );
-typedef MixFunc = dynamic Function(dynamic x, B b, G<A, B, C, D> g, dynamic f);
+typedef MixFunc = dynamic Function(dynamic x, B b, G<A, B, C, D> g, FuncFunc f);
 
 typedef OkWithClassesFunc_1 = dynamic Function(A a, A1 b, A1 c, A1 d);
 typedef OkWithClassesFunc_2 = dynamic Function(D a, D b, D c, D d);
