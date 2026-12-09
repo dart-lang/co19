@@ -4,14 +4,14 @@
 
 /// @assertion Any self reference in a typedef, either directly, or recursively
 /// via another typedef, is a compile time error.
+///
 /// @description Checks that generic type in a typedef declaration can
 /// be used inside that declaration as the name of a type or as a name
 /// of a named optional parameter without errors or warnings.
 /// @author iefremov
 
-
-typedef F<F>({F f});
+typedef F<F> = Function({F f});
 
 main() {
-  null is F;
+  print(F);
 }

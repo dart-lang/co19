@@ -8,13 +8,13 @@
 /// | <metadata> typedef <functionTypeAlias>
 ///  <functionTypeAlias> ::= <functionPrefix> <formalParameterPart> ‘;’
 ///  <functionPrefix> ::= <type>? <identifier>
+///
 /// @description Checks that formalParameterList in the typedef declaration
 /// cannot have an extra angle bracket.
 /// @author kaigorodov
 
-
-typedef F<T>>();
-//             ^
+typedef F<T>> = Function();
+//         ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

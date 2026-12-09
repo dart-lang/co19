@@ -8,13 +8,13 @@
 /// | <metadata> typedef <functionTypeAlias>
 ///  <functionTypeAlias> ::= <functionPrefix> <formalParameterPart> ‘;’
 ///  <functionPrefix> ::= <type>? <identifier>
+///
 /// @description Checks that the typedef declaration cannot include function
 /// body.
 /// @author iefremov
 
-
-typedef F() {};
-//            ^
+typedef F = Function() {};
+//                     ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

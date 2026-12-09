@@ -8,13 +8,13 @@
 /// | <metadata> typedef <functionTypeAlias>
 ///  <functionTypeAlias> ::= <functionPrefix> <formalParameterPart> ‘;’
 ///  <functionPrefix> ::= <type>? <identifier>
+///
 /// @description Checks that it is a compile-time error if the terminating
 /// from a type alias declaration from a type alias declaration.
 /// @author iefremov
 
-
-typedef void F<T>()
-//                ^
+typedef F<T> = void Function()
+//                           ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

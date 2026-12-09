@@ -8,12 +8,12 @@
 /// | <metadata> typedef <functionTypeAlias>
 ///  <functionTypeAlias> ::= <functionPrefix> <formalParameterPart> ‘;’
 ///  <functionPrefix> ::= <type>? <identifier>
+///
 /// @description Checks that identifier must be present.
 /// @author iefremov
 
-
-typedef <T>();
-//           ^
+typedef <T> = Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

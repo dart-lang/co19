@@ -8,13 +8,13 @@
 /// | <metadata> typedef <functionTypeAlias>
 ///  <functionTypeAlias> ::= <functionPrefix> <formalParameterPart> ‘;’
 ///  <functionPrefix> ::= <type>? <identifier>
+///
 /// @description Checks that formalParameterList in the typedef declaration
 /// cannot include a semicolon.
 /// @author kaigorodov
 
-
-typedef F<T1; T2>();
-//                 ^
+typedef F<T1; T2> = Function();
+//          ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

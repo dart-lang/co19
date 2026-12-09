@@ -12,17 +12,16 @@
 /// placed
 /// @author sgrekhov@unipro.ru
 
-
 class C {
   static void s() {
-    typedef void F1(String s);
+    typedef F1 = void Function(String s);
 //  ^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
   }
 
   void m() {
-    typedef void F2(String s);
+    typedef F2 = void Function(String s);
 //  ^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
@@ -30,14 +29,14 @@ class C {
 }
 
 test() {
-  typedef void F3(String s);
+  typedef F3 = void Function(String s);
 //^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 }
 
 main() {
-  typedef void F4(String s);
+  typedef F4 = void Function(String s);
 //^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
