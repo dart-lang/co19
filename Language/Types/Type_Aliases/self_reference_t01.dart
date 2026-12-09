@@ -4,16 +4,17 @@
 
 /// @assertion Any self reference in a typedef, either directly, or recursively
 /// via another typedef, is a compile time error.
+///
 /// @description Checks that self-referencing typedef is not allowed (return
 /// value type annotation has the same name as the type alias).
 /// @author msyabro
 /// @issue 46062
 
-typedef F F();
-//        ^
+typedef F = F Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
 main() {
-  null is F;
+  print(F);
 }

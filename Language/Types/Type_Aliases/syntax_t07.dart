@@ -8,14 +8,15 @@
 /// | <metadata> typedef <functionTypeAlias>
 ///  <functionTypeAlias> ::= <functionPrefix> <formalParameterPart> ‘;’
 ///  <functionPrefix> ::= <type>? <identifier>
+///
 /// @description Checks that type alias syntax works as expected. Test
 /// function type alias with no type parameters
 /// @author sgrekhov@unipro.ru
 
 import "../../../Utils/expect.dart";
 
-typedef void F1(String s);
-typedef F2(String s, int i);
+typedef F1 = void Function(String s);
+typedef F2 = Function(String s, int i);
 
 test(F2 f2) {
   f2("Lily was here", 42);

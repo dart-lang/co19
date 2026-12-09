@@ -4,13 +4,14 @@
 
 /// @assertion Any self reference in a typedef, either directly, or recursively
 /// via another typedef, is a compile time error.
+///
 /// @description Checks that it is compile error to reference type alias in a
 /// bound of its own type parameter.
 /// @author ilya
 /// @issue 46062
 
-  typedef F<T extends List<F>>();
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+typedef F<T extends List<F>> = Function();
+//                       ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

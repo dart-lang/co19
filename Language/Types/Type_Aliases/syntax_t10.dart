@@ -8,16 +8,19 @@
 /// | <metadata> typedef <functionTypeAlias>
 ///  <functionTypeAlias> ::= <functionPrefix> <formalParameterPart> ‘;’
 ///  <functionPrefix> ::= <type>? <identifier>
+///
 /// @description Checks that different variants of this statement work and do
 /// not cause any errors.
 /// @author rodionov
 
-
 const int meta = 1;
 
-@meta typedef _Foo();
-typedef int _Bar<A, B>(A a, [B b]);
-@meta typedef List<List> _Baz<A extends Function, B extends num>(A a, [B i]);
+@meta
+typedef _Foo = Function();
+typedef _Bar<A, B> = int Function(A a, [B b]);
+@meta
+typedef _Baz<A extends Function, B extends num> =
+    List<List> Function(A a, [B i]);
 
 main() {
   _Foo foo = () {return;};

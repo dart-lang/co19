@@ -4,13 +4,14 @@
 
 /// @assertion Any self reference in a typedef, either directly, or recursively
 /// via another typedef, is a compile time error.
+///
 /// @description Checks that it is compile error to reference type alias with a
 /// type parameter as its return type.
 /// @author ilya
 /// @issue 46062
 
-typedef F<T> F<T>();
-//           ^
+typedef F<T> = F<T> Function();
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 

@@ -4,17 +4,18 @@
 
 /// @assertion Any self reference in a typedef, either directly, or recursively
 /// via another typedef, is a compile time error.
+///
 /// @description Checks that it is compile error if two typedefs are mutually
 /// recursive via their parameters types.
 /// @author sgrekhov@unipro.ru
 /// @issue 46062
 
-typedef void F(G g);
-//           ^
+typedef F = void Function(G g);
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
-typedef void G(List<F> f);
-//           ^
+typedef G = void Function(List<F> f);
+//      ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
