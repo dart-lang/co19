@@ -85,7 +85,6 @@ extension ExtET2<T, Y extends T> on ET<T> {
   factory bar(Y _) => ET<T>._((T, Y));
 }
 
-
 main() {
   // `C<T> <: C<num>` gives `T <: num`, so `T` is `num`. `Y` does not occur in
   // the on-type, it is inferred from the argument as `int`.

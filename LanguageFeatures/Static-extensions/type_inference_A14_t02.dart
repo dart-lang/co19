@@ -82,7 +82,6 @@ extension ExtET2<T, Y extends T> on ET<T> {
   factory bar(Y _) => ET<T>._((T, Y));
 }
 
-
 main() {
   // There is no context type, so no type arguments are inferred. The static
   // type is the fully generic function type which has all type parameters of

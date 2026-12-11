@@ -23,8 +23,9 @@
 
 // SharedOptions=--enable-experiment=static-extensions
 
+// ignore_for_file: unnecessary_type_check
+
 import '../../Utils/expect.dart';
-import '../../Utils/static_type_helper.dart';
 
 class C<X> {
   final (Type, Type) t;
@@ -82,7 +83,6 @@ extension ExtET<T, Y> on ET<T> {
 extension ExtET2<T, Y extends T> on ET<T> {
   factory bar(Y _) => ET<T>._((T, Y));
 }
-
 
 main() {
   // The tearoff is treated as having the type `C<T> Function<T, Y>(Y)`. The
