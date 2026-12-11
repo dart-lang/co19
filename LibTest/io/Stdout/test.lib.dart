@@ -12,8 +12,17 @@ import "dart:io";
 
 Future<ProcessResult> run_Windows(String executable, String script,
     String filename, Encoding? enc) {
-  var args = [...Platform.executableArguments, script, "test", ">", filename];
-  return Process.run(executable, args, runInShell: true, stdoutEncoding: enc);
+  var args = [
+    "/d",
+    "/c",
+    ">",
+    filename,
+    executable,
+    ...Platform.executableArguments,
+    script,
+    "test",
+  ];
+  return Process.run("cmd.exe", args, stdoutEncoding: enc);
 }
 
 Future<ProcessResult> run_Linux(String executable, String script,
