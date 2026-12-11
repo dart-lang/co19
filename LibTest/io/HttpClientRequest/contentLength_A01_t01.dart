@@ -43,7 +43,7 @@ test(String method, int expected) async {
 main() {
   test("get", 0);
   test("head", 0);
-  test("delete", -1);
+  test("delete", 0);
   test("put", -1);
   test("post", -1);
   test("patch", -1);
