@@ -10,7 +10,7 @@
 ///  <functionPrefix> ::= <type>? <identifier>
 ///
 /// @description Checks that it is a compile-time error if the terminating
-/// from a type alias declaration from a type alias declaration.
+/// semicolon is missing from a type alias declaration.
 /// @author iefremov
 
 typedef F<T> = void Function()
