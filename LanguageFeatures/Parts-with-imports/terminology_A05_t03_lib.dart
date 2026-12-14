@@ -11,7 +11,4 @@
 
 // SharedOptions=--enable-experiment=enhanced-parts
 
-// [error line 1, column 1]
-// [cfe] unspecified
-
 part of 'terminology_A05_t03.dart';
