@@ -20,17 +20,11 @@ main() {
 // [cfe] unspecified
 
   var v2 = #1;
-//         ^
-// [analyzer] unspecified
-// [cfe] unspecified
-//          ^
+//         ^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
   var v3 = #"foo";
-//         ^
-// [analyzer] unspecified
-// [cfe] unspecified
 //          ^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
@@ -49,15 +43,9 @@ main() {
 //              ^
 // [analyzer] unspecified
 // [cfe] unspecified
-//               ^
-// [analyzer] unspecified
-// [cfe] unspecified
 
   var v7 = #foo.[];
 //              ^^
-// [analyzer] unspecified
-// [cfe] unspecified
-//               ^
 // [analyzer] unspecified
 // [cfe] unspecified
 }

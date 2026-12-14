@@ -15,16 +15,13 @@
 ///
 /// @description Checks that it is a compile-time error if a symbol literal
 /// contains a token which is not derived from <operator>, for example, `!=`,
-/// `!`, `&&`, `||`, `??`, an assignment operator, `++`, `--`, `?.`, `..`, or
-/// the name `unary-` of the unary minus operator.
+/// `!`, `&&`, `||`, `??`, an assignment operator, `++`, `--`, `.`, `?.`, `..`,
+/// `?..`, or the name `unary-` of the unary minus operator.
 /// @author sgrekhov22@gmail.com
 
 main() {
   var v1 = #!=;
 //          ^^
-// [analyzer] unspecified
-// [cfe] unspecified
-//            ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
@@ -34,50 +31,27 @@ main() {
 // [cfe] unspecified
 
   var v3 = #&&;
-//         ^
-// [analyzer] unspecified
-//          ^^
-// [analyzer] unspecified
-// [cfe] unspecified
-//            ^
+//         ^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
   var v4 = #||;
-//         ^
-// [analyzer] unspecified
-//          ^^
-// [analyzer] unspecified
-// [cfe] unspecified
-//            ^
+//         ^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
   var v5 = #??;
-//          ^^
-// [analyzer] unspecified
-// [cfe] unspecified
-//            ^
+//          ^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
   var v6 = #=;
-//         ^
-// [analyzer] unspecified
-//          ^
-// [analyzer] unspecified
-// [cfe] unspecified
-//           ^
+//         ^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
   var v7 = #+=;
-//         ^
-// [analyzer] unspecified
-//          ^^
-// [analyzer] unspecified
-// [cfe] unspecified
-//            ^
+//         ^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
@@ -95,15 +69,9 @@ main() {
 //           ^^
 // [analyzer] unspecified
 // [cfe] unspecified
-//             ^
-// [analyzer] unspecified
-// [cfe] unspecified
 
   var v11 = #..;
 //           ^^
-// [analyzer] unspecified
-// [cfe] unspecified
-//             ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
@@ -111,8 +79,14 @@ main() {
 //                ^
 // [analyzer] unspecified
 // [cfe] unspecified
-//                 ^
+
+  var v13 = #.;
+//           ^
 // [analyzer] unspecified
 // [cfe] unspecified
 
+  var v14 = #?..;
+//           ^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 }

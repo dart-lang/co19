@@ -15,12 +15,30 @@
 /// @description Checks that built-in identifiers and other identifiers which
 /// are not reserved words (for example, `dynamic`, `async`, `await`) can be
 /// used in symbol literals, including symbol literals of the form
-/// `#id1.id2...idn`.
+/// `#id1.id2...idn`. Also checks that `async` can be used in a symbol literal
+/// in a function body marked with `async`, `async*` or `sync*`.
 /// @author sgrekhov22@gmail.com
 
 import '../../../Utils/expect.dart';
 
-main() {
+Future<void> testAsync() async {
+  Expect.identical(const Symbol('async'), #async);
+  Expect.identical(const Symbol('foo.async'), #foo.async);
+}
+
+Future<Symbol> testAsyncArrow() async => #async;
+
+Stream<Symbol> testAsyncStar() async* {
+  yield #async;
+  yield #async.foo;
+}
+
+Iterable<Symbol> testSyncStar() sync* {
+  yield #async;
+  yield #foo.async.bar;
+}
+
+main() async {
   // Built-in identifiers.
   Expect.identical(const Symbol('abstract'), #abstract);
   Expect.identical(const Symbol('as'), #as);
@@ -66,4 +84,16 @@ main() {
   Expect.identical(const Symbol('dynamic.async'), #dynamic.async);
   Expect.identical(const Symbol('library.part.of'), #library.part.of);
   Expect.identical(const Symbol('foo.get.set'), #foo.get.set);
+
+  // `async` in a function body marked with `async`, `async*` or `sync*`.
+  await testAsync();
+  Expect.identical(const Symbol('async'), await testAsyncArrow());
+  Expect.listEquals([
+    const Symbol('async'),
+    const Symbol('async.foo'),
+  ], await testAsyncStar().toList());
+  Expect.listEquals([
+    const Symbol('async'),
+    const Symbol('foo.async.bar'),
+  ], testSyncStar().toList());
 }

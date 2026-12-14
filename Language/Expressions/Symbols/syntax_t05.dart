@@ -13,9 +13,9 @@
 /// symbol based on the string whose contents is the characters of that term,
 /// without whitespace.
 ///
-/// @description Checks that whitespace is allowed between the tokens of a
-/// symbol literal, and that it is not a part of the string on which the symbol
-/// is based.
+/// @description Checks that whitespace (including comments) is allowed between
+/// the tokens of a symbol literal, and that it is not a part of the string on
+/// which the symbol is based.
 /// @author sgrekhov22@gmail.com
 
 import '../../../Utils/expect.dart';
@@ -23,25 +23,29 @@ import '../../../Utils/expect.dart';
 main() {
   const CheckIdentical(const Symbol('foo'), # foo);
   const CheckIdentical(const Symbol('foo.bar'), #foo . bar);
-  const CheckIdentical(const Symbol('foo.bar.baz'), #
+  const CheckIdentical(const Symbol('foo.bar.baz'), # // Comment
       foo
-      .
+      . /* Comment */
       bar.
+      /// Documentation comment
       baz);
+  const CheckIdentical(const Symbol('foo.bar'), #/* Comment */foo/**/./**/bar);
   const CheckIdentical(const Symbol('+'), #  +);
   const CheckIdentical(const Symbol('[]='), #	[]=);
-  const CheckIdentical(const Symbol('void'), #
+  const CheckIdentical(const Symbol('void'), # // Comment
       void);
 
   Expect.identical(const Symbol('foo'), # foo);
   Expect.identical(const Symbol('foo.bar'), #foo . bar);
-  Expect.identical(const Symbol('foo.bar.baz'), #
+  Expect.identical(const Symbol('foo.bar.baz'), # // Comment
       foo
-      .
+      . /* Comment */
       bar.
+      /// Documentation comment
       baz);
+  Expect.identical(const Symbol('foo.bar'), #/* Comment */foo/**/./**/bar);
   Expect.identical(const Symbol('+'), #  +);
   Expect.identical(const Symbol('[]='), #	[]=);
-  Expect.identical(const Symbol('void'), #
+  Expect.identical(const Symbol('void'), # // Comment
       void);
 }

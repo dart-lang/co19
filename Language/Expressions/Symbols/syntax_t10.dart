@@ -21,12 +21,10 @@ main() {
   #foo.toString();
 //^^^^^^^^^^^^^
 // [analyzer] unspecified
-//             ^
 // [cfe] unspecified
 
   #foo.noSuchMethod(Invocation.method(#foo, []));
 //^^^^^^^^^^^^^^^^^
 // [analyzer] unspecified
-//                 ^
 // [cfe] unspecified
 }
