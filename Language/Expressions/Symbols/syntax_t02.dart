@@ -2,19 +2,18 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// @assertion A symbol literal denotes the name of a declaration in a Dart
-/// program.
-/// symbolLiteral:
-///   `#' (operator | (identifier (`.' identifier)*))
-/// ;
-/// A symbol literal #id where id does not begin with an underscore (_) is
-/// equivalent to the expression const Symbol(id).
-/// A symbol literal #_id evaluates to the object that would be returned by
-/// the call mirror.getPrivateSymbol(id) where mirror is an instance of the
-/// class LibraryMirror defined in the library dart:mirrors, reflecting the
-/// current library.
-/// @description Checks that symbol literal of the kind #operator can be used
-/// and it is equivalent to corresponding const Symbol object.
+/// @assertion A symbol literal denotes a name that would be either a valid
+/// declaration name, a valid library name, or `void`.
+///
+/// <symbolLiteral> ::=
+///   '#' (<identifier> ('.' <identifier>)* | <operator> | 'void')
+/// ...
+/// A symbol literal `#op` where `op` is derived from <operator> evaluates to an
+/// instance of `Symbol` representing that particular operator name.
+///
+/// @description Checks that symbol literals of the form `#op` can be used for
+/// every operator derived from <operator> and are identical to the
+/// corresponding constant `Symbol` objects.
 /// @author ilya
 
 import '../../../Utils/expect.dart';
@@ -35,7 +34,6 @@ main() {
 
   const CheckIdentical(const Symbol('<<'), #<<);
   const CheckIdentical(const Symbol('>>'), #>>);
-
   const CheckIdentical(const Symbol('>>>'), #>>>);
 
   const CheckIdentical(const Symbol('<'), #<);
@@ -46,6 +44,25 @@ main() {
   const CheckIdentical(const Symbol('&'), #&);
   const CheckIdentical(const Symbol('^'), #^);
   const CheckIdentical(const Symbol('|'), #|);
+
+  Expect.identical(const Symbol('~'), #~);
+  Expect.identical(const Symbol('=='), #==);
+  Expect.identical(const Symbol('[]'), #[]);
+  Expect.identical(const Symbol('[]='), #[]=);
+  Expect.identical(const Symbol('*'), #*);
+  Expect.identical(const Symbol('/'), #/);
+  Expect.identical(const Symbol('%'), #%);
+  Expect.identical(const Symbol('~/'), #~/);
+  Expect.identical(const Symbol('+'), #+);
+  Expect.identical(const Symbol('-'), #-);
+  Expect.identical(const Symbol('<<'), #<<);
+  Expect.identical(const Symbol('>>'), #>>);
+  Expect.identical(const Symbol('>>>'), #>>>);
+  Expect.identical(const Symbol('<'), #<);
+  Expect.identical(const Symbol('<='), #<=);
+  Expect.identical(const Symbol('>'), #>);
+  Expect.identical(const Symbol('>='), #>=);
+  Expect.identical(const Symbol('&'), #&);
+  Expect.identical(const Symbol('^'), #^);
+  Expect.identical(const Symbol('|'), #|);
 }
-
-
