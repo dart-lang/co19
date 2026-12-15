@@ -9,8 +9,8 @@
 ///  <functionTypeAlias> ::= <functionPrefix> <formalParameterPart> ‘;’
 ///  <functionPrefix> ::= <type>? <identifier>
 ///
-/// @description Checks that it is a compile-time error if the terminating from
-/// a type alias declaration from a type alias declaration. Test a type alias
+/// @description Checks that it is a compile-time error if the terminating
+/// semicolon is missing from a type alias declaration. Test a type alias
 /// declared using the old function type syntax.
 /// @author sgrekhov22@gmail.com
 
