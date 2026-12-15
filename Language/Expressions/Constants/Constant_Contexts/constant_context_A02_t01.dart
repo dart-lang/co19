@@ -8,20 +8,28 @@
 /// • e occurs as @e in a construct derived from ⟨metadata⟩.
 ///
 /// @description Checks that an expression `e` is a constant expression if `e`
-/// occurs as `@e` in a construct derived from ⟨metadata⟩
+/// occurs as `@e` in a construct derived from ⟨metadata⟩. Test that
+/// collection literals and constructor invocations without `const` in metadata
+/// are constant.
 /// @author sgrekhov22@gmail.com
 
-import 'dart:mirrors';
-import '../../../../Utils/expect.dart';
-
 class C {
-  final val;
-  const C(this.val);
+  final Object? val;
+  final Object? expected;
+  const C(this.val, this.expected) : assert(identical(val, expected));
 }
 
-@C(1)
+class D {
+  const D();
+}
+
+@C([1], const [1])
+@C({1}, const {1})
+@C({1: 2}, const {1: 2})
+@C(D(), const D())
+@C([D()], const [D()])
 class A {}
 
 main() {
-  Expect.identical(const C(1), reflectClass(A).metadata[0].reflectee);
+  A();
 }
