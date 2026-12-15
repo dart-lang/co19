@@ -29,7 +29,7 @@ main() {
   Expect.identical(const Symbol('_foo.bar'), #_foo.bar);
   Expect.identical(const Symbol('_foo._bar'), #_foo._bar);
   Expect.identical(libLibraryName2, #_foo.bar);
-  Expect.identical(libLibraryName3, #_foo._bar);
+  Expect.identical(libLibraryName3, #_._bar);
 
   Expect.equals(Symbol('_foo.bar'), #_foo.bar);
   Expect.equals(Symbol('_foo._bar'), #_foo._bar);
