@@ -23,6 +23,8 @@ import 'symbols_lib.dart';
 main() {
   const CheckIdentical(const Symbol('_foo.bar'), #_foo.bar);
   const CheckIdentical(const Symbol('_foo._bar'), #_foo._bar);
+  const CheckIdentical(libLibraryName2, #_foo.bar);
+  const CheckIdentical(libLibraryName3, #_._bar);
 
   Expect.identical(const Symbol('_foo.bar'), #_foo.bar);
   Expect.identical(const Symbol('_foo._bar'), #_foo._bar);

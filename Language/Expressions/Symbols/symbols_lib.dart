@@ -12,14 +12,14 @@ const libFooBar = #foo.bar;
 const libPlus = #+;
 const libVoid = #void;
 const libSymbolFoo = const Symbol('foo');
-const libSymbolPrivateFoo = const Symbol('_foo');
+const libSymbolUnderscoreFoo = const Symbol('_foo');
 
 const libPrivateFoo = #_foo;
 Symbol getLibPrivateFoo() => #_foo;
 
 const libLibraryName1 = #foo._bar;
 const libLibraryName2 = #_foo.bar;
-const libLibraryName3 = #_foo._bar;
+const libLibraryName3 = #_._bar;
 
 class LibMemberNameGetter {
   dynamic noSuchMethod(Invocation i) => i.memberName;

@@ -40,6 +40,15 @@ main() {
   const CheckIdentical(#[]=, const Symbol('[' + ']' + '='));
   const CheckIdentical(const Symbol('_foo'), const Symbol('_' + foo));
 
+  // Constant symbols from another library.
+  const CheckIdentical(#foo, libFoo);
+  const CheckIdentical(#foo, libSymbolFoo);
+  const CheckIdentical(const Symbol('foo'), libFoo);
+  const CheckIdentical(#foo.bar, libFooBar);
+  const CheckIdentical(#+, libPlus);
+  const CheckIdentical(#void, libVoid);
+  const CheckIdentical(const Symbol('_foo'), libSymbolUnderscoreFoo);
+
   Expect.identical(#foo, const Symbol(foo));
   Expect.identical(#foo, const Symbol(fo + o));
   Expect.identical(#foo, const Symbol('$fo$o'));
@@ -57,5 +66,5 @@ main() {
   Expect.identical(#foo.bar, libFooBar);
   Expect.identical(#+, libPlus);
   Expect.identical(#void, libVoid);
-  Expect.identical(const Symbol('_foo'), libSymbolPrivateFoo);
+  Expect.identical(const Symbol('_foo'), libSymbolUnderscoreFoo);
 }

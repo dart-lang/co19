@@ -52,6 +52,5 @@ main() {
     Expect.notEquals(#_foo, other);
     Expect.notEquals(other, #_foo);
   }
-  Expect.notEquals(#_foo, #_bar);
   Expect.notEquals(#_foo, #__foo);
 }

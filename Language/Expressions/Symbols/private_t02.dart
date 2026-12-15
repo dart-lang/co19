@@ -27,6 +27,6 @@ main() {
   Expect.notEquals(#_foo, getLibPrivateFoo());
 
   Expect.notEquals(libPrivateFoo, const Symbol('_foo'));
-  Expect.notEquals(libPrivateFoo, libSymbolPrivateFoo);
+  Expect.notEquals(libPrivateFoo, libSymbolUnderscoreFoo);
   Expect.notEquals(libPrivateFoo, #foo);
 }
