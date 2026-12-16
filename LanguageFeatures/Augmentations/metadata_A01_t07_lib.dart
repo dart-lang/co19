@@ -4,49 +4,84 @@
 
 /// @assertion An augmenting declaration can have metadata attached to it.
 ///
-/// @description Check that augmenting metadata is appended to the introductory
-/// declaration. Test functions.
+/// @description Check that metadata of an augmenting declaration is evaluated.
+/// Test that it is a compile-time error if an annotation of an augmenting
+/// declaration is a constant expression whose evaluation throws. Test
+/// functions.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=augmentations,enhanced-parts
 
 part of 'metadata_A01_t07.dart';
 
-@Meta()
+/**/@Meta(false)
+//   ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 augment void topLevelFunction();
 
 augment class C {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static void staticMethod();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment void instanceMethod() {}
 }
 
 augment mixin M {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static void staticMethod();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment void instanceMethod() {}
 }
 
 augment enum E {
   ;
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static void staticMethod();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment void instanceMethod() {}
 }
 
 augment extension Ext {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static void staticMethod();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment void instanceMethod() {}
 }
 
 augment extension type ET {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static void staticMethod();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment void instanceMethod() {}
 }

@@ -4,39 +4,31 @@
 
 /// @assertion An augmenting declaration can have metadata attached to it.
 ///
-/// @description Check that augmenting metadata is appended to the introductory
-/// declaration. Test enum values.
+/// @description Check that metadata of an augmenting declaration is evaluated.
+/// Test that it is a compile-time error if an annotation of an augmenting
+/// declaration is a constant expression whose evaluation throws. Test enum
+/// values.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=augmentations
 
-import 'dart:mirrors';
-import '../../Utils/expect.dart';
-
 class Meta {
-  const Meta();
+  const Meta(bool ok) : assert(ok);
 }
 
 enum E {
-  @Meta()
+  @Meta(true)
   e0;
 }
 
 augment enum E {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   e1;
 }
 
 main() {
-  ClassMirror classMirror = reflectClass(E);
-  Symbol symbol = MirrorSystem.getSymbol("e0");
-  DeclarationMirror varMirror =
-      classMirror.declarations[symbol] as DeclarationMirror;
-  Expect.equals('.Meta',
-      MirrorSystem.getName(varMirror.metadata[0].type.qualifiedName));
-
-  symbol = MirrorSystem.getSymbol("e1");
-  varMirror = classMirror.declarations[symbol] as DeclarationMirror;
-  Expect.equals('.Meta',
-      MirrorSystem.getName(varMirror.metadata[0].type.qualifiedName));
+  print(E);
 }

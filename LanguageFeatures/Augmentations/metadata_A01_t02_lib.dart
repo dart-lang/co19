@@ -4,47 +4,50 @@
 
 /// @assertion An augmenting declaration can have metadata attached to it.
 ///
-/// @description Check that augmenting metadata is appended to the introductory
-/// declaration (does not replace it). Test variables.
+/// @description Check that augmenting metadata does not replace the metadata of
+/// the introductory declaration. Test that it is a compile-time error if an
+/// annotation of the introductory declaration is a constant expression whose
+/// evaluation throws, even if the augmenting declaration has metadata too. Test
+/// variables.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=augmentations,enhanced-parts
 
 part of 'metadata_A01_t02.dart';
 
-@Meta2()
+@Meta(true)
 augment abstract String topLevelVariable;
 
 augment class C {
-  @Meta2()
+  @Meta(true)
   augment static abstract String staticVariable;
-  @Meta2()
+  @Meta(true)
   augment abstract String instanceVariable;
 }
 
 augment mixin M {
-  @Meta2()
+  @Meta(true)
   augment static abstract String staticVariable;
-  @Meta2()
+  @Meta(true)
   augment abstract String instanceVariable;
 }
 
 augment enum E {
   ;
-  @Meta2()
+  @Meta(true)
   augment static abstract String staticVariable;
-  @Meta2()
+  @Meta(true)
   augment abstract final String instanceVariable;
 }
 
 augment extension Ext {
-  @Meta2()
+  @Meta(true)
   augment static abstract String staticVariable;
 }
 
 augment extension type ET {
-  @Meta2()
+  @Meta(true)
   augment static abstract String staticVariable;
-  @Meta2()
+  @Meta(true)
   augment abstract final String instanceVariable;
 }

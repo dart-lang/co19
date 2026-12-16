@@ -4,47 +4,79 @@
 
 /// @assertion An augmenting declaration can have metadata attached to it.
 ///
-/// @description Check that augmenting metadata is appended to the introductory
-/// declaration. Test variables.
+/// @description Check that metadata of an augmenting declaration is evaluated.
+/// Test that it is a compile-time error if an annotation of an augmenting
+/// declaration is a constant expression whose evaluation throws. Test
+/// variables.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=augmentations,enhanced-parts
 
 part of 'metadata_A01_t01.dart';
 
-@Meta()
+/**/@Meta(false)
+//   ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 augment abstract String topLevelVariable;
 
 augment class C {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static abstract String staticVariable;
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment abstract String instanceVariable;
 }
 
 augment mixin M {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static abstract String staticVariable;
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment abstract String instanceVariable;
 }
 
 augment enum E {
   ;
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static abstract String staticVariable;
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment abstract final String instanceVariable;
 }
 
 augment extension Ext {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static abstract String staticVariable;
 }
 
 augment extension type ET {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static abstract String staticVariable;
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment abstract final String instanceVariable;
 }

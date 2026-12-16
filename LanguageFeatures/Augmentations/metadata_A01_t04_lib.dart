@@ -4,38 +4,41 @@
 
 /// @assertion An augmenting declaration can have metadata attached to it.
 ///
-/// @description Check that augmenting metadata is appended to the introductory
-/// declaration (does not replace it). Test getters.
+/// @description Check that augmenting metadata does not replace the metadata of
+/// the introductory declaration. Test that it is a compile-time error if an
+/// annotation of the introductory declaration is a constant expression whose
+/// evaluation throws, even if the augmenting declaration has metadata too. Test
+/// getters.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=augmentations,enhanced-parts
 
 part of 'metadata_A01_t04.dart';
 
-@Meta2() augment String get topLevelGetter;
+@Meta(true) augment String get topLevelGetter;
 
 augment class C {
-  @Meta2() augment static String get staticGetter;
-  @Meta2() augment String get instanceGetter;
+  @Meta(true) augment static String get staticGetter;
+  @Meta(true) augment String get instanceGetter;
 }
 
 augment mixin M {
-  @Meta2() augment static String get staticGetter;
-  @Meta2() augment String get instanceGetter;
+  @Meta(true) augment static String get staticGetter;
+  @Meta(true) augment String get instanceGetter;
 }
 
 augment enum E {
   ;
-  @Meta2() augment static String get staticGetter;
-  @Meta2() augment String get instanceGetter;
+  @Meta(true) augment static String get staticGetter;
+  @Meta(true) augment String get instanceGetter;
 }
 
 augment extension Ext {
-  @Meta2() augment static String get staticGetter;
-  @Meta2() augment String get instanceGetter;
+  @Meta(true) augment static String get staticGetter;
+  @Meta(true) augment String get instanceGetter;
 }
 
 augment extension type ET {
-  @Meta2() augment static String get staticGetter;
-  @Meta2() augment String get instanceGetter;
+  @Meta(true) augment static String get staticGetter;
+  @Meta(true) augment String get instanceGetter;
 }

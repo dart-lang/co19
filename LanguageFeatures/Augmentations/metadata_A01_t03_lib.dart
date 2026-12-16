@@ -4,49 +4,83 @@
 
 /// @assertion An augmenting declaration can have metadata attached to it.
 ///
-/// @description Check that augmenting metadata is appended to the introductory
-/// declaration. Test getters.
+/// @description Check that metadata of an augmenting declaration is evaluated.
+/// Test that it is a compile-time error if an annotation of an augmenting
+/// declaration is a constant expression whose evaluation throws. Test getters.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=augmentations,enhanced-parts
 
 part of 'metadata_A01_t03.dart';
 
-@Meta()
+/**/@Meta(false)
+//   ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 augment String get topLevelGetter;
 
 augment class C {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static String get staticGetter;
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment String get instanceGetter;
 }
 
 augment mixin M {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static String get staticGetter;
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment String get instanceGetter;
 }
 
 augment enum E {
   ;
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static String get staticGetter;
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment String get instanceGetter;
 }
 
 augment extension Ext {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static String get staticGetter;
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment String get instanceGetter;
 }
 
 augment extension type ET {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment static String get staticGetter;
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment String get instanceGetter;
 }
