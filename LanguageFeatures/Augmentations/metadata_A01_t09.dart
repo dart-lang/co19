@@ -4,34 +4,42 @@
 
 /// @assertion An augmenting declaration can have metadata attached to it.
 ///
-/// @description Check that augmenting metadata is appended to the introductory
-/// declaration. Test class-like declarations.
+/// @description Check that metadata of an augmenting declaration is evaluated.
+/// Test that it is a compile-time error if an annotation of an augmenting
+/// declaration is a constant expression whose evaluation throws. Test
+/// class-like declarations.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=augmentations
 
-import 'dart:mirrors';
-import '../../Utils/expect.dart';
-
 class Meta {
-  const Meta();
+  const Meta(bool ok) : assert(ok);
 }
 
 class C {}
 
-@Meta()
+/**/@Meta(false)
+//   ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 augment class C {}
 
 mixin M {}
 
-@Meta()
+/**/@Meta(false)
+//   ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 augment mixin M {}
 
 enum E {
   e0;
 }
 
-@Meta()
+/**/@Meta(false)
+//   ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 augment enum E {
   ;
 }
@@ -40,21 +48,24 @@ class A {}
 
 extension Ext on A {}
 
-@Meta()
+/**/@Meta(false)
+//   ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 augment extension Ext {}
 
 extension type ET(int id) {}
 
-@Meta()
+/**/@Meta(false)
+//   ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 augment extension type ET {}
 
 main() {
-  Expect.equals(
-      Symbol('.Meta'), reflectClass(C).metadata[0].type.qualifiedName);
-  Expect.equals(
-      Symbol('.Meta'), reflectClass(M).metadata[0].type.qualifiedName);
-  Expect.equals(
-      Symbol('.Meta'), reflectClass(E).metadata[0].type.qualifiedName);
-  // Extensions and extension types cannot be reflected therefore it is not
-  // possible to check their metadata.
+  print(C);
+  print(M);
+  print(E);
+  print(A);
+  print(ET);
 }

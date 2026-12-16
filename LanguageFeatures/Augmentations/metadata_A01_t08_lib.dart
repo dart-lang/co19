@@ -4,49 +4,52 @@
 
 /// @assertion An augmenting declaration can have metadata attached to it.
 ///
-/// @description Check that augmenting metadata is appended to the introductory
-/// declaration (does not replace it). Test functions.
+/// @description Check that augmenting metadata does not replace the metadata of
+/// the introductory declaration. Test that it is a compile-time error if an
+/// annotation of the introductory declaration is a constant expression whose
+/// evaluation throws, even if the augmenting declaration has metadata too. Test
+/// functions.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=augmentations,enhanced-parts
 
 part of 'metadata_A01_t08.dart';
 
-@Meta2()
+@Meta(true)
 augment void topLevelFunction();
 
 augment class C {
-  @Meta2()
+  @Meta(true)
   augment static void staticMethod();
-  @Meta2()
+  @Meta(true)
   augment void instanceMethod() {}
 }
 
 augment mixin M {
-  @Meta2()
+  @Meta(true)
   augment static void staticMethod();
-  @Meta2()
+  @Meta(true)
   augment void instanceMethod() {}
 }
 
 augment enum E {
   ;
-  @Meta2()
+  @Meta(true)
   augment static void staticMethod();
-  @Meta2()
+  @Meta(true)
   augment void instanceMethod() {}
 }
 
 augment extension Ext {
-  @Meta2()
+  @Meta(true)
   augment static void staticMethod();
-  @Meta2()
+  @Meta(true)
   augment void instanceMethod() {}
 }
 
 augment extension type ET {
-  @Meta2()
+  @Meta(true)
   augment static void staticMethod();
-  @Meta2()
+  @Meta(true)
   augment void instanceMethod() {}
 }

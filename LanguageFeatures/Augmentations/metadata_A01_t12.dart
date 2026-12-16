@@ -4,19 +4,20 @@
 
 /// @assertion An augmenting declaration can have metadata attached to it.
 ///
-/// @description Check that augmenting metadata is appended to the introductory
-/// declaration. Test constructors.
+/// @description Check that metadata of an augmenting declaration is evaluated.
+/// Test that it is a compile-time error if an annotation of an augmenting
+/// declaration is a constant expression whose evaluation throws. Test
+/// constructors.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=augmentations
 
+// ignore_for_file: unused_element
+
 library metadata_A01_t12;
 
-import 'dart:mirrors';
-import '../../Utils/expect.dart';
-
 class Meta {
-  const Meta();
+  const Meta(bool ok) : assert(ok);
 }
 
 class C {
@@ -28,15 +29,30 @@ class C {
 }
 
 augment class C {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment C();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment C._private();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment C.redirect();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment factory C.factory1();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment factory C.factory2();
 }
 
@@ -51,13 +67,25 @@ enum E {
 
 augment enum E {
   ;
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment const E();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment const E._private();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment const E.redirect();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment factory E.factory1();
 }
 
@@ -70,43 +98,35 @@ extension type ET._(int id) {
 }
 
 augment extension type ET {
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment ET(int id);
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment ET._private(int id);
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment ET.redirect();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment factory ET.factory1();
-  @Meta()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   augment factory ET.factory2(int id);
 }
 
 main() {
-  testType(C);
-  testType(E);
-  // Extension types cannot be reflected therefore it is not possible to check
-  // their metadata.
-}
-
-void testType(Type t) {
-  LibraryMirror libraryMirror = currentMirrorSystem().findLibrary(
-      #metadata_A01_t12
-  );
-  ClassMirror classMirror = reflectClass(t);
-  var names = [
-    '$t',
-    '$t._private',
-    '$t.redirect',
-    '$t.factory1',
-    if ('$t' != '$E') '$t.factory2',
-  ];
-  for (var name in names) {
-    var symbol = MirrorSystem.getSymbol(name, libraryMirror);
-    var m = classMirror.declarations[symbol];
-    Expect.equals(
-      'metadata_A01_t12.Meta',
-      MirrorSystem.getName(m!.metadata[0].type.qualifiedName),
-    );
-  }
+  print(C);
+  print(E);
+  print(ET);
 }
