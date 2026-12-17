@@ -57,8 +57,6 @@ enum E<X> {
 
 extension type ET<X>._(String id) {}
 
-String log = "";
-
 extension ExtC1<T> on C<T> {
   factory m(String id) => C<T>._("ExtC1.m($id)");
   factory g(String id) => C<T>._("ExtC1.g($id)");
@@ -70,41 +68,73 @@ extension ExtC2 on C {
   static String m(String id) => "ExtC2.m($id)";
   static String get g => "ExtC2.g";
   static set s(String id) {
-    log = "ExtC2.s($id)";
+    throw "Never called";
   }
   static String v = "ExtC2.v";
 }
 
 extension ExtM1<T> on M<T> {
   factory m(String id) => MO<T>._("ExtM1.m($id)");
+  factory g(String id) => MO<T>._("ExtM1.g($id)");
+  factory s(String id) => MO<T>._("ExtM1.s($id)");
+  factory v(String id) => MO<T>._("ExtM1.v($id)");
 }
 
 extension ExtM2 on M {
   static String m(String id) => "ExtM2.m($id)";
+  static String get g => "ExtM2.g";
+  static set s(String id) {
+    throw "Never called";
+  }
+  static String v = "ExtM2.v";
 }
 
 extension ExtMC1<T> on MC<T> {
   factory m(String id) => MC<T>._()..id = "ExtMC1.m($id)";
+  factory g(String id) => MC<T>._()..id = "ExtMC1.g($id)";
+  factory s(String id) => MC<T>._()..id = "ExtMC1.s($id)";
+  factory v(String id) => MC<T>._()..id = "ExtMC1.v($id)";
 }
 
 extension ExtMC2 on MC {
   static String m(String id) => "ExtMC2.m($id)";
+  static String get g => "ExtMC2.g";
+  static set s(String id) {
+    throw "Never called";
+  }
+  static String v = "ExtMC2.v";
 }
 
 extension ExtE1<T> on E<T> {
   factory m() => E.e0;
+  factory g() => E.e0;
+  factory s() => E.e0;
+  factory v() => E.e0;
 }
 
 extension ExtE2 on E {
   static String m() => "ExtE2.m()";
+  static String get g => "ExtE2.g";
+  static set s(String id) {
+    throw "Never called";
+  }
+  static String v = "ExtE2.v";
 }
 
 extension ExtET1<T> on ET<T> {
   factory m(String id) => ET<T>._("ExtET1.m($id)");
+  factory g(String id) => ET<T>._("ExtET1.g($id)");
+  factory s(String id) => ET<T>._("ExtET1.s($id)");
+  factory v(String id) => ET<T>._("ExtET1.v($id)");
 }
 
 extension ExtET2 on ET {
   static String m(String id) => "ExtET2.m($id)";
+  static String get g => "ExtET2.g";
+  static set s(String id) {
+    throw "Never called";
+  }
+  static String v = "ExtET2.v";
 }
 
 main() {
@@ -127,6 +157,12 @@ main() {
   Expect.equals("ExtM1.m(2)", fm2("2").id);
   var fm3 = ExtM2.m;
   Expect.equals("ExtM2.m(3)", fm3("3"));
+  var fm4 = ExtM1.g;
+  Expect.equals("ExtM1.g(4)", fm4("4").id);
+  var fm5 = ExtM1<int>.s;
+  Expect.equals("ExtM1.s(5)", fm5("5").id);
+  var fm6 = ExtM1.v;
+  Expect.equals("ExtM1.v(6)", fm6("6").id);
 
   var fmc1 = ExtMC1.m;
   Expect.equals("ExtMC1.m(1)", fmc1("1").id);
@@ -134,6 +170,12 @@ main() {
   Expect.equals("ExtMC1.m(2)", fmc2("2").id);
   var fmc3 = ExtMC2.m;
   Expect.equals("ExtMC2.m(3)", fmc3("3"));
+  var fmc4 = ExtMC1.g;
+  Expect.equals("ExtMC1.g(4)", fmc4("4").id);
+  var fmc5 = ExtMC1<int>.s;
+  Expect.equals("ExtMC1.s(5)", fmc5("5").id);
+  var fmc6 = ExtMC1.v;
+  Expect.equals("ExtMC1.v(6)", fmc6("6").id);
 
   var fe1 = ExtE1.m;
   Expect.equals(E.e0, fe1());
@@ -141,6 +183,12 @@ main() {
   Expect.equals(E.e0, fe2());
   var fe3 = ExtE2.m;
   Expect.equals("ExtE2.m()", fe3());
+  var fe4 = ExtE1.g;
+  Expect.equals(E.e0, fe4());
+  var fe5 = ExtE1<int>.s;
+  Expect.equals(E.e0, fe5());
+  var fe6 = ExtE1.v;
+  Expect.equals(E.e0, fe6());
 
   var fet1 = ExtET1.m;
   Expect.equals("ExtET1.m(1)", fet1("1").id);
@@ -148,4 +196,10 @@ main() {
   Expect.equals("ExtET1.m(2)", fet2("2").id);
   var fet3 = ExtET2.m;
   Expect.equals("ExtET2.m(3)", fet3("3"));
+  var fet4 = ExtET1.g;
+  Expect.equals("ExtET1.g(4)", fet4("4").id);
+  var fet5 = ExtET1<int>.s;
+  Expect.equals("ExtET1.s(5)", fet5("5").id);
+  var fet6 = ExtET1.v;
+  Expect.equals("ExtET1.v(6)", fet6("6").id);
 }

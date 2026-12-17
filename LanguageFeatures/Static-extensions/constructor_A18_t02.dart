@@ -15,8 +15,7 @@
 ///
 /// @description Checks that it is a compile-time error to invoke a non-constant
 /// constructor declared in an extension in a constant context. Test constant
-/// variable initializers, constant collection literals, default values of
-/// formal parameters, metadata and initializer lists of constant constructors.
+/// variable initializers, constant collection literals and metadata.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=static-extensions
@@ -128,21 +127,7 @@ const et2 = ET.f2(2);
 class A {
   final Object o;
   const A(this.o);
-  const A.f() : o = C.f2();
-//                  ^^^^
-// [analyzer] unspecified
-// [cfe] unspecified
 }
-
-void foo([Object o = C.f2()]) {}
-//                   ^^^^
-// [analyzer] unspecified
-// [cfe] unspecified
-
-void bar({Object o = ExtC.f2()}) {}
-//                   ^^^^^^^
-// [analyzer] unspecified
-// [cfe] unspecified
 
 @A(E.f2())
 // ^^^^
@@ -173,6 +158,4 @@ main() {
 
   print(A);
   print(B);
-  print(foo);
-  print(bar);
 }

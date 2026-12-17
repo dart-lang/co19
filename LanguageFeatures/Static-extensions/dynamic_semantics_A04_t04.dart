@@ -58,7 +58,9 @@ extension type ET(Object? v) {
 extension ExtC on C {
   factory p([Object? v]) = C.pos;
   factory n({Object? v}) = C.nam;
+  // Needed for redirection in ExtC2.rp.
   factory xp([Object? v = "ExtC.xp"]) => C.pos(v);
+  // Needed for redirection in ExtC2.rn.
   factory xn({Object? v = "ExtC.xn"}) => C.nam(v: v);
 }
 
@@ -70,21 +72,57 @@ extension ExtC2 on C {
 extension ExtM on M {
   factory p([Object? v]) = MO.pos;
   factory n({Object? v}) = MO.nam;
+  // Needed for redirection in ExtM2.rp.
+  factory xp([Object? v = "ExtM.xp"]) => MO.pos(v);
+  // Needed for redirection in ExtM2.rn.
+  factory xn({Object? v = "ExtM.xn"}) => MO.nam(v: v);
+}
+
+extension ExtM2 on M {
+  factory rp([Object? v]) = M.xp;
+  factory rn({Object? v}) = M.xn;
 }
 
 extension ExtMC on MC {
   factory p([Object? v]) = MC.pos;
   factory n({Object? v}) = MC.nam;
+  // Needed for redirection in ExtMC2.rp.
+  factory xp([Object? v = "ExtMC.xp"]) => MC.pos(v);
+  // Needed for redirection in ExtMC2.rn.
+  factory xn({Object? v = "ExtMC.xn"}) => MC.nam(v: v);
+}
+
+extension ExtMC2 on MC {
+  factory rp([Object? v]) = MC.xp;
+  factory rn({Object? v}) = MC.xn;
 }
 
 extension ExtE on E {
   factory p([int i]) = E.pos;
   factory n({int i}) = E.nam;
+  // Needed for redirection in ExtE2.rp.
+  factory xp([int i = 0]) => E.pos(i);
+  // Needed for redirection in ExtE2.rn.
+  factory xn({int i = 1}) => E.nam(i: i);
+}
+
+extension ExtE2 on E {
+  factory rp([int i]) = E.xp;
+  factory rn({int i}) = E.xn;
 }
 
 extension ExtET on ET {
   factory p([Object? v]) = ET.pos;
   factory n({Object? v}) = ET.nam;
+  // Needed for redirection in ExtET2.rp.
+  factory xp([Object? v = "ExtET.xp"]) => ET.pos(v);
+  // Needed for redirection in ExtET2.rn.
+  factory xn({Object? v = "ExtET.xn"}) => ET.nam(v: v);
+}
+
+extension ExtET2 on ET {
+  factory rp([Object? v]) = ET.xp;
+  factory rn({Object? v}) = ET.xn;
 }
 
 main() {
@@ -121,6 +159,17 @@ main() {
   var fm4 = ExtM.n;
   Expect.equals("MO.nam", fm4().v);
 
+  var fm5 = M.rp;
+  Expect.equals("ExtM.xp", fm5().v);
+  Expect.equals(3, fm5(3).v);
+  var fm6 = M.rn;
+  Expect.equals("ExtM.xn", fm6().v);
+  Expect.equals(4, fm6(v: 4).v);
+  var fm7 = ExtM2.rp;
+  Expect.equals("ExtM.xp", fm7().v);
+  var fm8 = ExtM2.rn;
+  Expect.equals("ExtM.xn", fm8().v);
+
   var fmc1 = MC.p;
   Expect.equals("MC.pos", fmc1().v);
   Expect.equals(1, fmc1(1).v);
@@ -131,6 +180,17 @@ main() {
   Expect.equals("MC.pos", fmc3().v);
   var fmc4 = ExtMC.n;
   Expect.equals("MC.nam", fmc4().v);
+
+  var fmc5 = MC.rp;
+  Expect.equals("ExtMC.xp", fmc5().v);
+  Expect.equals(3, fmc5(3).v);
+  var fmc6 = MC.rn;
+  Expect.equals("ExtMC.xn", fmc6().v);
+  Expect.equals(4, fmc6(v: 4).v);
+  var fmc7 = ExtMC2.rp;
+  Expect.equals("ExtMC.xp", fmc7().v);
+  var fmc8 = ExtMC2.rn;
+  Expect.equals("ExtMC.xn", fmc8().v);
 
   var fe1 = E.p;
   Expect.equals(E.e1, fe1());
@@ -143,6 +203,17 @@ main() {
   var fe4 = ExtE.n;
   Expect.equals(E.e2, fe4());
 
+  var fe5 = E.rp;
+  Expect.equals(E.e0, fe5());
+  Expect.equals(E.e2, fe5(2));
+  var fe6 = E.rn;
+  Expect.equals(E.e1, fe6());
+  Expect.equals(E.e2, fe6(i: 2));
+  var fe7 = ExtE2.rp;
+  Expect.equals(E.e0, fe7());
+  var fe8 = ExtE2.rn;
+  Expect.equals(E.e1, fe8());
+
   var fet1 = ET.p;
   Expect.equals("ET.pos", fet1().v);
   Expect.equals(1, fet1(1).v);
@@ -153,4 +224,15 @@ main() {
   Expect.equals("ET.pos", fet3().v);
   var fet4 = ExtET.n;
   Expect.equals("ET.nam", fet4().v);
+
+  var fet5 = ET.rp;
+  Expect.equals("ExtET.xp", fet5().v);
+  Expect.equals(3, fet5(3).v);
+  var fet6 = ET.rn;
+  Expect.equals("ExtET.xn", fet6().v);
+  Expect.equals(4, fet6(v: 4).v);
+  var fet7 = ExtET2.rp;
+  Expect.equals("ExtET.xp", fet7().v);
+  var fet8 = ExtET2.rn;
+  Expect.equals("ExtET.xn", fet8().v);
 }

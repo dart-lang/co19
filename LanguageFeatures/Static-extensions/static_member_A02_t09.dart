@@ -61,26 +61,44 @@ extension ExtC5 on C<num> {
 
 extension ExtM1 on M<int> {
   static int foo() => 1;
+  static int get bar => 1;
+  static int baz = 1;
+  static void set qux(int _) {}
 }
 
 extension ExtM2<T extends num> on M<T> {
   static int foo() => 2;
+  static String get bar => "2";
+  static String baz = "2";
+  static void set qux(String _) {}
 }
 
 extension ExtET1 on ET<int> {
   static int foo() => 1;
+  static int get bar => 1;
+  static int baz = 1;
+  static void set qux(int _) {}
 }
 
 extension ExtET2 on ET<String> {
   static String foo(String s) => s;
+  static String get bar => "2";
+  static String baz = "2";
+  static void set qux(String _) {}
 }
 
 extension ExtE1 on E<int> {
   static int foo() => 1;
+  static int get bar => 1;
+  static int baz = 1;
+  static void set qux(int _) {}
 }
 
 extension ExtE2<T> on E<T> {
   static int foo() => 2;
+  static String get bar => "2";
+  static String baz = "2";
+  static void set qux(String _) {}
 }
 
 main() {
@@ -114,12 +132,57 @@ main() {
 // [analyzer] unspecified
 // [cfe] unspecified
 
+  M.bar;
+//  ^^^
+// [analyzer] unspecified
+// [cfe] unspecified
+
+  M.baz;
+//  ^^^
+// [analyzer] unspecified
+// [cfe] unspecified
+
+  M.qux = 1;
+//  ^^^
+// [analyzer] unspecified
+// [cfe] unspecified
+
   ET.foo();
 //   ^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
+  ET.bar;
+//   ^^^
+// [analyzer] unspecified
+// [cfe] unspecified
+
+  ET.baz;
+//   ^^^
+// [analyzer] unspecified
+// [cfe] unspecified
+
+  ET.qux = 1;
+//   ^^^
+// [analyzer] unspecified
+// [cfe] unspecified
+
   E.foo();
+//  ^^^
+// [analyzer] unspecified
+// [cfe] unspecified
+
+  E.bar;
+//  ^^^
+// [analyzer] unspecified
+// [cfe] unspecified
+
+  E.baz;
+//  ^^^
+// [analyzer] unspecified
+// [cfe] unspecified
+
+  E.qux = 1;
 //  ^^^
 // [analyzer] unspecified
 // [cfe] unspecified
