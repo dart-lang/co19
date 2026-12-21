@@ -4,74 +4,74 @@
 
 /// @assertion An augmenting declaration can have metadata attached to it.
 ///
-/// @description Check that augmenting metadata is appended to the introductory
-/// declaration (does not replace it). Test class-like declarations.
+/// @description Check that augmenting metadata does not replace the metadata of
+/// the introductory declaration. Test that it is a compile-time error if an
+/// annotation of the introductory declaration is a constant expression whose
+/// evaluation throws, even if the augmenting declaration has metadata too. Test
+/// class-like declarations.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=augmentations
 
-import 'dart:mirrors';
-import '../../Utils/expect.dart';
-
-class Meta1 {
-  const Meta1();
+class Meta {
+  const Meta(bool ok) : assert(ok);
 }
 
-class Meta2 {
-  const Meta2();
-}
-
-var expected = [Symbol('.Meta1'), Symbol('.Meta2')];
-
-@Meta1()
+/**/@Meta(false)
+//   ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 class C {}
 
-@Meta2()
+@Meta(true)
 augment class C {}
 
-@Meta1()
+/**/@Meta(false)
+//   ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 mixin M {}
 
-@Meta2()
+@Meta(true)
 augment mixin M {}
 
-@Meta1()
+/**/@Meta(false)
+//   ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 enum E {
   e0;
 }
 
-@Meta2()
+@Meta(true)
 augment enum E {
   ;
 }
 
 class A {}
 
-@Meta1()
+/**/@Meta(false)
+//   ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 extension Ext on A {}
 
-@Meta2()
+@Meta(true)
 augment extension Ext {}
 
-@Meta1()
+/**/@Meta(false)
+//   ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
 extension type ET(int id) {}
 
-@Meta2()
+@Meta(true)
 augment extension type ET {}
 
 main() {
-  Expect.isTrue(
-      expected.contains(reflectClass(C).metadata[0].type.qualifiedName));
-  Expect.isTrue(
-      expected.contains(reflectClass(C).metadata[1].type.qualifiedName));
-  Expect.isTrue(
-      expected.contains(reflectClass(M).metadata[0].type.qualifiedName));
-  Expect.isTrue(
-      expected.contains(reflectClass(M).metadata[1].type.qualifiedName));
-  Expect.isTrue(
-      expected.contains(reflectClass(E).metadata[0].type.qualifiedName));
-  Expect.isTrue(
-      expected.contains(reflectClass(E).metadata[1].type.qualifiedName));
-  // Extensions and extension types cannot be reflected therefore it is not
-  // possible to check their metadata.
+  print(C);
+  print(M);
+  print(E);
+  print(A);
+  print(ET);
 }

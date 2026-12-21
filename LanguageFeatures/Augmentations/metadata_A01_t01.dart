@@ -4,20 +4,20 @@
 
 /// @assertion An augmenting declaration can have metadata attached to it.
 ///
-/// @description Check that augmenting metadata is appended to the introductory
-/// declaration. Test variables.
+/// @description Check that metadata of an augmenting declaration is evaluated.
+/// Test that it is a compile-time error if an annotation of an augmenting
+/// declaration is a constant expression whose evaluation throws. Test
+/// variables.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=augmentations,enhanced-parts
 
 library metadata_A01_t01;
 
-import 'dart:mirrors';
-import '../../Utils/expect.dart';
 part 'metadata_A01_t01_lib.dart';
 
 class Meta {
-  const Meta();
+  const Meta(bool ok) : assert(ok);
 }
 
 String topLevelVariable = "Top-level variable";
@@ -50,34 +50,9 @@ extension type ET(String instanceVariable) {
 }
 
 main() {
-  LibraryMirror libraryMirror = currentMirrorSystem().findLibrary(
-    #metadata_A01_t01,
-  );
-  var symbol = MirrorSystem.getSymbol("topLevelVariable");
-  DeclarationMirror varMirror =
-      libraryMirror.declarations[symbol] as DeclarationMirror;
-  Expect.equals(
-    'metadata_A01_t01.Meta',
-    MirrorSystem.getName(varMirror.metadata[0].type.qualifiedName),
-  );
-
-  testType(C);
-  testType(M);
-  testType(E);
-  // Extensions and extension types cannot be reflected therefore it is not
-  // possible to check their metadata.
-}
-
-void testType(Type t) {
-  ClassMirror classMirror = reflectClass(t);
-  var varNames = ['staticVariable', 'instanceVariable'];
-  for (var name in varNames) {
-    Symbol symbol = MirrorSystem.getSymbol(name);
-    DeclarationMirror varMirror =
-        classMirror.declarations[symbol] as DeclarationMirror;
-    Expect.equals(
-      'metadata_A01_t01.Meta',
-      MirrorSystem.getName(varMirror.metadata[0].type.qualifiedName),
-    );
-  }
+  print(C);
+  print(M);
+  print(E);
+  print(A);
+  print(ET);
 }

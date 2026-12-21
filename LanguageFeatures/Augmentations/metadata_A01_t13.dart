@@ -4,131 +4,144 @@
 
 /// @assertion An augmenting declaration can have metadata attached to it.
 ///
-/// @description Check that augmenting metadata is appended to the introductory
-/// declaration (does not replace it). Test constructors.
+/// @description Check that augmenting metadata does not replace the metadata of
+/// the introductory declaration. Test that it is a compile-time error if an
+/// annotation of the introductory declaration is a constant expression whose
+/// evaluation throws, even if the augmenting declaration has metadata too. Test
+/// constructors.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=augmentations
 
+// ignore_for_file: unused_element
+
 library metadata_A01_t13;
 
-import 'dart:mirrors';
-import '../../Utils/expect.dart';
-
-class Meta1 {
-  const Meta1();
-}
-
-class Meta2 {
-  const Meta2();
+class Meta {
+  const Meta(bool ok) : assert(ok);
 }
 
 class C {
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   C() {}
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   C._private() {}
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   C.redirect() : this();
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   factory C.factory1() => C();
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   factory C.factory2() = C;
 }
 
 augment class C {
-  @Meta2()
+  @Meta(true)
   augment C();
-  @Meta2()
+  @Meta(true)
   augment C._private();
-  @Meta2()
+  @Meta(true)
   augment C.redirect();
-  @Meta2()
+  @Meta(true)
   augment factory C.factory1();
-  @Meta2()
+  @Meta(true)
   augment factory C.factory2();
 }
 
 enum E {
   e0;
 
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   const E();
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   const E._private();
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   const E.redirect() : this();
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   factory E.factory1() => E.e0;
 }
 
 augment enum E {
   ;
-  @Meta2()
+  @Meta(true)
   augment const E();
-  @Meta2()
+  @Meta(true)
   augment const E._private();
-  @Meta2()
+  @Meta(true)
   augment const E.redirect();
-  @Meta2()
+  @Meta(true)
   augment factory E.factory1();
 }
 
 extension type ET._(int id) {
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   ET(this.id) {}
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   ET._private(this.id) {}
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   ET.redirect() : this(0);
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   factory ET.factory1() => ET(0);
-  @Meta1()
+  @Meta(false)
+// ^^^^^^^^^^^
+// [analyzer] unspecified
+// [cfe] unspecified
   factory ET.factory2(int id) = ET;
 }
 
 augment extension type ET {
-  @Meta2()
+  @Meta(true)
   augment ET(int id);
-  @Meta2()
+  @Meta(true)
   augment ET._private(int id);
-  @Meta2()
+  @Meta(true)
   augment ET.redirect();
-  @Meta2()
+  @Meta(true)
   augment factory ET.factory1();
-  @Meta2()
+  @Meta(true)
   augment factory ET.factory2(int id);
 }
 
 main() {
-  testType(C);
-  testType(E);
-  // Extension types cannot be reflected therefore it is not possible to check
-  // their metadata.
-}
-
-void testType(Type t) {
-  LibraryMirror libraryMirror = currentMirrorSystem().findLibrary(
-      #metadata_A01_t13
-  );
-  ClassMirror classMirror = reflectClass(t);
-  var names = [
-    '$t',
-    '$t._private',
-    '$t.redirect',
-    '$t.factory1',
-    if ('$t' != '$E') '$t.factory2',
-  ];
-  for (var name in names) {
-    var symbol = MirrorSystem.getSymbol(name, libraryMirror);
-    var m = classMirror.declarations[symbol]!;
-    Expect.equals(
-      'metadata_A01_t13.Meta1',
-      MirrorSystem.getName(m.metadata[0].type.qualifiedName),
-    );
-    Expect.equals(
-      'metadata_A01_t13.Meta2',
-      MirrorSystem.getName(m.metadata[1].type.qualifiedName),
-    );
-  }
+  print(C);
+  print(E);
+  print(ET);
 }

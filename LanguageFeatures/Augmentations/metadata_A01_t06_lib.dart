@@ -4,49 +4,52 @@
 
 /// @assertion An augmenting declaration can have metadata attached to it.
 ///
-/// @description Check that augmenting metadata is appended to the introductory
-/// declaration (does not replace it). Test setters.
+/// @description Check that augmenting metadata does not replace the metadata of
+/// the introductory declaration. Test that it is a compile-time error if an
+/// annotation of the introductory declaration is a constant expression whose
+/// evaluation throws, even if the augmenting declaration has metadata too. Test
+/// setters.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=augmentations,enhanced-parts
 
 part of 'metadata_A01_t06.dart';
 
-@Meta2()
+@Meta(true)
 augment void set topLevelSetter(String _);
 
 augment class C {
-  @Meta2()
+  @Meta(true)
   augment static void set staticSetter(String _);
-  @Meta2()
+  @Meta(true)
   augment void set instanceSetter(String _) {}
 }
 
 augment mixin M {
-  @Meta2()
+  @Meta(true)
   augment static void set staticSetter(String _);
-  @Meta2()
+  @Meta(true)
   augment void set instanceSetter(String _) {}
 }
 
 augment enum E {
   ;
-  @Meta2()
+  @Meta(true)
   augment static void set staticSetter(String _);
-  @Meta2()
+  @Meta(true)
   augment void set instanceSetter(String _) {}
 }
 
 augment extension Ext {
-  @Meta2()
+  @Meta(true)
   augment static void set staticSetter(String _);
-  @Meta2()
+  @Meta(true)
   augment void set instanceSetter(String _) {}
 }
 
 augment extension type ET {
-  @Meta2()
+  @Meta(true)
   augment static void set staticSetter(String _);
-  @Meta2()
+  @Meta(true)
   augment void set instanceSetter(String _) {}
 }
