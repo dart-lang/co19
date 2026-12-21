@@ -62,6 +62,7 @@ void main([args = const <String>[]]) =>
               isolateRef,
             );
             Expect.isTrue(breakpoint.enabled);
+            Expect.isTrue(breakpoint.resolved);
             Expect.equals(parser.lineForTag(tag), line);
             await service.removeBreakpoint(isolateId, breakpoint.id!);
           }
