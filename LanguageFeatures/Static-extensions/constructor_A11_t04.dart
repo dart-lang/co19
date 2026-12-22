@@ -9,8 +9,8 @@
 /// @description Checks that it is a compile-time error if an invocation of the
 /// form `E.name(arguments)` does not include actual type arguments and the
 /// type arguments inferred from the context type are not compatible with the
-/// actual arguments or with the declared bounds of the type parameters of the
-/// extension.
+/// actual arguments, or the type arguments inferred from the actual arguments
+/// do not satisfy the declared bounds of the type parameters of the extension.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=static-extensions
@@ -34,7 +34,6 @@ extension ExtC1<T> on C<T> {
 }
 
 extension ExtC2<T extends num> on C<T> {
-  factory named() => C<T>();
   factory fromValue(T v) => C<T>();
 }
 
@@ -43,7 +42,6 @@ extension ExtM1<T> on M<T> {
 }
 
 extension ExtM2<T extends num> on M<T> {
-  factory named() => MO<T>();
   factory fromValue(T v) => MO<T>();
 }
 
@@ -52,7 +50,6 @@ extension ExtMC1<T> on MC<T> {
 }
 
 extension ExtMC2<T extends num> on MC<T> {
-  factory named() => MC<T>();
   factory fromValue(T v) => MC<T>();
 }
 
@@ -61,7 +58,6 @@ extension ExtE1<T> on E<T> {
 }
 
 extension ExtE2<T extends num> on E<T> {
-  factory named() => E.e0;
   factory fromValue(T v) => E.e0;
 }
 
@@ -70,18 +66,12 @@ extension ExtET1<T> on ET<T> {
 }
 
 extension ExtET2<T extends num> on ET<T> {
-  factory named() => ET<T>(0);
   factory fromValue(T v) => ET<T>(0);
 }
 
 main() {
   C<String> _ = ExtC1.fromValue(1);
 //                              ^
-// [analyzer] unspecified
-// [cfe] unspecified
-
-  C<String> _ = ExtC2.named();
-//              ^^^^^^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
@@ -95,11 +85,6 @@ main() {
 // [analyzer] unspecified
 // [cfe] unspecified
 
-  M<String> _ = ExtM2.named();
-//              ^^^^^^^^^^^^^
-// [analyzer] unspecified
-// [cfe] unspecified
-
   ExtM2.fromValue("s");
 //                ^^^
 // [analyzer] unspecified
@@ -107,11 +92,6 @@ main() {
 
   MC<String> _ = ExtMC1.fromValue(1);
 //                                ^
-// [analyzer] unspecified
-// [cfe] unspecified
-
-  MC<String> _ = ExtMC2.named();
-//               ^^^^^^^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
@@ -125,11 +105,6 @@ main() {
 // [analyzer] unspecified
 // [cfe] unspecified
 
-  E<String> _ = ExtE2.named();
-//              ^^^^^^^^^^^^^
-// [analyzer] unspecified
-// [cfe] unspecified
-
   ExtE2.fromValue("s");
 //                ^^^
 // [analyzer] unspecified
@@ -137,11 +112,6 @@ main() {
 
   ET<String> _ = ExtET1.fromValue(1);
 //                                ^
-// [analyzer] unspecified
-// [cfe] unspecified
-
-  ET<String> _ = ExtET2.named();
-//               ^^^^^^^^^^^^^^
 // [analyzer] unspecified
 // [cfe] unspecified
 
