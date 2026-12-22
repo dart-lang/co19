@@ -11,7 +11,9 @@
 /// @description Checks that the un-instantiated on-type of the extension is
 /// used as the downwards context for the inference of the body of a
 /// non-redirecting factory constructor declared in the extension. Test both
-/// the type inferred for the body and the context type itself.
+/// the type inferred for the body and the context type itself. For an enum
+/// test only the context type, because a factory constructor in an extension
+/// on an enum can only return one of the existing enum values.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=static-extensions
@@ -71,6 +73,17 @@ extension ExtMC<T> on MC<T> {
   }
 }
 
+enum E<X> {
+  e0<Never>();
+}
+
+extension ExtE<T> on E<T> {
+  factory ctx1() => contextType(E.e0)..expectStaticType<Exactly<E<T>>>();
+  factory ctx2() {
+    return contextType(E.e0)..expectStaticType<Exactly<E<T>>>();
+  }
+}
+
 extension type ET<X>(int _) {
   Type get t => X;
 }
@@ -112,6 +125,8 @@ main() {
   M<int>.ctx2();
   MC<int>.ctx1();
   MC<int>.ctx2();
+  Expect.identical(E.e0, E<int>.ctx1());
+  Expect.identical(E.e0, E<int>.ctx2());
   ET<int>.ctx1();
   ET<int>.ctx2();
 
