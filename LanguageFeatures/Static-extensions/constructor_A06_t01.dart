@@ -35,9 +35,9 @@ extension ExtCList<T> on C<List<T>> {
   factory bar() {
     return C();
   }
-  factory ctx1() =>
+  factory ctxL1() =>
       contextType(C<List<T>>())..expectStaticType<Exactly<C<List<T>>>>();
-  factory ctx2() {
+  factory ctxL2() {
     return contextType(C<List<T>>())
       ..expectStaticType<Exactly<C<List<T>>>>();
   }
@@ -106,8 +106,8 @@ main() {
 
   C<int>.ctx1();
   C<int>.ctx2();
-  C<List<int>>.ctx1();
-  C<List<int>>.ctx2();
+  C<List<int>>.ctxL1();
+  C<List<int>>.ctxL2();
   M<int>.ctx1();
   M<int>.ctx2();
   MC<int>.ctx1();
