@@ -11,7 +11,9 @@
 /// @description Checks that the un-instantiated on-type of the extension is
 /// used as the downwards context for the inference of the body of a
 /// non-redirecting factory constructor declared in the extension. Test both
-/// the type inferred for the body and the context type itself.
+/// the type inferred for the body and the context type itself. For an enum
+/// test only the context type, because a factory constructor in an extension
+/// on an enum can only return one of the existing enum values.
 /// @author sgrekhov22@gmail.com
 
 // SharedOptions=--enable-experiment=static-extensions
@@ -35,9 +37,9 @@ extension ExtCList<T> on C<List<T>> {
   factory bar() {
     return C();
   }
-  factory ctx1() =>
+  factory ctxL1() =>
       contextType(C<List<T>>())..expectStaticType<Exactly<C<List<T>>>>();
-  factory ctx2() {
+  factory ctxL2() {
     return contextType(C<List<T>>())
       ..expectStaticType<Exactly<C<List<T>>>>();
   }
@@ -68,6 +70,17 @@ extension ExtMC<T> on MC<T> {
   factory ctx1() => contextType(MC<T>())..expectStaticType<Exactly<MC<T>>>();
   factory ctx2() {
     return contextType(MC<T>())..expectStaticType<Exactly<MC<T>>>();
+  }
+}
+
+enum E<X> {
+  e0<Never>();
+}
+
+extension ExtE<T> on E<T> {
+  factory ctx1() => contextType(E.e0)..expectStaticType<Exactly<E<T>>>();
+  factory ctx2() {
+    return contextType(E.e0)..expectStaticType<Exactly<E<T>>>();
   }
 }
 
@@ -106,12 +119,14 @@ main() {
 
   C<int>.ctx1();
   C<int>.ctx2();
-  C<List<int>>.ctx1();
-  C<List<int>>.ctx2();
+  C<List<int>>.ctxL1();
+  C<List<int>>.ctxL2();
   M<int>.ctx1();
   M<int>.ctx2();
   MC<int>.ctx1();
   MC<int>.ctx2();
+  Expect.identical(E.e0, E<int>.ctx1());
+  Expect.identical(E.e0, E<int>.ctx2());
   ET<int>.ctx1();
   ET<int>.ctx2();
 
