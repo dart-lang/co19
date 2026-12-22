@@ -51,7 +51,7 @@ extension ExtET on ET {
 }
 
 extension ExtR on Record {
-  factory() => (42,);
+  factory someName() => (42,);
 }
 
 extension ExtF on Function {
@@ -66,6 +66,6 @@ main() {
   MC.someName();
   Expect.equals(E.e0, E.someName());
   Expect.equals(2, ET().v);
-  Expect.equals((42,), Record());
+  Expect.equals((42,), Record.someName());
   Expect.equals(foo, Function.someName());
 }
