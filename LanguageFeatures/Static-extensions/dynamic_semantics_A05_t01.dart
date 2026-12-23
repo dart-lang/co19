@@ -115,7 +115,7 @@ main() {
   Expect.isTrue(etf1 is ET<T, T> Function<T>(List<T>));
   Expect.identical(ExtET.fromList, etf1);
   Expect.equals(int, etf1<int>([]).t);
-  Expect.equals(dynamic, (etf1 as dynamic)([]).t);
+  Expect.equals(dynamic, ((etf1 as dynamic)([]) as ET).t);
   var etf2 = ExtET<int>.fromList;
   Expect.isTrue(etf2 is ET<int, int> Function(List<int>));
   Expect.isFalse(etf2 is ET<num, num> Function(List<num>));

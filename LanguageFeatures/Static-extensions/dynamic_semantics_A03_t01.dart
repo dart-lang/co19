@@ -128,13 +128,13 @@ main() {
   var et3 = ExtET<int>.fromList();
   Expect.equals(int, et3.t);
   dynamic etf1 = ExtET.fromList;
-  Expect.equals(num, etf1().t);
-  Expect.equals(num, etf1(<num>[]).t);
-  Expect.equals(int, etf1<int>().t);
+  Expect.equals(num, (etf1() as ET).t);
+  Expect.equals(num, (etf1(<num>[]) as ET).t);
+  Expect.equals(int, (etf1<int>() as ET).t);
   Expect.throws(() => etf1<String>());
   Expect.throws(() => etf1<int>(<num>[]));
   Expect.throws(() => etf1(["x"]));
   dynamic etf2 = ExtET.new;
-  Expect.equals(double, etf2<double>().t);
+  Expect.equals(double, (etf2<double>() as ET).t);
   Expect.throws(() => etf2<Object>());
 }
