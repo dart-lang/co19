@@ -2,30 +2,23 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// @assertion We say that an augmenting function or constructor's signature
-/// matches if:
-/// - It has the same number of type parameters with the same type parameter
-///   names (same identifiers) and bounds (after type annotation inheritance),
-///   if any (same types, even if they may not be written exactly the same in
-///   case one of the declarations needs to refer to a type using an import
-///   prefix).
-/// - The return type (if not omitted) is the same as the augmented
-///   declaration's return type.
-/// - It has the same number of positional and optional parameters as the
-///   augmented declaration.
-/// - It has the same set of named parameter names as the augmented declaration.
-/// - For all corresponding pairs of parameters:
-///   - They have the same type (if not omitted in the augmenting declaration).
-///   - They have the same `required` and `covariant` modifiers.
-/// - For all positional parameters:
-///   - The augmenting function's parameter name is `_`, or
-///   - The augmenting function's parameter name is the same as the name of the
-///     corresponding positional parameter in every preceding declaration that
-///     doesn't have `_` as its name.
-/// ...
-/// It's a compile-time error if:
+/// @assertion It's a compile-time error if:
 /// - The signature of the augmenting getter or setter does not match the
-///   signature of the augmented getter or setter.
+///   signature of the corresponding introductory getter or setter.
+/// ...
+/// We say that an augmenting function or constructor's signature matches an
+/// introductory signature if:
+/// - The two declarations have the same type parameters.
+/// - The return type is the same as the introductory declaration's return type.
+/// ...
+/// - For each corresponding pair of parameters:
+///   ...
+///   - They have the same type.
+/// ...
+/// The definition of "same type" used for this purpose is the "Same Type"
+/// section in the language specification. Roughly, it is alpha-equivalence of
+/// type terms after typedefs have been expanded. It is not mutual subtyping or
+/// NORM()-equivalence.
 ///
 /// @description Check that it is not an error if a function-typed variable is
 /// augmented by another variable with the same type.
@@ -33,7 +26,9 @@
 
 // SharedOptions=--enable-experiment=augmentations
 
-import '../../utils/static_type_helper.dart';
+import '../../Utils/static_type_helper.dart';
+
+Null foo(dynamic v) => null;
 
 var topLevelVariable = (v) {};
 
@@ -45,8 +40,8 @@ class C {
 }
 
 augment class C {
-  augment Null Function(dynamic v) get staticVariable;
-  augment void set staticVariable(Null Function(dynamic v) _);
+  augment static Null Function(dynamic v) get staticVariable;
+  augment static void set staticVariable(Null Function(dynamic v) _);
   augment abstract Null Function(dynamic v) instanceVariable;
 }
 
@@ -56,21 +51,21 @@ mixin M {
 }
 
 augment mixin M {
-  augment Null Function(dynamic v) get staticVariable;
-  augment void set staticVariable(Null Function(dynamic v) _);
+  augment static Null Function(dynamic v) get staticVariable;
+  augment static void set staticVariable(Null Function(dynamic v) _);
   augment abstract Null Function(dynamic v) instanceVariable;
 }
 
 enum E {
   e0;
   static var staticVariable = (v) {};
-  final instanceVariable = (v) {};
+  final instanceVariable = foo; // Must be a constant expression
 }
 
 augment enum E {
   ;
-  augment Null Function(dynamic v) get staticVariable;
-  augment void set staticVariable(Null Function(dynamic v) _);
+  augment static Null Function(dynamic v) get staticVariable;
+  augment static void set staticVariable(Null Function(dynamic v) _);
   augment abstract final Null Function(dynamic v) instanceVariable;
 }
 
@@ -81,8 +76,8 @@ extension Ext on A {
 }
 
 augment extension Ext {
-  augment Null Function(dynamic v) get staticVariable;
-  augment void set staticVariable(Null Function(dynamic v) _);
+  augment static Null Function(dynamic v) get staticVariable;
+  augment static void set staticVariable(Null Function(dynamic v) _);
 }
 
 extension type ET(Null Function(dynamic v) instanceVariable) {
@@ -90,8 +85,8 @@ extension type ET(Null Function(dynamic v) instanceVariable) {
 }
 
 augment extension type ET {
-  augment Null Function(dynamic v) get staticVariable;
-  augment void set staticVariable(Null Function(dynamic v) _);
+  augment static Null Function(dynamic v) get staticVariable;
+  augment static void set staticVariable(Null Function(dynamic v) _);
   augment abstract final Null Function(dynamic v) instanceVariable;
 }
 
@@ -107,5 +102,6 @@ main() {
   E.e0.instanceVariable.expectStaticType<Exactly<Null Function(dynamic)>>();
   Ext.staticVariable.expectStaticType<Exactly<Null Function(dynamic)>>();
   ET.staticVariable.expectStaticType<Exactly<Null Function(dynamic)>>();
-  ET((v){}).instanceVariable.expectStaticType<Exactly<Null Function(dynamic)>>();
+  ET((v) {}).instanceVariable
+      .expectStaticType<Exactly<Null Function(dynamic)>>();
 }

@@ -2,30 +2,27 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// @assertion We say that an augmenting function or constructor's signature
-/// matches if:
-/// - It has the same number of type parameters with the same type parameter
-///   names (same identifiers) and bounds (after type annotation inheritance),
-///   if any (same types, even if they may not be written exactly the same in
-///   case one of the declarations needs to refer to a type using an import
-///   prefix).
-/// - The return type (if not omitted) is the same as the augmented
-///   declaration's return type.
-/// - It has the same number of positional and optional parameters as the
-///   augmented declaration.
-/// - It has the same set of named parameter names as the augmented declaration.
-/// - For all corresponding pairs of parameters:
-///   - They have the same type (if not omitted in the augmenting declaration).
-///   - They have the same `required` and `covariant` modifiers.
-/// - For all positional parameters:
-///   - The augmenting function's parameter name is `_`, or
-///   - The augmenting function's parameter name is the same as the name of the
-///     corresponding positional parameter in every preceding declaration that
-///     doesn't have `_` as its name.
+/// @assertion If a type annotation or type parameter bound is omitted in the
+/// augmenting declaration, it is inferred to be the same as the corresponding
+/// type annotation or type parameter bound in the declaration being augmented.
 /// ...
 /// It's a compile-time error if:
 /// - The signature of the augmenting getter or setter does not match the
-///   signature of the augmented getter or setter.
+///   signature of the corresponding introductory getter or setter.
+/// ...
+/// We say that an augmenting function or constructor's signature matches an
+/// introductory signature if:
+/// - The two declarations have the same type parameters.
+/// - The return type is the same as the introductory declaration's return type.
+/// ...
+/// - For each corresponding pair of parameters:
+///   ...
+///   - They have the same type.
+/// ...
+/// The definition of "same type" used for this purpose is the "Same Type"
+/// section in the language specification. Roughly, it is alpha-equivalence of
+/// type terms after typedefs have been expanded. It is not mutual subtyping or
+/// NORM()-equivalence.
 ///
 /// @description Check that it is not an error if a function-typed variable is
 /// augmented by another variable with no type specified.
@@ -33,11 +30,7 @@
 
 // SharedOptions=--enable-experiment=augmentations
 
-// TODO (sgrekhov) This test does not include static abstract variable
-// declarations because the grammar doesn't derive them. See
-// https://github.com/dart-lang/language/issues/4592
-
-import '../../utils/static_type_helper.dart';
+import '../../Utils/static_type_helper.dart';
 
 abstract Null Function(Null _) topLevelVariable;
 
@@ -46,20 +39,28 @@ augment var topLevelVariable = (v) {
 };
 
 class C {
+  static abstract Null Function(Null _) staticVariable;
   abstract Null Function(Null _) instanceVariable;
 }
 
 augment class C {
+  augment static var staticVariable = (v) {
+    v.expectStaticType<Exactly<Object?>>();
+  };
   augment var instanceVariable = (v) {
     v.expectStaticType<Exactly<Object?>>();
   };
 }
 
 mixin M {
+  static abstract Null Function(Null _) staticVariable;
   abstract Null Function(Null _) instanceVariable;
 }
 
 augment mixin M {
+  augment static var staticVariable = (v) {
+    v.expectStaticType<Exactly<Object?>>();
+  };
   augment var instanceVariable = (v) {
     v.expectStaticType<Exactly<Object?>>();
   };
@@ -67,12 +68,35 @@ augment mixin M {
 
 enum E {
   e0;
-  abstract final Null Function(Null _) instanceVariable;
+
+  static abstract Null Function(Null _) staticVariable;
 }
 
 augment enum E {
   ;
-  augment final instanceVariable = (v) {
+  augment static var staticVariable = (v) {
+    v.expectStaticType<Exactly<Object?>>();
+  };
+}
+
+class A {}
+
+extension Ext on A {
+  static abstract Null Function(Null _) staticVariable;
+}
+
+augment extension Ext {
+  augment static var staticVariable = (v) {
+    v.expectStaticType<Exactly<Object?>>();
+  };
+}
+
+extension type ET(int _) {
+  static abstract Null Function(Null _) staticVariable;
+}
+
+augment extension type ET {
+  augment static var staticVariable = (v) {
     v.expectStaticType<Exactly<Object?>>();
   };
 }
@@ -83,5 +107,9 @@ main() {
   topLevelVariable.expectStaticType<Exactly<Null Function(Null)>>();
   C().instanceVariable.expectStaticType<Exactly<Null Function(Null)>>();
   MA().instanceVariable.expectStaticType<Exactly<Null Function(Null)>>();
-  E.e0.instanceVariable.expectStaticType<Exactly<Null Function(Null)>>();
+  C.staticVariable.expectStaticType<Exactly<Null Function(Null)>>();
+  M.staticVariable.expectStaticType<Exactly<Null Function(Null)>>();
+  E.staticVariable.expectStaticType<Exactly<Null Function(Null)>>();
+  Ext.staticVariable.expectStaticType<Exactly<Null Function(Null)>>();
+  ET.staticVariable.expectStaticType<Exactly<Null Function(Null)>>();
 }
