@@ -407,6 +407,7 @@ main() async {
   Expect.equals("intro", C.staticSyncStarGetter2.single);
   Expect.equals("intro", C().instanceSyncStarGetter2.single);
   Expect.equals("intro C", (C() ~/ "C").single);
+
   Expect.equals("augmented", await M.staticAsyncGetter1);
   Expect.equals("augmented", await MA().instanceAsyncGetter1);
   Expect.equals("augmented M", await (MA() + "M"));
@@ -425,6 +426,7 @@ main() async {
   Expect.equals("intro", M.staticSyncStarGetter2.single);
   Expect.equals("intro", MA().instanceSyncStarGetter2.single);
   Expect.equals("intro M", (MA() ~/ "M").single);
+
   Expect.equals("augmented", await E.staticAsyncGetter1);
   Expect.equals("augmented", await E.e0.instanceAsyncGetter1);
   Expect.equals("augmented E", await (E.e0 + "E"));
@@ -443,6 +445,7 @@ main() async {
   Expect.equals("intro", E.staticSyncStarGetter2.single);
   Expect.equals("intro", E.e0.instanceSyncStarGetter2.single);
   Expect.equals("intro E", (E.e0 ~/ "E").single);
+
   Expect.equals("augmented", await Ext.staticAsyncGetter1);
   Expect.equals("augmented", await A().instanceAsyncGetter1);
   Expect.equals("augmented Ext", await (A() + "Ext"));
@@ -461,6 +464,7 @@ main() async {
   Expect.equals("intro", Ext.staticSyncStarGetter2.single);
   Expect.equals("intro", A().instanceSyncStarGetter2.single);
   Expect.equals("intro Ext", (A() ~/ "Ext").single);
+
   Expect.equals("augmented", await ET.staticAsyncGetter1);
   Expect.equals("augmented", await ET(0).instanceAsyncGetter1);
   Expect.equals("augmented ET", await (ET(0) + "ET"));
