@@ -31,6 +31,8 @@ main() {
   Expect.identical(libLibraryName2, #_foo.bar);
   Expect.identical(libLibraryName3, #_._bar);
 
-  Expect.equals(Symbol('_foo.bar'), #_foo.bar);
-  Expect.equals(Symbol('_foo._bar'), #_foo._bar);
+  if (!isMinified) {
+    Expect.equals(Symbol('_foo.bar'), #_foo.bar);
+    Expect.equals(Symbol('_foo._bar'), #_foo._bar);
+  }
 }
