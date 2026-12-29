@@ -4,7 +4,12 @@
 
 /// @assertion Cookie(String name, String value)
 /// Creates a new cookie setting the name and value.
-/// By default the value of httpOnly will be set to true.
+///
+/// [name] and [value] must be composed of valid characters according to RFC
+/// 6265.
+///
+/// By default the value of `httpOnly` will be set to `true`.
+///
 /// @description Checks that it is runtime error if cookie value is invalid (see
 /// https://tools.ietf.org/html/rfc6265)
 /// @issue 29463
