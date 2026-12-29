@@ -20,6 +20,8 @@ import '../../../Utils/expect.dart';
 main() {
   const CheckIdentical(const Symbol('void'), #void);
   Expect.identical(const Symbol('void'), #void);
-  Expect.equals(Symbol('void'), #void);
+  if (!isMinified) {
+    Expect.equals(Symbol('void'), #void);
+  }
   Expect.notEquals(#Void, #void);
 }

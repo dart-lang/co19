@@ -24,22 +24,28 @@ main() {
   var foo = runtime('foo');
   var fooBar = runtime('foo') + runtime('.bar');
 
-  Expect.equals(#foo, Symbol(foo));
-  Expect.equals(Symbol(foo), #foo);
-  Expect.equals(#foo, new Symbol(foo));
-  Expect.equals(const Symbol('foo'), Symbol(foo));
   Expect.equals(Symbol(foo), new Symbol(runtime('fo') + runtime('o')));
-  Expect.equals(#foo.bar, Symbol(fooBar));
-  Expect.equals(#void, Symbol(runtime('void')));
-  Expect.equals(#+, Symbol(runtime('+')));
-  Expect.equals(#[]=, Symbol(runtime('[]=')));
   Expect.equals(Symbol(runtime('_foo')), Symbol(runtime('_foo')));
-  Expect.equals(const Symbol('_foo'), Symbol(runtime('_foo')));
+  Expect.equals(Symbol(foo).hashCode, Symbol(runtime('foo')).hashCode);
 
-  // Equal objects must have equal hash codes.
-  Expect.equals((#foo).hashCode, Symbol(foo).hashCode);
-  Expect.equals((#foo.bar).hashCode, Symbol(fooBar).hashCode);
-  Expect.equals((#+).hashCode, Symbol(runtime('+')).hashCode);
+  // Constant symbols may be minified, so compare them with non-constant
+  // symbols only if minification is off.
+  if (!isMinified) {
+    Expect.equals(#foo, Symbol(foo));
+    Expect.equals(Symbol(foo), #foo);
+    Expect.equals(#foo, new Symbol(foo));
+    Expect.equals(const Symbol('foo'), Symbol(foo));
+    Expect.equals(#foo.bar, Symbol(fooBar));
+    Expect.equals(#void, Symbol(runtime('void')));
+    Expect.equals(#+, Symbol(runtime('+')));
+    Expect.equals(#[]=, Symbol(runtime('[]=')));
+    Expect.equals(const Symbol('_foo'), Symbol(runtime('_foo')));
+
+    // Equal objects must have equal hash codes.
+    Expect.equals((#foo).hashCode, Symbol(foo).hashCode);
+    Expect.equals((#foo.bar).hashCode, Symbol(fooBar).hashCode);
+    Expect.equals((#+).hashCode, Symbol(runtime('+')).hashCode);
+  }
 
   Expect.notEquals(#foo, Symbol(runtime('bar')));
   Expect.notEquals(#foo, Symbol(runtime('Foo')));
