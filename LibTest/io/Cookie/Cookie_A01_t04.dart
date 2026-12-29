@@ -4,17 +4,24 @@
 
 /// @assertion Cookie(String name, String value)
 /// Creates a new cookie setting the name and value.
-/// By default the value of httpOnly will be set to true.
-/// @description Checks that this constructor creates a new Cookie object. Test
-/// empty name and value parameters
+///
+/// `name` and `value` must be composed of valid characters according to
+/// RFC 6265.
+///
+/// By default the value of `httpOnly` will be set to `true`.
+///
+/// @description Checks that this constructor creates a new `Cookie` object.
+/// Test that setting empty `name` throws.
 /// @author sgrekhov@unipro.ru
 
 import "dart:io";
 import "../../../Utils/expect.dart";
 
 main() {
-  Cookie cookie = new Cookie("", "");
-  Expect.equals("", cookie.name);
-  Expect.equals("", cookie.value);
-  Expect.isTrue(cookie.httpOnly);
+  Expect.throws(() {
+    Cookie("", "");
+  });
+  Expect.throws(() {
+    Cookie("", "v");
+  });
 }
