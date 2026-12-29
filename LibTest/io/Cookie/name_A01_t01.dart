@@ -9,8 +9,9 @@
 /// Must be a `token` as specified in RFC 6265.
 ///
 /// The allowed characters in a `token` are the visible ASCII characters,
-/// U+0021 (`!`) through U+007E (`~`), except the separator characters: `(`, `)`,
-/// `<`, `>`, `@`, `,`, `;`, `:`, `\`, `"`, `/`, `[`, `]`, `?`, `=`, `{`, and `}`.
+/// U+0021 (`!`) through U+007E (`~`), except the separator characters:
+/// `(`, `)`, `<`, `>`, `@`, `,`, `;`, `:`, `\`, `"`, `/`, `[`, `]`, `?`, `=`,
+/// `{`, and `}`.
 ///
 /// @description Checks that this property gets and sets the name.
 /// @author sgrekhov@unipro.ru
@@ -28,4 +29,5 @@ main() {
   Expect.throws(() {
     cookie.name = "";
   });
+  Expect.equals("cname2", cookie.name);
 }
