@@ -4,7 +4,12 @@
 
 /// @assertion Cookie(String name, String value)
 /// Creates a new cookie setting the name and value.
-/// By default the value of httpOnly will be set to true.
+///
+/// [name] and [value] must be composed of valid characters according to RFC
+/// 6265.
+///
+/// By default the value of `httpOnly` will be set to `true`.
+///
 /// @description Checks that this constructor creates a new Cookie object. Test
 /// name and value parameters
 /// @author sgrekhov@unipro.ru
