@@ -3,8 +3,10 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// @assertion bool httpOnly
-/// read / write
-/// Gets and sets whether this cookie is HTTP only.
+/// getter/setter pair
+/// Whether the cookie is only sent in the HTTP request and is not made
+/// available to client side scripts.
+///
 /// @description Checks that this property gets and sets whether this cookie is
 /// HTTP only
 /// @author sgrekhov@unipro.ru
