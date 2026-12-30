@@ -3,19 +3,74 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// @assertion String name
-/// read / write
-/// Gets and sets the name.
-/// @description Checks that this property gets and sets the domain. Test setting
-/// unacceptable value
+/// getter/setter pair
+/// The name of the cookie.
+///
+/// Must be a `token` as specified in RFC 6265.
+///
+/// The allowed characters in a `token` are the visible ASCII characters,
+/// U+0021 (`!`) through U+007E (`~`), except the separator characters:
+/// `(`, `)`, `<`, `>`, `@`, `,`, `;`, `:`, `\`, `"`, `/`, `[`, `]`, `?`, `=`,
+/// `{`, and `}`.
+///
+/// @description Checks that this property gets and sets the name.
+/// Test setting unacceptable value.
 /// @issue 29495
 /// @author sgrekhov@unipro.ru
 
 import "dart:io";
+
 import "../../../Utils/expect.dart";
 
+List<String> separators = [
+  "(",
+  ")",
+  "<",
+  ">",
+  "@",
+  ",",
+  ";",
+  ":",
+  r"\",
+  '"',
+  "/",
+  "[",
+  "]",
+  "?",
+  "=",
+  "{",
+  "}",
+  " ",
+  "\t",
+];
+
 main() {
-  Cookie cookie = new Cookie.fromSetCookieValue(" cname = cval; Domain=dartlang.org");
+  Cookie cookie = Cookie.fromSetCookieValue(
+    " cname = cval; Domain=dartlang.org",
+  );
   Expect.equals("cname", cookie.name);
 
-  Expect.throws(() {cookie.name = " cname ";});
+  List<String> invalidCharacters = [];
+
+  // CTL characters
+  for (int i = 0; i < 32; i++) {
+    invalidCharacters.add(new String.fromCharCode(i));
+  }
+  // Del
+  invalidCharacters.add(new String.fromCharCode(127));
+  // separators
+  invalidCharacters.addAll(separators);
+
+  for (int i = 0; i < invalidCharacters.length; i++) {
+    Expect.throws(() {
+      cookie.name = invalidCharacters[i];
+    });
+    Expect.throws(() {
+      cookie.name = "a${invalidCharacters[i]}b";
+    });
+  }
+
+  Expect.throws(() {
+    cookie.name = " cname ";
+  });
 }

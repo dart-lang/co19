@@ -2,9 +2,14 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// @assertion String domain
-/// read / write
-/// Gets and sets the domain.
+/// @assertion String? domain
+/// getter/setter pair
+/// The domain that the cookie applies to.
+///
+/// The allowed characters in a cookie domain are the ASCII letters, digits,
+/// `-` and `.`. The domain must not end with `.`, and a leading `.` is
+/// ignored.
+///
 /// @description Checks that this property gets and sets the domain
 /// @author sgrekhov@unipro.ru
 

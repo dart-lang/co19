@@ -2,9 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// @assertion int maxAge
-/// read / write
-/// Gets and sets the max age. A value of 0 means delete cookie now.
+/// @assertion int? maxAge
+/// getter/setter pair
+/// The number of seconds until the cookie expires. A zero or negative value
+/// means the cookie has expired.
+///
 /// @description Checks that this property gets and sets the max age
 /// @author sgrekhov@unipro.ru
 
